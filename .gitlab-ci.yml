@@ -293,6 +293,19 @@ workflow:
     - rm -rf "$SITE_DIR"
     - composer create-project drupal/cms "$SITE_DIR" --no-interaction --no-install --no-scripts
     - cd "$SITE_DIR"
+    # drupal/cms 2.3.0 runs drupal:recipe-unpack after every update, which
+    # unpacks the recipe under test out of the lock file. Drop it here.
+    - |
+      php -r '
+        $c = json_decode(file_get_contents("composer.json"));
+        foreach (["post-update-cmd", "post-install-cmd"] as $k) {
+          if (isset($c->scripts->$k)) {
+            $c->scripts->$k = array_values(array_diff((array) $c->scripts->$k, ["@composer drupal:recipe-unpack"]));
+          }
+        }
+        file_put_contents("composer.json", json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
+      '
+    - "! grep -q 'drupal:recipe-unpack' composer.json"
     # = Wire the plain Drupal CMS root for a Site recipe, inline: dev stability
     #   for the 1.0.x-dev requirements, and recipe unpacking left off so the
     #   recipe stays a managed package.
@@ -318,6 +331,24 @@ workflow:
     - composer require drupal/horizonaid:@dev --no-interaction --no-progress --prefer-dist --with-all-dependencies
     # = Assert the wiring took effect, so a silent no-op cannot pass =
     - test -d recipes/horizonaid || (echo "❌ recipes/horizonaid missing" && exit 1)
+    # The recipe under test must come from the path repo, not a published copy.
+    - |
+      php -r '
+        $l = json_decode(file_get_contents("composer.lock"), TRUE);
+        foreach ($l["packages"] as $p) {
+          if ($p["name"] !== "drupal/horizonaid") { continue; }
+          $src = $p["dist"]["url"] ?? "";
+          printf("drupal/horizonaid %s from %s\n", $p["version"], $src);
+          if (($p["dist"]["type"] ?? "") !== "path" || $src !== getenv("CI_PROJECT_DIR")) {
+            fwrite(STDERR, "❌ not installed from the branch checkout\n");
+            exit(1);
+          }
+          print "✅ installed from the branch checkout\n";
+          exit(0);
+        }
+        fwrite(STDERR, "❌ drupal/horizonaid is not in the lock file\n");
+        exit(1);
+      '
     - test -d web/modules/contrib/canvas || (echo "❌ drupal/canvas missing" && exit 1)
     - |
       php -r '
