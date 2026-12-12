@@ -6,7 +6,32 @@
 
 A Drupal CMS site template recipe for NGOs, nonprofits and humanitarian/aid organizations, built the Varbase recipe-first way.
 
-## Install with Composer
+## Install on Drupal CMS
+
+```bash
+composer create-project drupal/cms PROJECT_DIR_NAME
+cd PROJECT_DIR_NAME
+composer require drupal/horizonaid
+```
+
+The `1.0.x-dev` branch needs dev stability first; tagged releases do not:
+
+```bash
+composer config minimum-stability dev
+composer config prefer-stable true
+composer require drupal/horizonaid:1.0.x-dev
+```
+
+Then install the site in the browser and choose **Horizon Aid** in the *Choose a site template* step,
+or with Drush:
+
+```bash
+vendor/bin/drush site:install drupal_cms_installer \
+  installer_site_template_form.add_ons=horizonaid \
+  --db-url=mysql://USER:PASSWORD@HOST/DATABASE
+```
+
+## Install on Varbase 11
 
 To install the most recent release of Varbase 11.0.x, run this command:
 
@@ -36,6 +61,22 @@ Finish the installation in the browser and choose **Horizon Aid** in the *Choose
 
 Horizon Aid is a `type: Site` recipe: it is applied **during** the site install, by the site-template
 picker, not with `drush recipe` on a site that is already installed.
+
+## After install
+
+Persistent Login (from Varbase Users Base) needs a session cookie lifetime of 0, or the status
+report shows a *Session cookie lifetime* error. A recipe cannot set this. Copy
+`web/sites/default/default.services.yml` to `web/sites/default/services.yml` if it does not exist,
+and set:
+
+```yaml
+parameters:
+  session.storage.options:
+    cookie_lifetime: 0
+```
+
+Keep the other `session.storage.options` keys: this parameter replaces core's whole set. Then
+rebuild the cache with `vendor/bin/drush cache:rebuild`.
 
 ## Search
 
