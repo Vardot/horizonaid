@@ -6,12 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.0.14] - 2026-12-13
 ### Fixed
 - Install fails with Editoria11y 3 (`drupal_cms_accessibility_tools` 2.3.0): drop the Canvas
   components for Editoria11y 2's dashboard views, make their config actions optional, hide
   Editoria11y 3's dashboard blocks from the Canvas library the same way, and lift the `~2.2.0`
   hold on `drupal/drupal_cms_accessibility_tools` back to `^2`
   ([#3639464](https://git.drupalcode.org/project/horizonaid/-/work_items/3639464)).
+
+### Changed
+- Document installing on Drupal CMS and the Persistent Login session setting
+  ([#3639463](https://git.drupalcode.org/project/horizonaid/-/work_items/3639463)).
+- Stop unpacking the recipe under test in the Drupal CMS test site
+  ([#3639461](https://git.drupalcode.org/project/horizonaid/-/work_items/3639461)).
+- Require Vartheme BS5 Horizon Aid `^1.0.16` and the latest Varbase base recipe releases
+  ([#3639465](https://git.drupalcode.org/project/horizonaid/-/work_items/3639465)).
 
 ## [1.0.13] - 2026-11-26
 ### Fixed
@@ -341,7 +351,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   query with Enter in the field.
 - Update the version badge to `1.0.0-alpha1` in `README.md`.
 
-[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.13...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.14...1.0.x
+[1.0.14]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.13...1.0.14
 [1.0.13]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.12...1.0.13
 [1.0.12]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.11...1.0.12
 [1.0.11]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.10...1.0.11
