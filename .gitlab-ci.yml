@@ -5,10 +5,11 @@
 # validate - lint YAML, spell-check + ESLint the suite, and a Cucumber dry-run
 #            that proves every step phrasing in the Varbase functional testing
 #            suite resolves (all reproducible offline in gitlab-ci-local).
-# pre-test - 🧩 Drupal CMS - Horizon Aid: build a plain
-#            drupal/cms host project, require the checked-out Horizon Aid recipe,
-#            install it through the Drupal CMS installer's site-template step,
-#            prepare it for deterministic testing, then DUMP the DB (gzip). The
+# pre-test - 🧩 Drupal CMS - Horizon Aid: build a plain Drupal 12
+#            host project (drupal/recommended-project:^12; drupal/cms has no
+#            Drupal 12 release yet), require the checked-out Horizon Aid recipe,
+#            install it with core's dr on SQLite (Drupal 12 has no Drush),
+#            prepare it for deterministic testing, then keep the DB (gzip). The
 #            built site (cmssite/), the varbase-e2e node_modules and the
 #            Playwright browser are cached so the test jobs reuse them instead of
 #            rebuilding per job.
@@ -22,6 +23,11 @@
 #            it through the browser. No composer create-project / require /
 #            site:install / npm install per job.
 # report   - merge every bucket's cucumber JSON into one HTML + PDF report.
+#
+# The host is CI only: Drupal Lenient admits the packages that do not declare
+# Drupal 12 yet (the varbase_project 11.1.x allowed-list) and
+# vardot/varbase-patches 11.1.x-dev carries their fixes. The install and
+# functional jobs must pass: a skipped suite must never report green.
 #
 # = Automated Functional Acceptance Testing (varbase-e2e) =
 ################################################################################
@@ -40,11 +46,12 @@ variables:
   DRUPAL_ADMIN_USERNAME: "webmaster"
   DRUPAL_ADMIN_PASSWORD: "dD.123123ddd"
   # Host site is built under cmssite/ (this repo is a recipe, not a docroot).
-  # Horizon Aid is a Drupal CMS site template, so the one host the pipeline
-  # builds — and the one the functional suite runs against — is drupal/cms.
+  # Drupal 12 has no Drush: $DR is core's dr, and $DPHP runs PHP against the
+  # booted site through scripts/ci/drupal-php.php.
   SITE_DIR: "$CI_PROJECT_DIR/cmssite"
   WEB_ROOT: "$CI_PROJECT_DIR/cmssite/web"
-  DB_URL: "mysql://drupal:drupal@database/drupal"
+  DR: "php $CI_PROJECT_DIR/cmssite/vendor/bin/dr"
+  DPHP: "php $CI_PROJECT_DIR/scripts/ci/drupal-php.php $CI_PROJECT_DIR/cmssite/web"
   LAUNCH_URL: "http://127.0.0.1:8888"
   FORCE_COLOR: "1"
   VARBASE_E2E_REPORT_DISABLE: "1"
@@ -111,8 +118,8 @@ workflow:
 # = Reusable before_script fragments =
 .fragments:
   # The Playwright image is Ubuntu noble (PHP 8.3 default); add ondrej/php for
-  # PHP 8.5, then PHP + Composer + ImageMagick/WebP + a MySQL client. Needed by
-  # the Install job (build + drush) and by every test job (drush restore/serve).
+  # PHP 8.5, then PHP + Composer + ImageMagick/WebP + a SQLite driver. Needed by
+  # the Install job (build + dr) and by every test job (restore + dr server).
   host_php_setup:
     - export DEBIAN_FRONTEND=noninteractive
     # The ondrej PPA answers 503 at times; retry each download (apt backs off between tries).
@@ -121,7 +128,7 @@ workflow:
     - apt-get install -y --no-install-recommends software-properties-common ca-certificates curl gnupg lsb-release
     - add-apt-repository -y ppa:ondrej/php
     - apt-get update -y
-    - apt-get install -y --no-install-recommends php8.5-cli php8.5-mysql php8.5-gd php8.5-curl php8.5-xml php8.5-mbstring php8.5-zip php8.5-intl unzip git default-mysql-client webp imagemagick libmagickcore-6.q16-6-extra
+    - apt-get install -y --no-install-recommends php8.5-cli php8.5-sqlite3 php8.5-gd php8.5-curl php8.5-xml php8.5-mbstring php8.5-zip php8.5-intl unzip git webp imagemagick libmagickcore-6.q16-6-extra
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
     - corepack enable || true
     - composer --version && php --version
@@ -276,42 +283,42 @@ workflow:
       - runner_system_failure
       - stuck_or_timeout_failure
   cache: *build_cache
-  services:
-    - name: mariadb:10.11
-      alias: database
-      variables:
-        MARIADB_DATABASE: drupal
-        MARIADB_USER: drupal
-        MARIADB_PASSWORD: drupal
-        MARIADB_ROOT_PASSWORD: root
   before_script:
     - !reference [.fragments, host_php_setup]
   script:
-    # = Build a plain Drupal CMS project — no Varbase wiring of any kind =
+    # = Build a plain Drupal 12 project =
     # The build cache restores cmssite/, and composer create-project refuses a
     # non-empty target, so start from a clean directory on every run.
     - rm -rf "$SITE_DIR"
-    - composer create-project drupal/cms "$SITE_DIR" --no-interaction --no-install --no-scripts
+    - composer create-project drupal/recommended-project:^12 "$SITE_DIR" --no-interaction --no-install --no-scripts
     - cd "$SITE_DIR"
-    # drupal/cms 2.3.0 runs drupal:recipe-unpack after every update, which
-    # unpacks the recipe under test out of the lock file. Drop it here.
-    - |
-      php -r '
-        $c = json_decode(file_get_contents("composer.json"));
-        foreach (["post-update-cmd", "post-install-cmd"] as $k) {
-          if (isset($c->scripts->$k)) {
-            $c->scripts->$k = array_values(array_diff((array) $c->scripts->$k, ["@composer drupal:recipe-unpack"]));
-          }
-        }
-        file_put_contents("composer.json", json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . "\n");
-      '
-    - "! grep -q 'drupal:recipe-unpack' composer.json"
-    # = Wire the plain Drupal CMS root for a Site recipe, inline: dev stability
+    # = Wire the plain Drupal 12 root for a Site recipe, inline: dev stability
     #   for the 1.0.x-dev requirements, and recipe unpacking left off so the
     #   recipe stays a managed package.
     - composer config minimum-stability dev
     - composer config prefer-stable true
-    - composer config extra.drupal-recipe-unpack.on-require false
+    - composer config --json extra.drupal-recipe-unpack.on-require false
+    # CI only: contrib without a Drupal 12 release yet (the drupal_cms_* recipes
+    # and others) resolves through Drupal Lenient, with the allowed-list of the
+    # Drupal 12 varbase_project branch (11.1.x). The plugin is loaded globally
+    # before the first resolve and required in the project so Drupal lets those
+    # extensions install.
+    - composer global config --no-interaction allow-plugins.mglaman/composer-drupal-lenient true
+    - composer global require --no-interaction --no-progress mglaman/composer-drupal-lenient:^2.0
+    - composer config allow-plugins.mglaman/composer-drupal-lenient true
+    - composer require mglaman/composer-drupal-lenient:^2.0 --no-update
+    - curl -fsSL "https://git.drupalcode.org/project/varbase_project/-/raw/11.1.x/composer.json" -o /tmp/varbase_project.composer.json
+    - |
+      composer config --json extra.drupal-lenient.allowed-list "$(php -r 'echo json_encode(json_decode(file_get_contents("/tmp/varbase_project.composer.json"), TRUE)["extra"]["drupal-lenient"]["allowed-list"]);')"
+    # CI only, until contrib ships Drupal 12 releases: the Drupal 12 line of the
+    # curated Varbase patches carries the fixes those modules still need.
+    - composer config allow-plugins.cweagans/composer-patches true
+    - composer config allow-plugins.vardot/varbase-patches true
+    - composer config allow-plugins.oomphinc/composer-installers-extender true
+    - composer config --json extra.enable-patching true
+    - composer config --json extra.composer-exit-on-patch-failure true
+    - composer config --json extra.composer-patches.allowed-dependency-patches '["vardot/varbase-patches","vardot/drupal-core-patches"]'
+    - composer require vardot/varbase-patches:11.1.x-dev --no-update
     # = Point at the checked-out recipe and require it. --with-all-dependencies is
     #   required: a partial update keeps the locked symfony/css-selector, which
     #   drupal/storybook (via varbase_dev_base) conflicts with.
@@ -328,6 +335,13 @@ workflow:
     #   drupal/core. The 2.0.x branch carries vardot/ace ^1.44.0.
     #   Remove this pin once ace_editor 2.0.5 or later is released.
     - composer require drupal/ace_editor:2.0.x-dev --no-update
+    # Until its 2.0.x-dev release node exists, read the theme from git.
+    - composer config repositories.vartheme_bs5_horizonaid vcs https://git.drupalcode.org/project/vartheme_bs5_horizonaid.git
+    # CI only, temporary: Recipe Installer Kit 1.0.4 requires Drush ^13, which does
+    # not install on Drupal 12; resolve it from upstream MR !26 (#3574343) until
+    # that is merged and released.
+    - composer config repositories.recipe-installer-kit-mr26 vcs https://git.drupalcode.org/issue/recipe_installer_kit-3574343.git
+    - composer require --no-update "drupal/recipe_installer_kit:dev-3574343-allow-drush-15-for#45cdcf07b1b6bdd2aeebc19ec7e17b48498dbc70 as 1.0.4"
     - composer require drupal/horizonaid:@dev --no-interaction --no-progress --prefer-dist --with-all-dependencies
     # = Assert the wiring took effect, so a silent no-op cannot pass =
     - test -d recipes/horizonaid || (echo "❌ recipes/horizonaid missing" && exit 1)
@@ -392,16 +406,19 @@ workflow:
         printf("✅ %d front-end library files in place\n", count($need));
       '
     - ls web/libraries
-    # = Install the site template through the Drupal CMS installer =
-    - ./vendor/bin/drush site:install drupal_cms_installer
-      installer_site_template_form.add_ons=horizonaid
-      --db-url=$DB_URL
-      --account-name=$DRUPAL_ADMIN_USERNAME --account-pass=$DRUPAL_ADMIN_PASSWORD
-      --account-mail=webmaster@vardot.com --site-name="Horizon Aid on Drupal CMS" --locale=en -y
+    # = Install the site template =
+    # The Drupal CMS installer (recipe_installer_kit) has no Drupal 12 release,
+    # so install the recipe directly with core's dr (SQLite, user 1 "admin").
+    - mkdir -p "$WEB_ROOT/sites/default/files" && chmod -R 0777 "$WEB_ROOT/sites/default"
+    # dr builds its request from the globals: without a host, the file URLs of
+    # the default content come out as "http://:/..." and fail validation
+    # ("Invalid URL format"). Drush set the host to "default".
+    - export HTTP_HOST=default
+    - $DR install "$SITE_DIR/recipes/horizonaid" --password="$DRUPAL_ADMIN_PASSWORD" --site-name="Horizon Aid on Drupal 12" --langcode=en
     # = Prove the template is applied, not merely that the install exited 0 =
-    - ./vendor/bin/drush status --fields=drupal-version,theme,db-status
+    - $DR system:status
     - |
-      THEME=$(./vendor/bin/drush config:get system.theme default --format=string)
+      THEME=$($DPHP 'print \Drupal::config("system.theme")->get("default");')
       echo "default theme: $THEME"
       test "$THEME" = "vartheme_bs5_horizonaid" || (echo "❌ vartheme_bs5_horizonaid is not the default theme" && exit 1)
     # = Quick light smoke checks: the installed site actually serves =
@@ -411,11 +428,11 @@ workflow:
     # base only; this lane tests the Drupal CMS INSTALL, and these checks prove
     # that install is not merely applied but genuinely serving.
     - |
-      PHP_CLI_SERVER_WORKERS=4 ./vendor/bin/drush runserver 127.0.0.1:8888 > "$CI_PROJECT_DIR/runserver-cms.log" 2>&1 &
+      (cd "$WEB_ROOT" && PHP_CLI_SERVER_WORKERS=4 exec php -S 127.0.0.1:8888 .ht.router.php > "$CI_PROJECT_DIR/runserver-cms.log" 2>&1) &
       echo $! > "$CI_PROJECT_DIR/runserver-cms.pid"
       for i in $(seq 1 30); do
         curl -sS -o /dev/null "http://127.0.0.1:8888/" && break
-        echo "waiting for drush runserver ($i/30)"
+        echo "waiting for the PHP server ($i/30)"
         sleep 2
       done
     - |
@@ -430,38 +447,35 @@ workflow:
           FAILED=1
         fi
       done
-      # Drush bootstraps the installed site.
-      BOOTSTRAP=$(./vendor/bin/drush status --field=bootstrap)
+      # PHP bootstraps the installed site.
+      BOOTSTRAP=$($DPHP 'print "Successful";')
       case "$BOOTSTRAP" in
-        *uccessful*) echo "✅ drush bootstrap: $BOOTSTRAP" ;;
-        *) echo "❌ drush did not bootstrap the site (bootstrap: '$BOOTSTRAP')"; FAILED=1 ;;
+        *uccessful*) echo "✅ bootstrap: $BOOTSTRAP" ;;
+        *) echo "❌ the site did not bootstrap (bootstrap: '$BOOTSTRAP')"; FAILED=1 ;;
       esac
       # The recipe's content landed. Asserted as greater than zero, not against a
       # fixed total, so curating the content does not turn CI red.
-      NODES=$(./vendor/bin/drush ev 'print \Drupal::entityQuery("node")->accessCheck(FALSE)->count()->execute();')
+      NODES=$($DPHP 'print \Drupal::entityQuery("node")->accessCheck(FALSE)->count()->execute();')
       case "$NODES" in
         ''|*[!0-9]*) echo "❌ could not count nodes (got '$NODES')"; FAILED=1 ;;
         *) if [ "$NODES" -gt 0 ]; then echo "✅ $NODES nodes"; else echo "❌ the install created no nodes"; FAILED=1; fi ;;
       esac
-      PAGES=$(./vendor/bin/drush ev 'print \Drupal::entityQuery("canvas_page")->accessCheck(FALSE)->count()->execute();')
+      PAGES=$($DPHP 'print \Drupal::entityQuery("canvas_page")->accessCheck(FALSE)->count()->execute();')
       case "$PAGES" in
         ''|*[!0-9]*) echo "❌ could not count canvas pages (got '$PAGES')"; FAILED=1 ;;
         *) if [ "$PAGES" -gt 0 ]; then echo "✅ $PAGES canvas pages"; else echo "❌ the install created no canvas pages"; FAILED=1; fi ;;
       esac
       # Nothing fatal was logged while the site template was being applied.
-      # Counted straight out of the log table: `drush watchdog:show --type=php`
-      # aborts with "Unrecognized message type: php" when the log holds no php
-      # entry at all, which is the passing case, so it cannot be the gate. It is
-      # only called afterwards, to print what was found.
-      DBLOG=$(./vendor/bin/drush ev 'print \Drupal::moduleHandler()->moduleExists("dblog") ? "yes" : "no";')
+      # Counted straight out of the log table, then the newest entries printed.
+      DBLOG=$($DPHP 'print \Drupal::moduleHandler()->moduleExists("dblog") ? "yes" : "no";')
       if [ "$DBLOG" = "yes" ]; then
-        PHP_ERRORS=$(./vendor/bin/drush ev 'print \Drupal::database()->select("watchdog")->condition("type", "php")->condition("severity", 3, "<=")->countQuery()->execute()->fetchField();')
+        PHP_ERRORS=$($DPHP 'print \Drupal::database()->select("watchdog")->condition("type", "php")->condition("severity", 3, "<=")->countQuery()->execute()->fetchField();')
         case "$PHP_ERRORS" in
           ''|*[!0-9]*) echo "❌ could not read the log (got '$PHP_ERRORS')"; FAILED=1 ;;
           0) echo "✅ no PHP errors logged during the install" ;;
           *)
             echo "❌ $PHP_ERRORS PHP errors were logged during the install:"
-            ./vendor/bin/drush watchdog:show --type=php --severity=Error --count=10
+            $DPHP 'foreach (\Drupal::database()->select("watchdog", "w")->fields("w", ["message", "variables"])->condition("type", "php")->condition("severity", 3, "<=")->orderBy("wid", "DESC")->range(0, 10)->execute() as $r) { print strip_tags((string) t($r->message, unserialize($r->variables, ["allowed_classes" => FALSE]) ?: [])) . "\n"; }' 
             FAILED=1
             ;;
         esac
@@ -471,7 +485,7 @@ workflow:
       fi
       # Stop the webserver, then report.
       if [ -f "$CI_PROJECT_DIR/runserver-cms.pid" ]; then
-        kill "$(cat "$CI_PROJECT_DIR/runserver-cms.pid")" || echo "drush runserver had already stopped"
+        kill "$(cat "$CI_PROJECT_DIR/runserver-cms.pid")" || echo "the PHP server had already stopped"
       fi
       if [ "$FAILED" -ne 0 ]; then
         echo "❌ the Drupal CMS install did not pass the smoke checks"
@@ -483,23 +497,22 @@ workflow:
     # an open form every 60 seconds, and the next visit to that form then opens
     # with a "resume editing or discard" dialog whose overlay swallows every
     # click, so one slow editorial scenario silently breaks the next one.
-    - ./vendor/bin/drush pm:uninstall antibot autosave_form -y || true
-    - ./vendor/bin/drush config:set user.flood ip_limit 1000000 -y
-    - ./vendor/bin/drush config:set user.flood user_limit 1000000 -y
-    - ./vendor/bin/drush config:set system.logging error_level all -y
-    - ./vendor/bin/drush cache:rebuild
-    # The Drupal CMS installer's account step has no username field, so
-    # --account-name is silently ignored and user 1 is always "admin". The
+    - $DPHP '\Drupal::service("module_installer")->uninstall(["antibot", "autosave_form"]);' || true
+    - $DPHP '\Drupal::configFactory()->getEditable("user.flood")->set("ip_limit", 1000000)->save();'
+    - $DPHP '\Drupal::configFactory()->getEditable("user.flood")->set("user_limit", 1000000)->save();'
+    - $DPHP '\Drupal::configFactory()->getEditable("system.logging")->set("error_level", "all")->save();'
+    - $DR cache:rebuild
+    # dr install always names user 1 "admin". The
     # functional suite logs in as $DRUPAL_ADMIN_USERNAME, so rename user 1 and
     # set its password explicitly - otherwise every scenario that needs an
     # authenticated user fails on "Then I should see Log out".
     - |
-      ./vendor/bin/drush ev '
+      $DPHP '
         $u = \Drupal\user\Entity\User::load(1);
         $u->setUsername(getenv("DRUPAL_ADMIN_USERNAME"))->save();
         printf("user 1 is now %s\n", \Drupal\user\Entity\User::load(1)->getAccountName());
       '
-    - ./vendor/bin/drush user:password "$DRUPAL_ADMIN_USERNAME" "$DRUPAL_ADMIN_PASSWORD"
+    - $DPHP '\Drupal\user\Entity\User::load(1)->setPassword(getenv("DRUPAL_ADMIN_PASSWORD"))->save();'
     # Seed the per-role testing users the permission and editorial features log
     # in as. The "I am a logged in user with the ... user" step only submits the
     # login form - it does not create the account - so without these every
@@ -507,9 +520,12 @@ workflow:
     # from varbase_users_base.
     - |
       seed_user () {
-        ./vendor/bin/drush user:create "$1" --mail="$2" --password="dD.123123ddd" || \
-          ./vendor/bin/drush user:password "$1" "dD.123123ddd" || true
-        if [ "$3" != "_none_" ]; then ./vendor/bin/drush user:role:add "$3" "$1" || true; fi
+        U_NAME="$1" U_MAIL="$2" U_ROLE="$3" $DPHP '
+          $s = \Drupal::entityTypeManager()->getStorage("user");
+          $u = current($s->loadByProperties(["name" => getenv("U_NAME")])) ?: $s->create(["name" => getenv("U_NAME"), "mail" => getenv("U_MAIL"), "status" => 1]);
+          $u->setPassword("dD.123123ddd");
+          if (getenv("U_ROLE") !== "_none_") { $u->addRole(getenv("U_ROLE")); }
+          $u->save();' || true
       }
       seed_user "Normal user"    "test.authenticated@vardot.com"  "_none_"
       seed_user "Content editor" "test.content_editor@vardot.com" "content_editor"
@@ -517,21 +533,23 @@ workflow:
       seed_user "SEO admin"      "test.seo_admin@vardot.com"      "seo_admin"
       seed_user "Site admin"     "test.site_admin@vardot.com"     "site_admin"
       seed_user "Super admin"    "test.super_admin@vardot.com"    "administrator"
-    - ./vendor/bin/drush cache:rebuild
+    - $DR cache:rebuild
     # = Install the functional testing suite + the matching Chromium (cached) =
     - cd "$CI_PROJECT_DIR"
     - npm install --no-audit --no-fund
     - ./node_modules/.bin/playwright install chromium
+    # Build the XML sitemap for the SEO scenarios; cron never runs here.
+    - $DPHP '\Drupal::service("simple_sitemap.generator")->rebuildQueue()->generate("backend");'
     # Answer the Drupal CMS telemetry prompt. Unanswered, its dialog form takes
-    # Gin's sticky actions on admin pages, so node forms lose "Published".
-    - $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT state:set drupal_cms_telemetry false --input-format=json
-    # = Dump the prepared DB for the parallel functional jobs =
-    - $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT sql:dump --gzip --result-file=$CI_PROJECT_DIR/horizonaid-db.sql
+    # the sticky actions on admin pages, so node forms lose "Published".
+    - $DPHP '\Drupal::state()->set("drupal_cms_telemetry", FALSE);'
+    # = Keep the prepared SQLite DB for the parallel functional jobs =
+    - gzip -c $WEB_ROOT/sites/default/files/.sqlite > $CI_PROJECT_DIR/horizonaid-db.sqlite.gz
   artifacts:
     when: always
     expire_in: 1 day
     paths:
-      - horizonaid-db.sql.gz
+      - horizonaid-db.sqlite.gz
       - cmssite/composer.json
       - cmssite/package.json
   allow_failure: false
@@ -597,14 +615,6 @@ workflow:
         FEATURES_GLOB: "tests/features/11-permissions/**/*.feature"
       - SUITE: "12-search"
         FEATURES_GLOB: "tests/features/12-search/**/*.feature"
-  services:
-    - name: mariadb:10.11
-      alias: database
-      variables:
-        MARIADB_DATABASE: drupal
-        MARIADB_USER: drupal
-        MARIADB_PASSWORD: drupal
-        MARIADB_ROOT_PASSWORD: root
   variables:
     CUCUMBER_JSON: "cucumber_report--${SUITE}"
   artifacts:
@@ -616,13 +626,15 @@ workflow:
     expire_in: 30 days
   before_script:
     # cmssite/ + node_modules + the browser arrive from the pull-only cache;
-    # only PHP (for drush) is added, then the seeded DB dump is restored.
+    # only PHP is added, then the seeded SQLite DB is restored.
     - !reference [.fragments, host_php_setup]
-    - gunzip -c $CI_PROJECT_DIR/horizonaid-db.sql.gz | $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT sql:cli
-    - $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT cache:rebuild
+    - mkdir -p $WEB_ROOT/sites/default/files && gunzip -c $CI_PROJECT_DIR/horizonaid-db.sqlite.gz > $WEB_ROOT/sites/default/files/.sqlite
+    - $DR cache:rebuild
   script:
     # Serve the restored site (parallel workers for the Canvas editor mounts).
-    - PHP_CLI_SERVER_WORKERS=8 $SITE_DIR/vendor/bin/drush --root=$WEB_ROOT runserver 127.0.0.1:8888 > $CI_PROJECT_DIR/runserver.log 2>&1 &
+    # Not "dr server": its boot does not load the .module files, and it stops
+    # on a procedural hook_entity_type_build() (Inline Entity Form).
+    - (cd "$WEB_ROOT" && PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:8888 .ht.router.php > "$CI_PROJECT_DIR/runserver.log" 2>&1 &)
     - sleep 8
     - cd "$CI_PROJECT_DIR"
     # One feature bucket per matrix job. cucumber.js reads FEATURES.

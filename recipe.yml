@@ -37,7 +37,7 @@ config:
     # the templates, patterns and regions pin. Keep the English version beside
     # it as an older version. Only blocks whose label is translated.
     canvas.component.block.system_breadcrumb_block:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.0d7e961dd03aa710:
           settings:
             default_settings:
@@ -48,7 +48,7 @@ config:
           fallback_metadata:
             slot_definitions: null
     canvas.component.block.views_block.events-related:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.e2f2eaca342564e5:
           settings:
             default_settings:
@@ -70,10 +70,12 @@ config:
     # Thank the visitor in place of the form on the Contact us page, instead of
     # sending them to the home page with only a generic message.
     webform.webform.business_contact:
-      simpleConfigUpdate:
+      setProperties:
         settings.confirmation_type: inline
         settings.confirmation_message: 'Thank you for contacting us. We will get back to you soon.'
-    gin.settings:
+    # Brand core's Default Admin, the administration theme on Drupal 12, and
+    # the Gin Login page. Varbase Admin Base installs both.
+    default_admin.settings:
       simpleConfigUpdate:
         logo:
           use_default: false
@@ -200,7 +202,7 @@ config:
     canvas.component.sdc.navigation.title:
       disable: []
     pathauto.pattern.blog_content:
-      simpleConfigUpdate:
+      setProperties:
         pattern: /resources/[node:title]
     # /search is a Canvas page; only keys the base recipe does not write.
     views.view.search:
@@ -484,7 +486,7 @@ config:
         source: block
         source_local_id: facet_block:search_category
     views.view.blog:
-      simpleConfigUpdate:
+      setProperties:
         display.all.display_options.row.options.view_mode: impressed_card_medium_light
         display.all.display_options.filters.field_tags_target_id.expose.identifier: program
         display.all.display_options.exposed_form.options.bef.filter.field_tags_target_id.advanced.rewrite.filter_rewrite_values: "- Any -|Search Program"
@@ -674,7 +676,7 @@ config:
     # Canvas makes this component when views.view.blog is saved above, labelled
     # in the install language: keep the English version, as at the top.
     canvas.component.block.views_block.blog-latest_light:
-      simpleConfigUpdate:
+      setProperties:
         versioned_properties.bbf13c45f9c9e5f5:
           settings:
             default_settings:
@@ -1279,7 +1281,7 @@ config:
       repointComponentTreeToTheme:
         theme: default
     core.entity_form_display.node.event.default:
-      simpleConfigUpdate:
+      setProperties:
         content.field_event_topics:
           type: entity_reference_autocomplete_tags
           weight: 11
@@ -1307,7 +1309,7 @@ config:
             placeholder: ''
           third_party_settings: {}
     views.view.events:
-      simpleConfigUpdate:
+      setProperties:
         display.default.display_options.filters.search_title.expose.label: Search Keyword
         display.default.display_options.filters.field_event_topics_target_id:
           id: field_event_topics_target_id
@@ -1786,7 +1788,7 @@ config:
     views.view.programs:
       setViewsComponentStyleTheme:
         theme: default
-      simpleConfigUpdate:
+      setProperties:
         display.all.display_options.style.options.prop_mappings.col_xs: col-12
         display.all.display_options.style.options.prop_mappings.col_sm: col-sm-12
         display.all.display_options.style.options.prop_mappings.col_md: col-md-12
@@ -2735,7 +2737,7 @@ config:
     views.view.countries:
       setViewsComponentStyleTheme:
         theme: default
-      simpleConfigUpdate:
+      setProperties:
         display.all.display_options.style.options.prop_mappings.col_lg: col-lg-3
         display.all.display_options.style.options.prop_mappings.col_xl: col-xl-3
         display.all.display_options.style.options.prop_mappings.col_xxl: col-xxl-3

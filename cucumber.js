@@ -86,7 +86,7 @@ module.exports = {
         }
       },
       minWaitTime: {
-        // Per-navigation settle budget. Horizon Aid is built on Varbase (Gin admin
+        // Per-navigation settle budget. Horizon Aid is built on Varbase (admin theme
         // + AI widgets); 8s gives slow admin pages time to render before the
         // next step's fixed 5s `should see` assertion runs.
         page: 8000,

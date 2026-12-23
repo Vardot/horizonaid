@@ -1,48 +1,50 @@
 <img src="logo.png" alt="Horizon Aid" width="96">
 
 # Horizon Aid
-[![pipeline status](https://git.drupalcode.org/project/horizonaid/badges/1.0.x/pipeline.svg)](https://git.drupalcode.org/project/horizonaid/-/pipelines)
+[![pipeline status](https://git.drupalcode.org/project/horizonaid/badges/2.0.x/pipeline.svg)](https://git.drupalcode.org/project/horizonaid/-/pipelines)
 [![Horizon Aid](https://img.shields.io/badge/Horizon%20Aid-1.0.x--dev-0d6efc?labelColor=001d38&style=flat-square)](https://www.drupal.org/project/horizonaid)
 
 A Drupal CMS site template recipe for NGOs, nonprofits and humanitarian/aid organizations, built the Varbase recipe-first way.
 
-## Install on Drupal CMS
+> **2.0.x is the Drupal 12 line** (`2.0.x-dev`, no release yet). Use 1.0.x on Drupal 11.
+> Drupal CMS and the Drupal CMS recipes have no Drupal 12 release yet, so 2.0.x installs on
+> `drupal/recommended-project:^12` once its dependencies resolve.
+
+## Install on Drupal 12
 
 ```bash
-composer create-project drupal/cms PROJECT_DIR_NAME
+composer create-project drupal/recommended-project:^12 PROJECT_DIR_NAME
 cd PROJECT_DIR_NAME
-composer require drupal/horizonaid
+composer require drupal/horizonaid:2.0.x-dev
 ```
 
-The `1.0.x-dev` branch needs dev stability first; tagged releases do not:
+The `2.0.x-dev` branch needs dev stability first; tagged releases do not:
 
 ```bash
 composer config minimum-stability dev
 composer config prefer-stable true
-composer require drupal/horizonaid:1.0.x-dev
+composer require drupal/horizonaid:2.0.x-dev
 ```
 
 Then install the site in the browser and choose **Horizon Aid** in the *Choose a site template* step,
-or with Drush:
+or with core's `dr` (SQLite):
 
 ```bash
-vendor/bin/drush site:install drupal_cms_installer \
-  installer_site_template_form.add_ons=horizonaid \
-  --db-url=mysql://USER:PASSWORD@HOST/DATABASE
+vendor/bin/dr install "$PWD/recipes/horizonaid"
 ```
 
 ## Install on Varbase 11
 
-To install the most recent release of Varbase 11.0.x, run this command:
+To install the Varbase 11.1.x (Drupal 12) dev line, run this command:
 
 ```bash
-composer create-project drupal/varbase_project:~11.0.0 PROJECT_DIR_NAME --no-dev --no-interaction
+composer create-project drupal/varbase_project:11.1.x-dev PROJECT_DIR_NAME --no-dev --no-interaction
 ```
 
 Then require the Horizon Aid site template:
 
 ```bash
-composer require drupal/horizonaid:~1.0.0
+composer require drupal/horizonaid:2.0.x-dev
 ```
 
 ## Local setup with DDEV
@@ -52,15 +54,15 @@ mkdir my_horizonaid_site
 cd my_horizonaid_site
 ddev config --project-type=drupal11 --docroot=web --php-version=8.5
 ddev start
-ddev composer create-project "drupal/varbase_project:~11.0.0"
-ddev composer require drupal/horizonaid:~1.0.0
+ddev composer create-project "drupal/varbase_project:11.1.x-dev"
+ddev composer require drupal/horizonaid:2.0.x-dev
 ddev launch
 ```
 
 Finish the installation in the browser and choose **Horizon Aid** in the *Choose a site template* step.
 
 Horizon Aid is a `type: Site` recipe: it is applied **during** the site install, by the site-template
-picker, not with `drush recipe` on a site that is already installed.
+picker, not with `dr recipe:apply` on a site that is already installed.
 
 ## After install
 
@@ -76,7 +78,7 @@ parameters:
 ```
 
 Keep the other `session.storage.options` keys: this parameter replaces core's whole set. Then
-rebuild the cache with `vendor/bin/drush cache:rebuild`.
+rebuild the cache with `vendor/bin/dr cache:rebuild`.
 
 ## Search
 

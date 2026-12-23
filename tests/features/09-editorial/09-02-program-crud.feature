@@ -70,7 +70,7 @@ Feature: Editorial - Program - create, read, update and delete
       And I wait until the page is loaded
       And I open the "Purge" link in the "Functional testing suite program" row
       And I wait until the page is loaded
-      # Gin renders the purge confirmation as the page title, while the h1 carries
+      # The purge confirmation is the page title, while the h1 carries
       # the node label, so the question is asserted on the title rather than the body.
       And I wait until the page title contains "Are you sure you want to permanently delete"
      When I submit by id "edit-submit"
@@ -142,7 +142,7 @@ Feature: Editorial - Program - create, read, update and delete
       And I wait until the page is loaded
       And I open the "Purge" link in the "Functional testing suite referenced program" row
       And I wait until the page is loaded
-      # Gin renders the purge confirmation as the page title, while the h1 carries
+      # The purge confirmation is the page title, while the h1 carries
       # the node label, so the question is asserted on the title rather than the body.
       And I wait until the page title contains "Are you sure you want to permanently delete"
      When I submit by id "edit-submit"
@@ -200,7 +200,7 @@ Feature: Editorial - Program - create, read, update and delete
       And I wait until the page is loaded
       And I open the "Purge" link in the "Functional testing suite unpublished program" row
       And I wait until the page is loaded
-      # Gin renders the purge confirmation as the page title, while the h1 carries
+      # The purge confirmation is the page title, while the h1 carries
       # the node label, so the question is asserted on the title rather than the body.
       And I wait until the page title contains "Are you sure you want to permanently delete"
      When I submit by id "edit-submit"
