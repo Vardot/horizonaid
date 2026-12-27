@@ -64,22 +64,6 @@ Finish the installation in the browser and choose **Horizon Aid** in the *Choose
 Horizon Aid is a `type: Site` recipe: it is applied **during** the site install, by the site-template
 picker, not with `dr recipe:apply` on a site that is already installed.
 
-## After install
-
-Persistent Login (from Varbase Users Base) needs a session cookie lifetime of 0, or the status
-report shows a *Session cookie lifetime* error. A recipe cannot set this. Copy
-`web/sites/default/default.services.yml` to `web/sites/default/services.yml` if it does not exist,
-and set:
-
-```yaml
-parameters:
-  session.storage.options:
-    cookie_lifetime: 0
-```
-
-Keep the other `session.storage.options` keys: this parameter replaces core's whole set. Then
-rebuild the cache with `vendor/bin/dr cache:rebuild`.
-
 ## Search
 
 Search comes from [Varbase Search Base](https://www.drupal.org/project/varbase_search_base). The
