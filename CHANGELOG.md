@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.15] - 2026-12-28
+### Fixed
+- A visit during the installation no longer leaves the new site on an HTTP 500 until the caches are rebuilt:
+  Varbase Recipes 1.0.4 clears the caches at the end
+  ([#3620718](https://git.drupalcode.org/project/horizonaid/-/work_items/3620718), [#3638954](https://git.drupalcode.org/project/varbase_recipes/-/work_items/3638954)).
+- A new site on Drupal CMS no longer shows errors in the status report: supported ImageMagick, Sophron and
+  CKEditor Media Resize releases, and the session cookie lifetime that Persistent Login needs
+  ([#3636078](https://git.drupalcode.org/project/varbase_performance_base/-/work_items/3636078), [#3634041](https://git.drupalcode.org/project/varbase_admin_base/-/work_items/3634041)).
+- Images show on a server without ImageMagick ([#3636075](https://git.drupalcode.org/project/varbase_performance_base/-/work_items/3636075)).
+- The reason of a form error shows under the field again ([#3639282](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639282)).
+### Changed
+- Remove the manual session cookie step from the README ([#3639467](https://git.drupalcode.org/project/horizonaid/-/work_items/3639467)).
+- Require Varbase Admin Base 1.0.10, Varbase Performance Base 1.0.3 and Vartheme BS5 Horizon Aid 1.0.17.
+
 ## [1.0.14] - 2026-12-13
 ### Fixed
 - Install fails with Editoria11y 3 (`drupal_cms_accessibility_tools` 2.3.0): drop the Canvas
@@ -351,7 +365,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   query with Enter in the field.
 - Update the version badge to `1.0.0-alpha1` in `README.md`.
 
-[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.14...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.15...1.0.x
+[1.0.15]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.14...1.0.15
 [1.0.14]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.13...1.0.14
 [1.0.13]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.12...1.0.13
 [1.0.12]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.11...1.0.12
