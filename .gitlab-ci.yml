@@ -421,6 +421,11 @@ workflow:
       THEME=$($DPHP 'print \Drupal::config("system.theme")->get("default");')
       echo "default theme: $THEME"
       test "$THEME" = "vartheme_bs5_horizonaid" || (echo "❌ vartheme_bs5_horizonaid is not the default theme" && exit 1)
+    # = Run cron before the first visit =
+    # It fills the search index and publishes the sitemap. Otherwise the smoke
+    # checks below start cron and stop the web server in the middle of it, and
+    # the database dump then blocks the next cron run for 15 minutes.
+    - ./vendor/bin/drush --uri=http://127.0.0.1:8888 cron
     # = Quick light smoke checks: the installed site actually serves =
     # Deliberately cheap - seconds, not minutes: a served front page, a couple of
     # routes, the recipe's own content, a clean log. No cucumber, no browser. The
