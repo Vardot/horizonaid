@@ -4,7 +4,7 @@ _meta:
   uuid: d3032b1a-e5f5-4ae4-a1ea-b6b06385497d
   default_langcode: en
   depends:
-    c749d4bc-2a5e-47e1-a3ed-ce85781612b9: media
+    eb19191f-3c64-4787-8f4e-c65ae6df3d8e: media
 default:
   revision_user:
   - target_id: 1
@@ -27,7 +27,7 @@ default:
     inputs:
       media:
         CANVAS_ENTITY_REFERENCE:
-          target_uuid: c749d4bc-2a5e-47e1-a3ed-ce85781612b9
+          target_uuid: eb19191f-3c64-4787-8f4e-c65ae6df3d8e
           target_type: media
       image_radius: rounded-hero
       content_bg: bg-light

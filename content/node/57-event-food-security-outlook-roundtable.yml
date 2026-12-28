@@ -47,6 +47,10 @@ default:
   field_speakers:
   - value: '<p><strong>Joseph Kamau</strong> - Food Security Lead, Horizon Aid</p><p><strong>Lena Fischer</strong> - Agricultural Economist</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1824278400
     end_value: 1824291000

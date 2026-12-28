@@ -6,8 +6,8 @@ Feature: Events - Event page - Date, programme and registration
 
   # An event full page has to answer three questions before anything else: what
   # it is, when it is, and how to register. The date comes from the event date
-  # field and the action is a themed button, not a link, so it is asserted as a
-  # button by its accessible name. An event page that regressed to an empty
+  # field and the action is a link to the event's registration page, so it is
+  # asserted as a link by its accessible name. An event page that regressed to an empty
   # content region still returns HTTP 200, which is why every assertion here is a
   # visible label rather than a response code.
   @check @acceptance @fast @local @development @events
@@ -20,7 +20,7 @@ Feature: Events - Event page - Date, programme and registration
       And "h1" should have text "Winterisation readiness briefing"
       And I should see "Briefing"
       And I should see "24 September 2027"
-      And the "Register Today" button should be visible
+      And the "Register Today" link should be visible
       And I should see "About this Event"
       And I should see "What You'll Learn"
       And I should see "Speakers"

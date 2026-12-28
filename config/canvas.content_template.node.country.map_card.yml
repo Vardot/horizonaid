@@ -1,0 +1,33 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - field.field.node.country.field_country_code
+  - field.field.node.country.field_description
+  - node.type.country
+  module:
+  - canvas
+id: node.country.map_card
+content_entity_type_id: node
+content_entity_type_bundle: country
+content_entity_type_view_mode: map_card
+component_tree:
+  c8a4e0b2-6a0b-4f52-9a0c-7c1f4d5e9b63:
+    uuid: c8a4e0b2-6a0b-4f52-9a0c-7c1f4d5e9b63
+    component_id: sdc.vartheme_bs5_horizonaid.map-info-card
+    inputs:
+      country_code:
+        sourceType: entity-field
+        expression: ℹ︎␜entity:node:country␝field_country_code␞␟value
+      heading:
+        sourceType: entity-field
+        expression: ℹ︎␜entity:node:country␝title␞␟value
+      description:
+        sourceType: entity-field
+        expression: ℹ︎␜entity:node:country␝field_description␞␟value
+      link_url:
+        sourceType: host-entity-url
+        absolute: false
+      link_text: Learn More
+    component_version: active
+exposed_slots: []

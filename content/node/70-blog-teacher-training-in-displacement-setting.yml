@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Teacher training in displacement settings'
+  created:
+    -
+      value: 1782205200
   promote:
     -
       value: true

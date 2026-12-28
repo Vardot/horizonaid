@@ -47,6 +47,10 @@ default:
   field_speakers:
   - value: '<p><strong>Viktor Ilic</strong> - Logistics Lead, Horizon Aid</p><p><strong>Chen Wei</strong> - Supply Chain Analyst</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1827216000
     end_value: 1827228600

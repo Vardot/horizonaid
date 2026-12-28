@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Winter learning continuity'
+  created:
+    -
+      value: 1795510800
   promote:
     -
       value: true

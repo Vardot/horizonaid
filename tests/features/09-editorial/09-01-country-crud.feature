@@ -67,6 +67,8 @@ Feature: Editorial - Country - create, read, update and delete
       And "h1" should have text "Functional testing suite country" within 10 seconds
       And I should see "What we do in the round-trip country."
       And I should see "Round-trip figure"
+    # The country has one figure and no partner: the page shows what there is.
+      And I should not see "went wrong"
 
     # DELETE - and confirm both the content overview and the public alias stop
     # offering it. A delete that only clears the listing is not a delete.

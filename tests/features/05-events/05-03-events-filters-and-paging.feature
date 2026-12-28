@@ -94,8 +94,7 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
       And I should not see "Food security outlook roundtable"
 
   # Reset has to put the visitor back on the whole listing, otherwise anyone who
-  # mis-filters is stranded on an empty page. This is the recovery path the
-  # Resources listing currently lacks (see 04-03).
+  # mis-filters is stranded on an empty page.
   @check @exploratory @fast @local @development @events
   Scenario: Check Reset clears an applied filter and restores the full events listing
     Given I am an anonymous user

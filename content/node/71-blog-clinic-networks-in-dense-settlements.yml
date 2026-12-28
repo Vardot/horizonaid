@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Clinic networks in dense settlements'
+  created:
+    -
+      value: 1793696400
   promote:
     -
       value: true

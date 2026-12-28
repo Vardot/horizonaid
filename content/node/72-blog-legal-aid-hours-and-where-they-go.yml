@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Legal aid hours and where they go'
+  created:
+    -
+      value: 1792486800
   promote:
     -
       value: true

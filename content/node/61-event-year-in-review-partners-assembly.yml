@@ -49,6 +49,10 @@ default:
   field_speakers:
   - value: '<p><strong>Sara Milton</strong> - Director of Partnerships, Horizon Aid</p><p><strong>Youssef Karim</strong> - Head of Partnerships, Horizon Aid</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1828857600
     end_value: 1828870200

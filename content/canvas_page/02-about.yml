@@ -366,7 +366,7 @@ default:
       component_id: sdc.vartheme_bs5_horizonaid.text
       inputs:
         text:
-          value: '<p>Founded in 2004, Horizon Aid grew from a three-person team in Lebanon to work in 16 countries. Our mission remains the same: empower communities with the resources and protection to rebuild.</p>'
+          value: '<p>Our teams live and work where the need is. We arrive with local partners, stay after the headlines fade, and hand over programmes that communities can run themselves.</p>'
           format: canvas_html_block
         text_size: none
         text_color: text-body
@@ -564,7 +564,7 @@ default:
       component_id: sdc.vartheme_bs5_horizonaid.text
       inputs:
         text:
-          value: '<p>Every dollar accounted for. Full visibility for our donors, partners, and communities — always.</p>'
+          value: '<p>We publish what worked and what did not, and we answer first to the people we serve.</p>'
           format: canvas_html_block
         text_size: none
         text_color: text-body
@@ -603,7 +603,7 @@ default:
       component_id: sdc.vartheme_bs5_horizonaid.text
       inputs:
         text:
-          value: '<p>Every dollar accounted for. Full visibility for our donors, partners, and communities — always.</p>'
+          value: '<p>Local teams set the priorities. We bring the funding, the training and the supplies they ask for.</p>'
           format: canvas_html_block
         text_size: none
         text_color: text-body
@@ -649,7 +649,7 @@ default:
       component_id: sdc.vartheme_bs5_horizonaid.text
       inputs:
         text:
-          value: '<p>Every dollar accounted for. Full visibility for our donors, partners, and communities — always.</p>'
+          value: '<p>People choose what they need most. Our support respects their privacy, their voice and their plans.</p>'
           format: canvas_html_block
         text_size: none
         text_color: text-body
@@ -1063,7 +1063,7 @@ default:
         target: self
         ratio: ratio-auto
         fit: object-fit-cover
-        align: me-auto
+        align: mx-auto
         width: w-auto
         rounded: none
         loading: lazy
@@ -1080,7 +1080,7 @@ default:
         target: self
         ratio: ratio-auto
         fit: object-fit-cover
-        align: me-auto
+        align: mx-auto
         width: w-auto
         rounded: none
         loading: lazy
@@ -1097,7 +1097,7 @@ default:
         target: self
         ratio: ratio-auto
         fit: object-fit-cover
-        align: me-auto
+        align: mx-auto
         width: w-auto
         rounded: none
         loading: lazy
@@ -1114,7 +1114,7 @@ default:
         target: self
         ratio: ratio-auto
         fit: object-fit-cover
-        align: me-auto
+        align: mx-auto
         width: w-auto
         rounded: none
         loading: lazy
@@ -1131,7 +1131,7 @@ default:
         target: self
         ratio: ratio-auto
         fit: object-fit-cover
-        align: me-auto
+        align: mx-auto
         width: w-auto
         rounded: none
         loading: lazy

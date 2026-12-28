@@ -72,8 +72,7 @@ default:
     component_id: sdc.vartheme_bs5_horizonaid.text
     inputs:
       text:
-        value: <p>For over two decades, we’ve supported communities too often overlooked.
-          Learn why.</p>
+        value: <p>For over two decades, we’ve supported communities too often overlooked.</p>
         format: canvas_html_block
       text_size: none
       text_color: text-body
@@ -256,13 +255,15 @@ default:
     inputs:
       country_code: SO
       heading: Somalia
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Drought response, livestock support and safe water for
+        pastoralist communities facing repeated failed rains.
+      stat_1_value: 38K+
+      stat_1_label: People with reliable access to safe water
+      stat_2_value: 14K+
+      stat_2_label: Households receiving cash support
+      link_url:
+        uri: internal:/countries/somalia
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -271,13 +272,15 @@ default:
     inputs:
       country_code: BD
       heading: Bangladesh
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Shelter, water and sanitation support in dense displacement
+        settlements exposed to cyclones and monsoon flooding.
+      stat_1_value: 61K+
+      stat_1_label: People reached with shelter and WASH support
+      stat_2_value: 19K+
+      stat_2_label: Shelters upgraded
+      link_url:
+        uri: internal:/countries/bangladesh
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -286,13 +289,12 @@ default:
     inputs:
       country_code: JO
       heading: Jordan
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Cash support, winter supplies and legal aid for refugee
+        families and the towns that host them.
+      stat_1_value: 41K+
+      stat_1_label: Refugees and hosts reached
+      stat_2_value: 6K+
+      stat_2_label: Legal aid cases supported
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -301,13 +303,12 @@ default:
     inputs:
       country_code: EG
       heading: Egypt
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: School places, health referrals and small grants for
+        displaced families building a new life in the cities.
+      stat_1_value: 23K+
+      stat_1_label: Children enrolled in school
+      stat_2_value: 3K+
+      stat_2_label: Family businesses started
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -316,13 +317,12 @@ default:
     inputs:
       country_code: IN
       heading: India
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Flood preparedness, safe water and seed support for farming
+        villages along the great river plains.
+      stat_1_value: 36K+
+      stat_1_label: People with safe water
+      stat_2_value: '210'
+      stat_2_label: Villages with a flood plan
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -331,13 +331,16 @@ default:
     inputs:
       country_code: AF
       heading: Afghanistan
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: One of the most complex humanitarian contexts in the world.
+        We have worked alongside Afghan communities through displacement,
+        conflict and recovery for over a decade.
+      stat_1_value: 48K+
+      stat_1_label: People reached with emergency assistance
+      stat_2_value: 9K+
+      stat_2_label: Children enrolled in safe learning spaces
+      link_url:
+        uri: internal:/countries/afghanistan
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -346,13 +349,15 @@ default:
     inputs:
       country_code: CO
       heading: Colombia
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Legal aid, documentation and integration support for migrant
+        and host communities along the migration corridor.
+      stat_1_value: 33K+
+      stat_1_label: People supported along the corridor
+      stat_2_value: 12K+
+      stat_2_label: Legal consultations delivered
+      link_url:
+        uri: internal:/countries/colombia
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -361,13 +366,15 @@ default:
     inputs:
       country_code: EC
       heading: Ecuador
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Emergency legal aid and protection services for migrant
+        families moving through major border corridors.
+      stat_1_value: 21K+
+      stat_1_label: People supported at border crossings
+      stat_2_value: 7K+
+      stat_2_label: Legal consultations delivered
+      link_url:
+        uri: internal:/countries/ecuador
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -376,13 +383,15 @@ default:
     inputs:
       country_code: KE
       heading: Kenya
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Climate-resilient tools and training that move rural
+        agricultural communities towards long-term food independence.
+      stat_1_value: 34K+
+      stat_1_label: People with improved food security
+      stat_2_value: 12K+
+      stat_2_label: Farmers trained
+      link_url:
+        uri: internal:/countries/kenya
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -391,13 +400,15 @@ default:
     inputs:
       country_code: LB
       heading: Lebanon
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Neighbourhood clinics and medical supply distribution
+        delivering preventative healthcare to underserved communities.
+      stat_1_value: 52K+
+      stat_1_label: Medical consultations provided
+      stat_2_value: 15K+
+      stat_2_label: Children vaccinated
+      link_url:
+        uri: internal:/countries/lebanon
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -406,13 +417,15 @@ default:
     inputs:
       country_code: MM
       heading: Myanmar
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Protection, education support and emergency relief for
+        communities displaced by conflict and flooding.
+      stat_1_value: 26K+
+      stat_1_label: People reached with emergency relief
+      stat_2_value: 8K+
+      stat_2_label: Children in temporary learning spaces
+      link_url:
+        uri: internal:/countries/myanmar
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -421,13 +434,15 @@ default:
     inputs:
       country_code: SS
       heading: South Sudan
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Food security, nutrition and protection support for
+        communities facing conflict, flooding and displacement.
+      stat_1_value: 29K+
+      stat_1_label: People with improved food security
+      stat_2_value: 10K+
+      stat_2_label: Children in nutrition programmes
+      link_url:
+        uri: internal:/countries/south-sudan
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -436,13 +451,15 @@ default:
     inputs:
       country_code: SY
       heading: Syria
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Shelter repair, winter supplies and protection services for
+        displaced families after more than a decade of conflict.
+      stat_1_value: 43K+
+      stat_1_label: People supported with shelter and winter kits
+      stat_2_value: 11K+
+      stat_2_label: Homes repaired
+      link_url:
+        uri: internal:/countries/syria
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -451,13 +468,15 @@ default:
     inputs:
       country_code: UA
       heading: Ukraine
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Rapid emergency relief, shelter restoration and winterization
+        supplies for families in active conflict zones.
+      stat_1_value: 64K+
+      stat_1_label: People reached with emergency relief
+      stat_2_value: 18K+
+      stat_2_label: Homes repaired or insulated
+      link_url:
+        uri: internal:/countries/ukraine
+        options: {}
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -466,13 +485,15 @@ default:
     inputs:
       country_code: YE
       heading: Yemen
-      description: Supporting displaced communities and refugee populations across
-        southern and central regions with emergency shelter, clean water access, and
-        legal protection services.
-      stat_1_value: 2.9M
-      stat_1_label: Internally displaced people reached
-      stat_2_value: 14K
-      stat_2_label: Legal aid cases supported in 2025
+      description: Emergency nutrition, water and health support for families
+        living through one of the world's largest hunger crises.
+      stat_1_value: 57K+
+      stat_1_label: People reached with food and nutrition support
+      stat_2_value: 22K+
+      stat_2_label: Children screened for malnutrition
+      link_url:
+        uri: internal:/countries/yemen
+        options: {}
       link_text: Learn More
   - uuid: d5bc688b-c79c-4973-ad83-191987a0f4fe
     component_id: sdc.vartheme_bs5_horizonaid.section

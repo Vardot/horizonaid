@@ -31,6 +31,15 @@ install:
 config:
   strict: false
   actions:
+    # The layouts show the first category of a blog post and of an event and the
+    # date of an event, and Canvas prints an error where one is missing, so these
+    # fields have to be filled in.
+    field.field.node.blog.field_blog_categories:
+      setRequired: true
+    field.field.node.event.field_event_categories:
+      setRequired: true
+    field.field.node.event.field_when:
+      setRequired: true
     # Canvas makes a component for every block as soon as the block exists, and
     # labels it in the install language, so on a non-English install a component
     # Canvas made before this recipe has another version than the English one
@@ -206,6 +215,33 @@ config:
     views.view.search:
       setProperties:
         display.default.display_options.filters.search_api_fulltext.expose.placeholder: 'Search by keyword'
+        # Results with the same relevance keep one order, so that none is on two pages.
+        display.default.display_options.sorts.created:
+          id: created
+          table: search_api_index_content
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: search_api
+          order: DESC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+        display.default.display_options.sorts.search_api_id:
+          id: search_api_id
+          table: search_api_index_content
+          field: search_api_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: search_api
+          order: ASC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
         display.default.display_options.header:
           result:
             id: result
@@ -2039,7 +2075,7 @@ config:
               container_type: "container"
               background_color: "bg-tertiary"
               text_color: "auto"
-              columns: "33-33-33"
+              columns: 100
               gutter: "gx-5 gy-5"
               padding_block_start: "pt-5"
               padding_block_end: "pb-5"
@@ -2074,59 +2110,18 @@ config:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30060
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30070
-            component_id: sdc.vartheme_bs5_horizonaid.figure
-            component_version: 0a31ebc5be5d97a1
+            component_id: sdc.vartheme_bs5_horizonaid.figures
+            component_version: a0ced58f0418dd97
             inputs:
-              number:
+              numbers:
                 sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_number\u241e0\u241fvalue"
-              description:
+                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_number\u241e\u241fvalue"
+              descriptions:
                 sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_description\u241e0\u241fvalue"
-              background_color: "none"
+                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_description\u241e\u241fvalue"
               align: "text-center"
               number_size: "display-3"
               number_color: "text-secondary"
-              description_size: "fs-6"
-              description_color: "text-body"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30071:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30060
-            slot: col_2
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30071
-            component_id: sdc.vartheme_bs5_horizonaid.figure
-            component_version: 0a31ebc5be5d97a1
-            inputs:
-              number:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_number\u241e1\u241fvalue"
-              description:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_description\u241e1\u241fvalue"
-              background_color: "none"
-              align: "text-center"
-              number_size: "display-3"
-              number_color: "text-secondary"
-              description_size: "fs-6"
-              description_color: "text-body"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30072:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30060
-            slot: col_3
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30072
-            component_id: sdc.vartheme_bs5_horizonaid.figure
-            component_version: 0a31ebc5be5d97a1
-            inputs:
-              number:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_number\u241e2\u241fvalue"
-              description:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_description\u241e2\u241fvalue"
-              background_color: "none"
-              align: "text-center"
-              number_size: "display-3"
-              number_color: "text-secondary"
-              description_size: "fs-6"
-              description_color: "text-body"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30080:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
             component_id: sdc.vartheme_bs5_horizonaid.section
@@ -2175,257 +2170,18 @@ config:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_our_role\u241e\u241fprocessed"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30090:
-            parent_uuid: 06e941e7-d069-4dd7-8ae0-b9173822153d
-            slot: col_1
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
+            slot: col_2
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30090
-            component_id: sdc.vartheme_bs5_horizonaid.card-icon-text
-            component_version: ecf7fdb0e8ac5d2e
+            component_id: sdc.vartheme_bs5_horizonaid.icon-cards
+            component_version: 0feac03ac21b8300
             inputs:
-              icon_alignment: "start"
-              card_border: false
-              background_color: "bg-accent-subtle"
-              padded: true
-              box_shadow: "shadow-none"
-              corner_style: "rounded-4"
-              equal_height: false
-              stretched_link: false
-              link_url: ''
-              link_target: "default"
-          53e4beb0-2210-4fb3-b4be-712d464de737:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30090
-            slot: content
-            uuid: 53e4beb0-2210-4fb3-b4be-712d464de737
-            component_id: sdc.vartheme_bs5_horizonaid.html-code
-            component_version: 656471f14c4594ec
-            inputs:
-              code: "<span class=\"d-inline-flex align-items-center justify-content-center rounded-3 bg-accent\" style=\"width:3.5rem;height:3.5rem\"><img src=\"/themes/contrib/vartheme_bs5_horizonaid/components/foundation/images/assets/icon-people.svg\" alt=\"Community\" style=\"width:1.75rem;height:1.75rem\"></span>"
-          6b150324-e90a-483d-bed5-a9da407d9eca:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30090
-            slot: content
-            uuid: 6b150324-e90a-483d-bed5-a9da407d9eca
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-5"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300a0:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30090
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300a0
-            component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
-            inputs:
-              heading_text:
+              titles:
                 sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_title\u241e0\u241fvalue"
-              level: 3
-              text_size: "h4"
-          96e4e712-d60a-52e7-afbf-152964a7aedf:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30090
-            slot: content
-            uuid: 96e4e712-d60a-52e7-afbf-152964a7aedf
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-0"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300b0:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30090
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300b0
-            component_id: sdc.vartheme_bs5_horizonaid.text
-            component_version: c4ddb22de87220b3
-            inputs:
-              text:
+                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_title\u241e\u241fvalue"
+              texts:
                 sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_text\u241e0\u241fvalue"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30091:
-            parent_uuid: 06e941e7-d069-4dd7-8ae0-b9173822153d
-            slot: col_2
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30091
-            component_id: sdc.vartheme_bs5_horizonaid.card-icon-text
-            component_version: ecf7fdb0e8ac5d2e
-            inputs:
-              icon_alignment: "start"
-              card_border: false
-              background_color: "bg-primary-subtle"
-              padded: true
-              box_shadow: "shadow-none"
-              corner_style: "rounded-4"
-              equal_height: false
-              stretched_link: false
-              link_url: ''
-              link_target: "default"
-          9cce79ef-d156-478b-8ada-fa5039a25d2f:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30091
-            slot: content
-            uuid: 9cce79ef-d156-478b-8ada-fa5039a25d2f
-            component_id: sdc.vartheme_bs5_horizonaid.html-code
-            component_version: 656471f14c4594ec
-            inputs:
-              code: "<span class=\"d-inline-flex align-items-center justify-content-center rounded-3 bg-primary\" style=\"width:3.5rem;height:3.5rem\"><img src=\"/themes/contrib/vartheme_bs5_horizonaid/components/foundation/images/assets/icon-check.svg\" alt=\"Verified\" style=\"width:1.75rem;height:1.75rem\"></span>"
-          4288fe5b-3f37-45d7-99cb-ab5070a61cd0:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30091
-            slot: content
-            uuid: 4288fe5b-3f37-45d7-99cb-ab5070a61cd0
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-5"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300a1:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30091
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300a1
-            component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
-            inputs:
-              heading_text:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_title\u241e1\u241fvalue"
-              level: 3
-              text_size: "h4"
-          a7d56212-2ba4-5a1c-9699-78e16f285978:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30091
-            slot: content
-            uuid: a7d56212-2ba4-5a1c-9699-78e16f285978
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-0"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300b1:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30091
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300b1
-            component_id: sdc.vartheme_bs5_horizonaid.text
-            component_version: c4ddb22de87220b3
-            inputs:
-              text:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_text\u241e1\u241fvalue"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30092:
-            parent_uuid: 79d5ebb6-e8b2-4382-9a12-3a2094c0cc66
-            slot: col_1
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30092
-            component_id: sdc.vartheme_bs5_horizonaid.card-icon-text
-            component_version: ecf7fdb0e8ac5d2e
-            inputs:
-              icon_alignment: "start"
-              card_border: false
-              background_color: "bg-primary-subtle"
-              padded: true
-              box_shadow: "shadow-none"
-              corner_style: "rounded-4"
-              equal_height: false
-              stretched_link: false
-              link_url: ''
-              link_target: "default"
-          54f8ac76-f73f-415f-a528-86454f725f0d:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30092
-            slot: content
-            uuid: 54f8ac76-f73f-415f-a528-86454f725f0d
-            component_id: sdc.vartheme_bs5_horizonaid.html-code
-            component_version: 656471f14c4594ec
-            inputs:
-              code: "<span class=\"d-inline-flex align-items-center justify-content-center rounded-3 bg-primary\" style=\"width:3.5rem;height:3.5rem\"><img src=\"/themes/contrib/vartheme_bs5_horizonaid/components/foundation/images/assets/icon-handshake.svg\" alt=\"Partnership\" style=\"width:1.75rem;height:1.75rem\"></span>"
-          11548433-d47a-4021-924a-fc20a607873e:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30092
-            slot: content
-            uuid: 11548433-d47a-4021-924a-fc20a607873e
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-5"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300a2:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30092
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300a2
-            component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
-            inputs:
-              heading_text:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_title\u241e2\u241fvalue"
-              level: 3
-              text_size: "h4"
-          3d2edb32-ad81-5115-b4f1-e44b0ee80f82:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30092
-            slot: content
-            uuid: 3d2edb32-ad81-5115-b4f1-e44b0ee80f82
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-0"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300b2:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30092
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300b2
-            component_id: sdc.vartheme_bs5_horizonaid.text
-            component_version: c4ddb22de87220b3
-            inputs:
-              text:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_text\u241e2\u241fvalue"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30093:
-            parent_uuid: 79d5ebb6-e8b2-4382-9a12-3a2094c0cc66
-            slot: col_2
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30093
-            component_id: sdc.vartheme_bs5_horizonaid.card-icon-text
-            component_version: ecf7fdb0e8ac5d2e
-            inputs:
-              icon_alignment: "start"
-              card_border: false
-              background_color: "bg-accent-subtle"
-              padded: true
-              box_shadow: "shadow-none"
-              corner_style: "rounded-4"
-              equal_height: false
-              stretched_link: false
-              link_url: ''
-              link_target: "default"
-          71dcc6d5-5363-465d-a255-174cd3b0fab1:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30093
-            slot: content
-            uuid: 71dcc6d5-5363-465d-a255-174cd3b0fab1
-            component_id: sdc.vartheme_bs5_horizonaid.html-code
-            component_version: 656471f14c4594ec
-            inputs:
-              code: "<span class=\"d-inline-flex align-items-center justify-content-center rounded-3 bg-accent\" style=\"width:3.5rem;height:3.5rem\"><img src=\"/themes/contrib/vartheme_bs5_horizonaid/components/foundation/images/assets/icon-search.svg\" alt=\"Continuity\" style=\"width:1.75rem;height:1.75rem\"></span>"
-          722efca9-c7ac-4fd1-af3b-8800878f7878:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30093
-            slot: content
-            uuid: 722efca9-c7ac-4fd1-af3b-8800878f7878
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-5"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300a3:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30093
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300a3
-            component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
-            inputs:
-              heading_text:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_title\u241e3\u241fvalue"
-              level: 3
-              text_size: "h4"
-          db1ab5a0-02dc-5f6a-8703-24ffdbd2a07c:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30093
-            slot: content
-            uuid: db1ab5a0-02dc-5f6a-8703-24ffdbd2a07c
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-0"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300b3:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30093
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300b3
-            component_id: sdc.vartheme_bs5_horizonaid.text
-            component_version: c4ddb22de87220b3
-            inputs:
-              text:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_text\u241e3\u241fvalue"
+                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_text\u241e\u241fvalue"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300d0:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d0
             component_id: sdc.vartheme_bs5_horizonaid.section
@@ -2488,74 +2244,13 @@ config:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d1
             slot: countries
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300e0
-            component_id: sdc.vartheme_bs5_horizonaid.map-info-card
-            component_version: e8af5ab2d49aae2e
+            component_id: block.views_block.countries-program_map
+            component_version: 9bf9f273e4edea34
             inputs:
-              country_code:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e0\u241fentity\u241c\u241centity:node:country\u241dfield_country_code\u241e\u241fvalue"
-              heading:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e0\u241fentity\u241c\u241centity:node:country\u241dtitle\u241e\u241fvalue"
-              description:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e0\u241fentity\u241c\u241centity:node:country\u241dfield_description\u241e\u241fvalue"
-              stat_1_value: ''
-              stat_1_label: ''
-              stat_2_value: ''
-              stat_2_label: ''
-              link_url:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e0\u241fentity\u241c\u241centity:node:country\u241dpath\u241e\u241falias"
-              link_text: "Learn More"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300e1:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d1
-            slot: countries
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300e1
-            component_id: sdc.vartheme_bs5_horizonaid.map-info-card
-            component_version: e8af5ab2d49aae2e
-            inputs:
-              country_code:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e1\u241fentity\u241c\u241centity:node:country\u241dfield_country_code\u241e\u241fvalue"
-              heading:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e1\u241fentity\u241c\u241centity:node:country\u241dtitle\u241e\u241fvalue"
-              description:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e1\u241fentity\u241c\u241centity:node:country\u241dfield_description\u241e\u241fvalue"
-              stat_1_value: ''
-              stat_1_label: ''
-              stat_2_value: ''
-              stat_2_label: ''
-              link_url:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e1\u241fentity\u241c\u241centity:node:country\u241dpath\u241e\u241falias"
-              link_text: "Learn More"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300e2:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d1
-            slot: countries
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300e2
-            component_id: sdc.vartheme_bs5_horizonaid.map-info-card
-            component_version: e8af5ab2d49aae2e
-            inputs:
-              country_code:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e2\u241fentity\u241c\u241centity:node:country\u241dfield_country_code\u241e\u241fvalue"
-              heading:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e2\u241fentity\u241c\u241centity:node:country\u241dtitle\u241e\u241fvalue"
-              description:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e2\u241fentity\u241c\u241centity:node:country\u241dfield_description\u241e\u241fvalue"
-              stat_1_value: ''
-              stat_1_label: ''
-              stat_2_value: ''
-              stat_2_label: ''
-              link_url:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_countries\u241e2\u241fentity\u241c\u241centity:node:country\u241dpath\u241e\u241falias"
-              link_text: "Learn More"
+              label: ''
+              label_display: "0"
+              views_label: ''
+              exposed: []
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30040:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30040
             component_id: sdc.vartheme_bs5_horizonaid.section
@@ -2676,54 +2371,6 @@ config:
               alignment: "inline"
               full_width: false
               radius: "rounded-pill"
-          06e941e7-d069-4dd7-8ae0-b9173822153d:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
-            slot: col_2
-            uuid: 06e941e7-d069-4dd7-8ae0-b9173822153d
-            component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
-            inputs:
-              bg_edge2edge: false
-              container_type: "none"
-              background_color: "none"
-              text_color: "auto"
-              columns: "50-50"
-              gutter: "gx-4 gy-4"
-              padding_block_start: "pt-0"
-              padding_block_end: "pb-0"
-              vertical_alignment: "align-items-stretch"
-              horizontal_alignment: "text-start"
-              section_header: false
-              section_footer: false
-              aos_once: false
-          adcad2a0-b900-4381-8c7c-d56d24141a4f:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
-            slot: col_2
-            uuid: adcad2a0-b900-4381-8c7c-d56d24141a4f
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-3"
-          79d5ebb6-e8b2-4382-9a12-3a2094c0cc66:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
-            slot: col_2
-            uuid: 79d5ebb6-e8b2-4382-9a12-3a2094c0cc66
-            component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
-            inputs:
-              bg_edge2edge: false
-              container_type: "none"
-              background_color: "none"
-              text_color: "auto"
-              columns: "50-50"
-              gutter: "gx-4 gy-4"
-              padding_block_start: "pt-0"
-              padding_block_end: "pb-0"
-              vertical_alignment: "align-items-stretch"
-              horizontal_alignment: "text-start"
-              section_header: false
-              section_footer: false
-              aos_once: false
       repointComponentTreeToTheme:
         theme: default
     canvas.content_template.node.program.text_card_medium:
@@ -3512,6 +3159,18 @@ config:
               weight: fw-bold
               text_color: text-secondary
               size: fs-6
+          7f1c2a80-5d31-4e07-9a11-c0b3e5f10a29:
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
+            slot: col_1
+            uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a29
+            component_id: sdc.vartheme_bs5_horizonaid.text
+            component_version: c4ddb22de87220b3
+            inputs:
+              text:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:event␝field_location␞␟value
+              text_size: fs-6
+              text_color: text-secondary
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a28:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
             slot: col_1
@@ -3533,8 +3192,8 @@ config:
               label: Register Today
               href:
                 sourceType: entity-field
-                expression: ℹ︎␜entity:node:event␝field_registration_url␞␟uri
-              target: blank
+                expression: ℹ︎␜entity:node:event␝field_registration_url␞␟url
+              target: self
               disabled: false
               icon: arrow-up-right
               icon_first: false

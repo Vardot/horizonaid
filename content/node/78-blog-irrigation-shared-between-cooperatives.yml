@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Irrigation shared between cooperatives'
+  created:
+    -
+      value: 1787043600
   promote:
     -
       value: true

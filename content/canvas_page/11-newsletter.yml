@@ -195,7 +195,7 @@ default:
     uuid: 7f1c2a80-5d31-4e07-9a11-f00000000214
     component_id: sdc.vartheme_bs5_horizonaid.icon
     inputs:
-      icon: check
+      icon: shield-check
       icon_size: fs-2
       color: text-primary
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000221

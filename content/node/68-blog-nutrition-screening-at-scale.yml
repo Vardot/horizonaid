@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Nutrition screening at scale'
+  created:
+    -
+      value: 1785834000
   promote:
     -
       value: true

@@ -279,7 +279,7 @@ default:
       full_width: false
       radius: rounded-pill
       href:
-        uri: internal:/countries
+        uri: internal:/impact
         options: {}
   - parent_uuid: 71a640b8-79d3-4a96-9b7a-4a5c2044de25
     slot: col_1
@@ -598,7 +598,7 @@ default:
       target: self
       ratio: ratio-auto
       fit: object-fit-cover
-      align: me-auto
+      align: mx-auto
       width: w-auto
       rounded: none
       loading: lazy
@@ -614,7 +614,7 @@ default:
       target: self
       ratio: ratio-auto
       fit: object-fit-cover
-      align: me-auto
+      align: mx-auto
       width: w-auto
       rounded: none
       loading: lazy
@@ -630,7 +630,7 @@ default:
       target: self
       ratio: ratio-auto
       fit: object-fit-cover
-      align: me-auto
+      align: mx-auto
       width: w-auto
       rounded: none
       loading: lazy
@@ -646,7 +646,7 @@ default:
       target: self
       ratio: ratio-auto
       fit: object-fit-cover
-      align: me-auto
+      align: mx-auto
       width: w-auto
       rounded: none
       loading: lazy
@@ -662,7 +662,7 @@ default:
       target: self
       ratio: ratio-auto
       fit: object-fit-cover
-      align: me-auto
+      align: mx-auto
       width: w-auto
       rounded: none
       loading: lazy

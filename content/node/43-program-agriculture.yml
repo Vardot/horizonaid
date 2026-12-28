@@ -9,7 +9,7 @@ _meta:
     947f4ea9-048e-4e0f-a75c-23ebc9d272a7: node
     66ec1f96-5a6b-44ac-a396-5102b47df634: node
     20a27553-c0f7-44bf-adb9-383e46972dff: media
-    7fd1d440-8109-40c6-8f18-a57b015ac54e: media
+    2703edeb-c3da-4295-a7f9-956add15af88: media
     8c70ebd1-3906-49e7-a05c-1a9929013425: taxonomy_term
 default:
   revision_uid:
@@ -118,7 +118,7 @@ default:
       format: content_format
   field_on_the_ground_image:
     -
-      entity: 7fd1d440-8109-40c6-8f18-a57b015ac54e
+      entity: 2703edeb-c3da-4295-a7f9-956add15af88
   field_our_role:
     -
       value: 'We supply climate-resilient inputs, build shared irrigation, and hand cooperatives the training to run both.'

@@ -33,6 +33,7 @@ Feature: Quality - Accessibility - Document structure on every page type
       | Donate               | /donate                                     |
       | Newsletter           | /newsletter                                 |
       | Search               | /search                                     |
+      | Tag                  | /taxonomy/term/1                            |
       | Terms and Conditions | /terms-and-conditions                       |
 
     Examples:

@@ -39,3 +39,11 @@ Feature: Website Base Requirements - Front-end pages render
      Then I should not see "The website encountered an unexpected error"
       And "header[role='banner']" should be visible
       And "footer" should be visible
+
+  # Reads the recipe's own files, so that a menu link or a button on a page no
+  # other scenario opens is checked too.
+  @check @local @development @staging @production
+  Scenario: Every link and button in the pages, patterns and menus leads somewhere
+    Given I am an anonymous user
+     Then every button the recipe ships should have an address
+      And every internal link the recipe ships should open

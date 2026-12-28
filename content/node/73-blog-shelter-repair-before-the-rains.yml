@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Shelter repair before the rains'
+  created:
+    -
+      value: 1788858000
   promote:
     -
       value: true
