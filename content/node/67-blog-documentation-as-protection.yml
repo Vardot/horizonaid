@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Documentation as protection'
+  created:
+    -
+      value: 1790067600
   promote:
     -
       value: true

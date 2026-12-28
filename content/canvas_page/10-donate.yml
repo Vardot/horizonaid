@@ -57,10 +57,30 @@ default:
       component_id: sdc.vartheme_bs5_horizonaid.text
       inputs:
         text:
-          value: '<p>For over two decades, we’ve supported communities too often overlooked. Learn why.</p>'
+          value: '<p>For over two decades, we’ve supported communities too often overlooked.</p>'
           format: canvas_html_block
         text_size: none
         text_color: text-body
+    -
+      parent_uuid: 259f9fc8-8b3c-4308-a8c5-27cba0a965ce
+      slot: content
+      uuid: 5f0c8a52-3d1b-4f7e-9c46-b1a7e2d95c30
+      component_id: sdc.vartheme_bs5_horizonaid.button
+      inputs:
+        variant: btn-primary
+        outline: false
+        size: btn-md
+        label: 'Contact Us'
+        target: self
+        disabled: false
+        icon: none
+        icon_first: false
+        alignment: inline
+        full_width: false
+        radius: rounded-pill
+        href:
+          uri: 'internal:/contact-us'
+          options: {  }
   path:
     -
       alias: /donate

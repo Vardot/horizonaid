@@ -47,6 +47,10 @@ default:
   field_speakers:
   - value: '<p><strong>Fatima Zahra</strong> - Livelihoods Advisor, Horizon Aid</p><p><strong>Kofi Mensah</strong> - Financial Inclusion Specialist, Inclusive Futures</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1818057600
     end_value: 1818070200

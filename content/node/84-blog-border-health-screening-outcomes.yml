@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Border health screening outcomes'
+  created:
+    -
+      value: 1794301200
   promote:
     -
       value: true

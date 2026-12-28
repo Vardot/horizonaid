@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Cash support and market recovery'
+  created:
+    -
+      value: 1788253200
   promote:
     -
       value: true

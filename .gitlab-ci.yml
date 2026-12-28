@@ -342,6 +342,10 @@ workflow:
     # that is merged and released.
     - composer config repositories.recipe-installer-kit-mr26 vcs https://git.drupalcode.org/issue/recipe_installer_kit-3574343.git
     - composer require --no-update "drupal/recipe_installer_kit:dev-3574343-allow-drush-15-for#45cdcf07b1b6bdd2aeebc19ec7e17b48498dbc70 as 1.0.4"
+    # drupal/core-recommended 12.0.1 allows masterminds/html5 ~2.12.0 only, and
+    # Composer refuses that version because of its advisories. Install the fixed
+    # one in its place until a core release allows it.
+    - composer require "masterminds/html5:2.13.1 as 2.12.0" --no-update --no-interaction
     - composer require drupal/horizonaid:@dev --no-interaction --no-progress --prefer-dist --with-all-dependencies
     # = Assert the wiring took effect, so a silent no-op cannot pass =
     - test -d recipes/horizonaid || (echo "❌ recipes/horizonaid missing" && exit 1)
@@ -425,7 +429,7 @@ workflow:
     # It fills the search index and publishes the sitemap. Otherwise the smoke
     # checks below start cron and stop the web server in the middle of it, and
     # the database dump then blocks the next cron run for 15 minutes.
-    - ./vendor/bin/drush --uri=http://127.0.0.1:8888 cron
+    - $DPHP '\Drupal::service("cron")->run();'
     # = Quick light smoke checks: the installed site actually serves =
     # Deliberately cheap - seconds, not minutes: a served front page, a couple of
     # routes, the recipe's own content, a clean log. No cucumber, no browser. The
@@ -543,7 +547,7 @@ workflow:
     - cd "$CI_PROJECT_DIR"
     - npm install --no-audit --no-fund
     - ./node_modules/.bin/playwright install chromium
-    # Build the XML sitemap for the SEO scenarios; cron never runs here.
+    # Build the XML sitemap again for the SEO scenarios.
     - $DPHP '\Drupal::service("simple_sitemap.generator")->rebuildQueue()->generate("backend");'
     # Answer the Drupal CMS telemetry prompt. Unanswered, its dialog form takes
     # the sticky actions on admin pages, so node forms lose "Published".

@@ -12,11 +12,12 @@ Feature: Impact and Donate - Donate page - The site-wide donate call to action
   # with the right href sitting under an overlay is still a lost donation.
   #
   # What is deliberately NOT asserted: a donation form. The Canvas page the
-  # 1.0.x recipe ships today is a banner, a heading and one paragraph. There is
-  # no webform, no amount picker and no payment step on it. Writing form
-  # scenarios now would mean testing a feature nobody has built, and a scenario
-  # asserting the ABSENCE of a form would only ossify the gap. When the donation
-  # form lands, its scenarios belong here beside these.
+  # 1.0.x recipe ships today is a banner, a heading, one paragraph and a button
+  # to the contact page. There is no webform, no amount picker and no payment
+  # step on it. Writing form scenarios now would mean testing a feature nobody
+  # has built, and a scenario asserting the ABSENCE of a form would only ossify
+  # the gap. When the donation form lands, its scenarios belong here beside
+  # these.
 
   @check @critical @acceptance @slow @local @development @staging @production @donate
   Scenario: Check the Donate page renders its heading and its invitation
@@ -26,6 +27,7 @@ Feature: Impact and Donate - Donate page - The site-wide donate call to action
      Then I should see "Donate" in the "main" element
       And I should see "For over two decades"
       And I should see "communities too often overlooked"
+      And the link "Contact Us" with the href "/contact-us" within the element "main" should exist
       And "nav[aria-label='breadcrumb']" should be visible within 10 seconds
       And I should not see "The website encountered an unexpected error"
       And I should not see "Page not found"

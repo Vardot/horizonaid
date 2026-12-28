@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Seed banks that outlast the programme'
+  created:
+    -
+      value: 1784624400
   promote:
     -
       value: true

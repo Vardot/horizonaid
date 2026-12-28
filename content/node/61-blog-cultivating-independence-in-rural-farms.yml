@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Cultivating independence in rural farms'
+  created:
+    -
+      value: 1797325200
   promote:
     -
       value: true

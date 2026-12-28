@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.map_card
+label: 'Map card'
+description: 'The card that opens over a country on a map.'
+targetEntityType: node
+cache: true

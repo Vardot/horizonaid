@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Protection cases in active conflict'
+  created:
+    -
+      value: 1786438800
   promote:
     -
       value: true

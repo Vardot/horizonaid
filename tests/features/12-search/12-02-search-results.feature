@@ -51,6 +51,13 @@ Feature: Search - The results page - A heading, a keyword bar, a filter rail and
      Then I should see text matching "Showing 1-\d+ of \d+"
       And the element ".view-display-id-results_block .view-content" should appear after the element ".view-display-id-results_block .view-header"
 
+  # Many results share one relevance. Without a second order they would move
+  # between the pages: some shown twice, others never.
+  @check @regression @local @development @search
+  Scenario: Verify every result is on one page of the results only
+    Given I am an anonymous user
+     Then no ".view-display-id-results_block .view-content a" link should be on two pages of "/search?keywords=the"
+
   # Each result is one card: one heading and one link, the card's own.
   @check @acceptance @critical @local @development @staging @production @search
   Scenario: Check every result card carries one heading and one link

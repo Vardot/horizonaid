@@ -47,6 +47,13 @@ Feature: Resources - Resources listing - Cards, pager and exposed filters
      Then I should see text matching "Showing 1-12 of \d+"
       And I see visible pagination
 
+  # Resources published in the same second have no order of their own: they would
+  # move between the pages, and a visitor would find some twice and others never.
+  @check @regression @local @development @resources
+  Scenario: Verify every resource is on one page of the listing only
+    Given I am an anonymous user
+     Then no "main .view-blog a[href^='/resources/']" link should be on two pages of "/resources"
+
   # The exposed block carries three filters. Assert the visitor-facing labels AND
   # the empty option each select opens on ("Search Program", "Select type"), so a
   # relabelled or dropped filter fails by name instead of leaving the listing

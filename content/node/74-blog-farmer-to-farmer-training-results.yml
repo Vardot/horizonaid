@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Farmer-to-farmer training results'
+  created:
+    -
+      value: 1787648400
   promote:
     -
       value: true

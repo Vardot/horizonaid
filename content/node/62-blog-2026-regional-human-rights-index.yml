@@ -24,6 +24,9 @@ default:
   title:
     -
       value: '2026 regional human rights index'
+  created:
+    -
+      value: 1790672400
   promote:
     -
       value: true

@@ -47,6 +47,10 @@ default:
   field_speakers:
   - value: '<p><strong>Leila Haddad</strong> - Protection Coordinator, Horizon Aid</p><p><strong>Marcus Bell</strong> - Refugee Law Advisor, Open Borders Institute</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1813219200
     end_value: 1813231800

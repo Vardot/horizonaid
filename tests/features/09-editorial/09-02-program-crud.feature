@@ -50,6 +50,8 @@ Feature: Editorial - Program - create, read, update and delete
      Then the response status code should be 200
       And "h1" should have text "Functional testing suite program" within 10 seconds
       And I should see "What the round-trip program does."
+    # The program has one country and no figure: the page shows what there is.
+      And I should not see "went wrong"
 
     # DELETE - and confirm the public alias stops resolving.
     Given I am a logged in user with the "webmaster" user

@@ -1,0 +1,14 @@
+langcode: en
+status: true
+dependencies:
+  config:
+  - core.entity_view_mode.node.map_card
+  - node.type.country
+  module:
+  - canvas
+id: node.country.map_card
+targetEntityType: node
+bundle: country
+mode: map_card
+content: {}
+hidden: {}

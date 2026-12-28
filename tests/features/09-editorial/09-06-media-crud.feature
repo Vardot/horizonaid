@@ -174,6 +174,7 @@ Feature: Editorial - Media - upload, read, rename and delete
       And I wait until the page is loaded
       And I fill in "Title" with "Functional testing suite media carrier"
       And I fill in "Description" with "A Resource carrying an uploaded featured image."
+      And I select "News" from "Categories"
       And I open the "field_featured_image" media library
       And I wait for the modal to appear
      Then I should see "Add or select media" in the modal

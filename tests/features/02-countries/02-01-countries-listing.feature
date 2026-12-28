@@ -92,3 +92,22 @@ Feature: Countries - Countries listing - Cards, keyword filter and ordering
      Then the path should be "/countries/south-sudan"
       And "h1" should have text "South Sudan" within 10 seconds
       And I should see "Our Role"
+
+  # The global map above the listing answers the same question by geography. A
+  # visitor picks a country on it, and the card behind the shape says what is done
+  # there and leads to that country's page. The cards start hidden by design, so
+  # their presence and their destination are asserted, never their visibility.
+  @check @regression @fast @local @development @countries
+  Scenario Outline: Check the map on the countries page leads to the <name> country page
+    Given I am an anonymous user
+     When I go to "/countries"
+      And I wait until the page is loaded
+     Then "main .map" should be visible within 10 seconds
+      And "main .map svg path[data-iso-a2='<iso>']" should be visible within 10 seconds
+      And the link "Learn More" with the href "<path>" within the element "main .map" should exist
+
+    Examples: Countries on the map
+      | name        | iso | path                   |
+      | Afghanistan | AF  | /countries/afghanistan |
+      | Somalia     | SO  | /countries/somalia     |
+      | South Sudan | SS  | /countries/south-sudan |

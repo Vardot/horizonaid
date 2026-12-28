@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Winterisation reaches frontline households'
+  created:
+    -
+      value: 1796115600
   promote:
     -
       value: true

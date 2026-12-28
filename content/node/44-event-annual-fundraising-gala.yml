@@ -47,6 +47,10 @@ default:
   field_speakers:
   - value: '<p><strong>Sara Milton</strong> - Director of Partnerships, Horizon Aid</p><p><strong>Daniel Osei</strong> - Programme Director, West Africa</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1814515200
     end_value: 1814527800

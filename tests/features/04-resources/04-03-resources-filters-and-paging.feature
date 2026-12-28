@@ -112,13 +112,8 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
       And I should see "Clinic networks in dense settlements"
       And I should see "School feeding and attendance"
 
-  # Paging is proved by the range moving on and by the pager's own state, never by
-  # which item sits on which page. Every node the recipe ships carries the same
-  # created timestamp and this listing sorts on sticky then created with no
-  # tiebreaker, so the database is free to order tied rows differently per request
-  # and a row can appear on two pages across two requests. Naming an item on a page
-  # would make this a coin toss rather than a test; the defect is reported on its
-  # own rather than encoded here.
+  # The range and the state of the pager prove the paging. Every shipped post has
+  # its own date, so the last page always ends with the oldest one.
   @check @acceptance @local @development @resources
   Scenario: Check paging the resources listing moves the range on
     Given I am an anonymous user
@@ -135,17 +130,26 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
       And I wait until the page is loaded
      Then I should see text matching "Showing \d+-\d+ of \d+"
       And I should not see text matching "Showing 1-12 of"
-      And "a[href='/resources/cultivating-independence-rural-farms']" should be attached within 10 seconds
+      And "a[href='/resources/teacher-training-displacement-settings']" should be attached within 10 seconds
 
-  # Navigating back to /resources must serve the unfiltered listing again, which
-  # is how a visitor recovers from a search that found nothing.
-  #
-  # DELIBERATELY NOT COVERED: the Reset button on this listing. The exposed block
-  # posts Reset to the Blog view's feed path (/blog/feed), so the visitor lands on
-  # a 404 instead of the cleared listing. That is a defect in the recipe's exposed
-  # filter block, not a behaviour to enshrine in a passing test, and it is
-  # reported separately. The Events listing's Reset works and is covered in
-  # 05-03.
+  # Reset has to put the visitor back on the whole listing, otherwise anyone who
+  # mis-filters is stranded on an empty page.
+  @check @exploratory @local @development @resources
+  Scenario: Check Reset clears an applied filter and restores the full resources listing
+    Given I am an anonymous user
+     When I go to "/resources"
+      And I wait until the page is loaded
+      And I fill in "Search Keyword" with "clinic networks"
+      And I click the "Apply Filters" button
+      And I wait until the page is loaded
+     Then I should not see "School feeding and attendance"
+     When I click the "Reset" button
+      And I wait until the page is loaded
+     Then "input[name='search']" should have value ""
+      And I should see "School feeding and attendance"
+      And I should see text matching "Showing 1-12 of \d+"
+
+  # Navigating back to /resources must serve the unfiltered listing again too.
   @check @exploratory @local @development @resources
   Scenario: Verify returning to the resources listing clears an applied keyword
     Given I am an anonymous user

@@ -47,6 +47,10 @@ default:
   field_speakers:
   - value: '<p><strong>Hala Mansour</strong> - Cash Programming Lead, Horizon Aid</p><p><strong>Peter Njoroge</strong> - Social Protection Advisor</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1822377600
     end_value: 1822390200

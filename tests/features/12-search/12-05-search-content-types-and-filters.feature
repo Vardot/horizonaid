@@ -95,7 +95,7 @@ Feature: Search - Content types and combined filters - Every indexed type render
      Then the url should match "keywords=water"
       And the url should match "published=4"
 
-  @wip @check @acceptance @local @development @staging @production @search
+  @check @acceptance @local @development @staging @production @search
   Scenario: Check a new keyword keeps the ticked Content Type
     Given I am an anonymous user
      When I go to "/search?keywords=the&f[0]=content_type:event"

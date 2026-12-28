@@ -56,5 +56,5 @@ component_tree:
     inputs:
       text:
         sourceType: entity-field
-        expression: ℹ︎␜entity:node:event␝field_description␞0␟value
+        expression: ℹ︎␜entity:node:event␝field_description␞␟value
 exposed_slots: {}

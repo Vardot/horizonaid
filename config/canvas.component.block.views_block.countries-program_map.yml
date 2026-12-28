@@ -1,0 +1,26 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.countries
+  module:
+    - views
+active_version: 9bf9f273e4edea34
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:countries-program_map'
+        label: 'Countries: Countries of a program'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Countries: Countries of a program'
+id: block.views_block.countries-program_map
+provider: views
+source: block
+source_local_id: 'views_block:countries-program_map'

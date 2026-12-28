@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Safe learning spaces after displacement'
+  created:
+    -
+      value: 1785229200
   promote:
     -
       value: true

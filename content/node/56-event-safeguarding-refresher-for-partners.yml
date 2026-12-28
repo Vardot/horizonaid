@@ -47,6 +47,10 @@ default:
   field_speakers:
   - value: '<p><strong>Nadia Rahman</strong> - Child Protection Specialist, Horizon Aid</p><p><strong>Claire Dubois</strong> - Safeguarding Advisor, Humanitarian Standards Group</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1823673600
     end_value: 1823686200

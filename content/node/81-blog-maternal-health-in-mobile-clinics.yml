@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Maternal health in mobile clinics'
+  created:
+    -
+      value: 1784019600
   promote:
     -
       value: true

@@ -25,13 +25,15 @@ Feature: Editorial - Resource - create, read, update and delete
     Given I am a logged in user with the "webmaster" user
      Then I should see "Log out"
 
-    # CREATE - Title and Description are required; Content is the rich text body.
+    # CREATE - Title, Description and Categories are required; Content is the
+    # rich text body.
     # "Published" is chosen explicitly, because the workflow's default is Draft.
      When I go to "/node/add/blog"
       And I wait until the page is loaded
      Then I should see "Create Blog post"
      When I fill in "Title" with "Functional testing suite resource"
       And I fill in "Description" with "A Resource created by the Horizon Aid functional testing suite."
+      And I select "News" from "Categories"
       And I fill in the rich text editor field "Content" with "<p>The body of the round-trip resource.</p>"
       And I select "Published" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
@@ -95,6 +97,7 @@ Feature: Editorial - Resource - create, read, update and delete
       And I wait until the page is loaded
       And I fill in "Title" with "Functional testing suite edited resource"
       And I fill in "Description" with "A Resource the suite is about to edit."
+      And I select "News" from "Categories"
       And I fill in the rich text editor field "Content" with "<p>The first version of the resource body.</p>"
       And I select "Published" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
@@ -153,6 +156,7 @@ Feature: Editorial - Resource - create, read, update and delete
       And I wait until the page is loaded
      Then I should see "Title field is required"
       And I should see "Description field is required"
+      And I should see "Categories field is required"
       And I should not see "has been created"
 
   # A Resource left in the workflow's default Draft state must not be readable by
@@ -167,6 +171,7 @@ Feature: Editorial - Resource - create, read, update and delete
       And I wait until the page is loaded
       And I fill in "Title" with "Functional testing suite draft resource"
       And I fill in "Description" with "This draft must never be readable by an anonymous visitor."
+      And I select "News" from "Categories"
       And I select "Draft" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded

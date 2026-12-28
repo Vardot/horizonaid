@@ -49,6 +49,10 @@ default:
   field_speakers:
   - value: '<p><strong>Reem Saleh</strong> - Education Programme Lead, Horizon Aid</p><p><strong>Jonas Weber</strong> - Education in Emergencies Advisor, UNICEF</p>'
     format: full_html
+  field_registration_url:
+  - uri: 'internal:/contact-us'
+    title: ''
+    options: {  }
   field_when:
   - value: 1828339200
     end_value: 1828438200

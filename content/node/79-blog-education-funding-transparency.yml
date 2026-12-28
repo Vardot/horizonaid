@@ -24,6 +24,9 @@ default:
   title:
     -
       value: 'Education funding transparency'
+  created:
+    -
+      value: 1783414800
   promote:
     -
       value: true

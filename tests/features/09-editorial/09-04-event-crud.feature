@@ -10,9 +10,8 @@ Feature: Editorial - Event - create, read, update and delete
   # read back off the reopened form AND asserted on the rendered page, where it
   # appears in the site's own long-date format.
   #
-  # The venue (Location) is filled and read back off the form but never asserted on
-  # the rendered page: the Event content template does not output it at all on this
-  # build. That is reported to the maintainers rather than asserted either way here.
+  # The venue (Location) is read back off the form and off the rendered page, where
+  # it stands under the date.
   #
   # Every event created here is scheduled far in the future so it never collides
   # with the 24 shipped demo events (latest is December 2027), and it is deleted
@@ -41,6 +40,7 @@ Feature: Editorial - Event - create, read, update and delete
      Then I should see "Create Event"
      When I fill in "Title" with "Functional testing suite event"
       And I fill in "Description" with "An Event created by the Horizon Aid functional testing suite."
+      And I fill in "field_event_categories[target_id]" with "Webinar"
       And I fill in "Location" with "Test Hall, Ground Floor"
       And I fill in "edit-field-when-0-time-wrapper-value-date" with "2030-05-14" by its "id" attribute
       And I fill in "edit-field-when-0-time-wrapper-value-time" with "09:00" by its "id" attribute
@@ -67,6 +67,7 @@ Feature: Editorial - Event - create, read, update and delete
       And I should see "An Event created by the Horizon Aid functional testing suite."
       And I should see "The body of the round-trip event."
       And I should see "14 May 2030"
+      And I should see "Test Hall, Ground Floor"
 
     # DELETE - and confirm the public alias stops resolving.
     Given I am a logged in user with the "webmaster" user
@@ -117,6 +118,7 @@ Feature: Editorial - Event - create, read, update and delete
       And I wait until the page is loaded
       And I fill in "Title" with "Functional testing suite moved event"
       And I fill in "Description" with "An Event the suite is about to move."
+      And I fill in "field_event_categories[target_id]" with "Webinar"
       And I fill in "Location" with "Test Hall, Ground Floor"
       And I fill in "edit-field-when-0-time-wrapper-value-date" with "2030-05-14" by its "id" attribute
       And I fill in "edit-field-when-0-time-wrapper-value-time" with "09:00" by its "id" attribute
@@ -155,6 +157,7 @@ Feature: Editorial - Event - create, read, update and delete
       And I wait until the page is loaded
      Then I should see "20 June 2030"
       And I should not see "14 May 2030"
+      And I should see "Main Auditorium, First Floor"
 
     # Clean up the event this scenario created.
     Given I am a logged in user with the "webmaster" user
@@ -182,7 +185,7 @@ Feature: Editorial - Event - create, read, update and delete
       And I should not see "Functional testing suite moved event" in the "table" element
 
   @check @regression @slow @crud @editorial @local @development
-  Scenario: Verify that an Event cannot be saved without a title
+  Scenario: Verify that an Event cannot be saved without a title and a type
     Given I am a logged in user with the "webmaster" user
      Then I should see "Log out"
      When I go to "/node/add/event"
@@ -191,6 +194,7 @@ Feature: Editorial - Event - create, read, update and delete
      When I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "Title field is required"
+      And I should see "Type field is required"
       And I should not see "has been created"
 
   # An unpublished Event must not be readable by the public.
@@ -202,6 +206,7 @@ Feature: Editorial - Event - create, read, update and delete
       And I wait until the page is loaded
       And I fill in "Title" with "Functional testing suite unpublished event"
       And I fill in "Description" with "This event must never be readable by an anonymous visitor."
+      And I fill in "field_event_categories[target_id]" with "Webinar"
       And I fill in "edit-field-when-0-time-wrapper-value-date" with "2030-07-01" by its "id" attribute
       And I fill in "edit-field-when-0-time-wrapper-value-time" with "09:00" by its "id" attribute
       And I uncheck "Published"
