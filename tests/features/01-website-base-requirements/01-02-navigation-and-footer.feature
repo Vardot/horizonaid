@@ -37,17 +37,17 @@ Feature: Website Base Requirements - Main navigation and footer
       And the link "Donate" with the href "/donate" within the element "header[role='banner']" should exist
 
   # The social profiles are icon links, so their accessible names are the only
-  # thing a screen reader can identify them by. "X" is too short for a name
-  # match (it is a substring of other links), so that one is found by its URL.
+  # thing a screen reader can identify them by. The theme adds "(opens in a new
+  # tab)" to the name of a link that opens in one.
   @check @regression @fast @local @development @staging @production @navigation
   Scenario: The footer links the organization's social profiles
     Given I am an anonymous user
      When I go to "/"
       And I wait until the page is loaded
-     Then the "LinkedIn" link should be visible
-      And the "Facebook" link should be visible
-      And the "Instagram" link should be visible
-      And the element "a" with the attribute "href" and the value "https://x.com/Vardot" should exist
+     Then the "LinkedIn (opens in a new tab)" link should be visible
+      And the "Facebook (opens in a new tab)" link should be visible
+      And the "Instagram (opens in a new tab)" link should be visible
+      And the "X (opens in a new tab)" link should be visible
 
   # The footer's legal links lead to the published pages the site template
   # ships, and the privacy policy is listed once.
