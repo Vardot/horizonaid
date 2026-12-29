@@ -728,7 +728,6 @@ default:
     slot: col_1
     uuid: e950a489-9a2f-4dcc-a1ea-8763b1772150
     component_id: block.views_block.events-latest
-    component_version: f0323c1d76b867d4
     inputs:
       label: Upcoming events
       label_display: '0'

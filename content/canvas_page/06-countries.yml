@@ -44,7 +44,6 @@ default:
   components:
   - uuid: 7df0be9d-27f0-4e39-83f9-718d0fc2f044
     component_id: block.system_breadcrumb_block
-    component_version: 0d7e961dd03aa710
     inputs:
       label: ''
       label_display: '0'
