@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- List the search results in the language of the page
+  ([#3639471](https://git.drupalcode.org/project/horizonaid/-/work_items/3639471)).
+
+### Changed
+- Follow the components of Vartheme BS5 Horizonaid 1.0.21
+  ([#3639471](https://git.drupalcode.org/project/horizonaid/-/work_items/3639471)).
 
 ## [1.0.16] - 2026-12-29
 ### Fixed
