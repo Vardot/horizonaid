@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Follow the components of Vartheme BS5 Horizonaid 1.0.21
   ([#3639471](https://git.drupalcode.org/project/horizonaid/-/work_items/3639471)).
 
+### Fixed
+- Finish the installation when a language such as French is chosen in the installer. Before, it stopped while
+  the pages were created
+  ([#3639472](https://git.drupalcode.org/project/horizonaid/-/work_items/3639472)).
+
 ## [1.0.16] - 2026-12-29
 ### Fixed
 - The page of a country or a program with fewer figures, partners, countries or delivery steps than the demo

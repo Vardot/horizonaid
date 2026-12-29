@@ -20,7 +20,6 @@ default:
   components:
   - uuid: 06d7c9b0-dc37-41a5-a9ad-940a521ced4f
     component_id: block.system_breadcrumb_block
-    component_version: 0d7e961dd03aa710
     inputs:
       label: ''
       label_display: '0'
