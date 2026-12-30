@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ([#3639471](https://git.drupalcode.org/project/horizonaid/-/work_items/3639471)).
 
 ### Fixed
+- Give the close button of an alert the color of a link, as designed. The brand kit CSS set the color of the
+  message type
+  ([#3639474](https://git.drupalcode.org/project/horizonaid/-/work_items/3639474)).
 - Finish the installation when a language such as French is chosen in the installer. Before, it stopped while
   the pages were created
   ([#3639472](https://git.drupalcode.org/project/horizonaid/-/work_items/3639472)).
