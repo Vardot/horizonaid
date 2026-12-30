@@ -40,6 +40,8 @@ Feature: Editorial - Program - create, read, update and delete
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "Program Functional testing suite program has been created."
+    # The message stands in the content, below the header.
+      And "main .alert-success" should have a count of 1
 
     # READ - the program renders its title and its rich text for the public at the
     # pathauto alias /programs/[title].
