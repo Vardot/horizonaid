@@ -6,21 +6,45 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.0.17] - 2026-12-30
 ### Added
+- Support languages that are written from right to left, such as Arabic and Hebrew, in every component
+  ([#3639290](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639290)).
 - List the search results in the language of the page
   ([#3639471](https://git.drupalcode.org/project/horizonaid/-/work_items/3639471)).
-
-### Changed
-- Follow the components of Vartheme BS5 Horizonaid 1.0.21
-  ([#3639471](https://git.drupalcode.org/project/horizonaid/-/work_items/3639471)).
+- Build tabs in Drupal Canvas, with the new components Tab Item and Tab Pane
+  ([#3639264](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639264)).
+- CTA: set the size of the button, and open its link in a new tab
+  ([#3639255](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639255)).
 
 ### Fixed
-- Give the close button of an alert the color of a link, as designed. The brand kit CSS set the color of the
-  message type
+- Show the errors of a form at its fields only, and every message below the header. Before, a large list of
+  all errors stood above the header
+  ([#3639294](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639294)).
+- Give the close button of an alert the color of a link, as designed
   ([#3639474](https://git.drupalcode.org/project/horizonaid/-/work_items/3639474)).
-- Finish the installation when a language such as French is chosen in the installer. Before, it stopped while
-  the pages were created
+- Finish the installation when a language such as French is chosen in the installer. Before, it stopped
+  while the pages were created
   ([#3639472](https://git.drupalcode.org/project/horizonaid/-/work_items/3639472)).
+- Follow the components of Vartheme BS5 Horizon Aid, so a new site has one version of each component
+  ([#3639471](https://git.drupalcode.org/project/horizonaid/-/work_items/3639471)).
+- CTA: the text and the address of the button are empty by default. They were "bg-none"
+  ([#3639246](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639246)).
+- Field Tags: print the label as its heading
+  ([#3639269](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639269)).
+- Leave the icon out of the names of the social links, and show every other icon in place of a yellow square
+  ([#3639289](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639289)).
+- Show long dates and long filter labels in full in other languages, such as Arabic and German
+  ([#3639292](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639292)).
+- Show the icons on the password page. On a development site, the page stopped with an error
+  ([#3639289](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639289)).
+- Card Hero: print the content of the slots "Actions" and "Card media". Before, a component that was dropped
+  into them did not show
+  ([#3639293](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639293)).
+
+### Changed
+- Require Vartheme BS5 Horizon Aid 1.0.21.
 
 ## [1.0.16] - 2026-12-29
 ### Fixed
@@ -437,7 +461,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   query with Enter in the field.
 - Update the version badge to `1.0.0-alpha1` in `README.md`.
 
-[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.16...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.17...1.0.x
+[1.0.17]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.16...1.0.17
 [1.0.16]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.15...1.0.16
 [1.0.15]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.14...1.0.15
 [1.0.14]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.13...1.0.14
