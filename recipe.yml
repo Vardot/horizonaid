@@ -2599,10 +2599,6 @@ config:
           .vmh-container.vmh-container { background-color: var(--bs-primary); }
           .popover.popover { --bs-popover-header-color: var(--bs-heading-color); }
           .icon-toggle.icon-toggle { --icon-toggle-button-color: var(--bs-secondary); --icon-toggle-panel-border: color-mix(in srgb, var(--bs-secondary) 50%, transparent); }
-          .alert-primary.alert-dismissible .btn-close.btn-close { background: var(--bs-primary); }
-          .alert-secondary.alert-dismissible .btn-close.btn-close { background: var(--bs-secondary); }
-          .alert-warning.alert-dismissible .btn-close.btn-close { background: color-mix(in srgb, var(--bs-warning) 80%, #fff); }
-          .alert-accent.alert-dismissible .btn-close.btn-close { background: var(--bs-accent); }
           html .breadcrumb .breadcrumb-item a:hover,
           html .breadcrumb .breadcrumb-item a:focus { color: var(--bs-body-color); }
           html .page > header[role="banner"].scrolled { box-shadow: 0 0.3125rem 0.625rem 0 color-mix(in srgb, var(--bs-body-color) 10%, transparent); }
