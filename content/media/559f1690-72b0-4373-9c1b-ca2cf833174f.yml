@@ -21,7 +21,7 @@ default:
       target_id: 1
   name:
     -
-      value: partners.png
+      value: Invert Partner
   revision_translation_affected:
     -
       value: true
