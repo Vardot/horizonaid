@@ -21,7 +21,7 @@ default:
       target_id: 1
   name:
     -
-      value: venezuelans-ecuador-migration-health-covid-19.jpg-4.png
+      value: Ukraine
   revision_translation_affected:
     -
       value: true
@@ -30,7 +30,7 @@ default:
       alias: null
   field_media_image:
     -
-      alt: 'Ukraine Country'
+      alt: A woman walking past a destroyed apartment building
       title: ''
       width: 261
       height: 332
