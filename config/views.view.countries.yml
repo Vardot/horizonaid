@@ -1492,6 +1492,7 @@ display:
         arguments: false
         filters: false
         filter_groups: false
+        rendering_language: false
       relationships:
         field_partners:
           id: field_partners
@@ -1502,6 +1503,7 @@ display:
           admin_label: Partner
           plugin_id: standard
           required: true
+      rendering_language: '***LANGUAGE_language_interface***'
       display_description: The logos of the partners of the country being viewed.
       display_extenders: {}
       block_hide_empty: true
