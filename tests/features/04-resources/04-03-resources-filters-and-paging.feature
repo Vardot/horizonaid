@@ -25,14 +25,14 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
     Given I am an anonymous user
      When I go to "/resources"
       And I wait until the page is loaded
-     Then I should see "School feeding and attendance"
+     Then I should see "School Feeding and Attendance"
      When I fill in "Search Keyword" with "clinic networks"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then the url should match "search=clinic"
-      And I should see "Clinic networks in dense settlements"
-      And I should not see "School feeding and attendance"
-      And I should not see "Winter learning continuity"
+      And I should see "Clinic Networks in Dense Settlements"
+      And I should not see "School Feeding and Attendance"
+      And I should not see "Winter Learning Continuity"
 
   # A keyword nobody wrote about must empty the listing and say so, not fall back
   # to showing everything.
@@ -48,8 +48,8 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then I should see "There are no blog posts yet."
-      And I should not see "Clinic networks in dense settlements"
-      And I should not see "School feeding and attendance"
+      And I should not see "Clinic Networks in Dense Settlements"
+      And I should not see "School Feeding and Attendance"
       And I don't see pagination
 
   # The Program filter is the taxonomy that ties a resource to the programme it
@@ -60,14 +60,14 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
     Given I am an anonymous user
      When I go to "/resources"
       And I wait until the page is loaded
-     Then I should see "Winter learning continuity"
+     Then I should see "Winter Learning Continuity"
      When I select "Healthcare & Medicine" from "program"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then the url should match "program=\d+"
-      And I should see "Clinic networks in dense settlements"
-      And I should not see "Winter learning continuity"
-      And I should not see "School feeding and attendance"
+      And I should see "Clinic Networks in Dense Settlements"
+      And I should not see "Winter Learning Continuity"
+      And I should not see "School Feeding and Attendance"
 
   # The Type filter separates the editorial formats the template ships (News,
   # Report, Policy brief). Choosing Policy brief must leave the briefs and drop a
@@ -77,12 +77,12 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
     Given I am an anonymous user
      When I go to "/resources"
       And I wait until the page is loaded
-     Then I should see "Clinic networks in dense settlements"
+     Then I should see "Clinic Networks in Dense Settlements"
      When I select "Policy brief" from "type"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
-     Then I should see "Legal aid hours and where they go"
-      And I should not see "Clinic networks in dense settlements"
+     Then I should see "Legal Aid Hours and Where They Go"
+      And I should not see "Clinic Networks in Dense Settlements"
 
   # Two filters at once must intersect, not replace one another - the common
   # regression when an exposed filter is rebuilt.
@@ -96,8 +96,8 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then the url should match "search=clinic"
-      And I should see "Clinic networks in dense settlements"
-      And I should not see "Winterisation reaches frontline households"
+      And I should see "Clinic Networks in Dense Settlements"
+      And I should not see "Winterisation Reaches Frontline Households"
 
   # Leaving the form untouched must not filter anything away: a listing that
   # narrows on an empty Apply is as broken as one that never narrows.
@@ -109,8 +109,8 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then I should see text matching "Showing 1-12 of \d+"
-      And I should see "Clinic networks in dense settlements"
-      And I should see "School feeding and attendance"
+      And I should see "Clinic Networks in Dense Settlements"
+      And I should see "School Feeding and Attendance"
 
   # The range and the state of the pager prove the paging. Every shipped post has
   # its own date, so the last page always ends with the oldest one.
@@ -142,11 +142,11 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
       And I fill in "Search Keyword" with "clinic networks"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
-     Then I should not see "School feeding and attendance"
+     Then I should not see "School Feeding and Attendance"
      When I click the "Reset" button
       And I wait until the page is loaded
      Then "input[name='search']" should have value ""
-      And I should see "School feeding and attendance"
+      And I should see "School Feeding and Attendance"
       And I should see text matching "Showing 1-12 of \d+"
 
   # Navigating back to /resources must serve the unfiltered listing again too.
@@ -158,9 +158,9 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
       And I fill in "Search Keyword" with "clinic networks"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
-     Then I should not see "School feeding and attendance"
+     Then I should not see "School Feeding and Attendance"
      When I go to "/resources"
       And I wait until the page is loaded
      Then "input[name='search']" should have value ""
-      And I should see "School feeding and attendance"
-      And I should see "Clinic networks in dense settlements"
+      And I should see "School Feeding and Attendance"
+      And I should see "Clinic Networks in Dense Settlements"

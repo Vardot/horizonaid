@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Global refugee policy briefing
+  - value: Global Refugee Policy Briefing
   promote:
   - value: false
   sticky:

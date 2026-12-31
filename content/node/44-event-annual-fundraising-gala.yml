@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Annual fundraising gala
+  - value: Annual Fundraising Gala
   promote:
   - value: false
   sticky:

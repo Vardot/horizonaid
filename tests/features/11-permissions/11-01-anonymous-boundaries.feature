@@ -72,8 +72,8 @@ Feature: Permissions - Anonymous - the editorial back end is closed to visitors
       | name          | path                                      | title                              |
       | country page  | /countries/colombia                       | Colombia                           |
       | program page  | /programs/women                           | Women                              |
-      | resource page | /resources/emergency-relief-flooded-states | Emergency relief in flooded states |
-      | event page    | /events/supply-chain-resilience-review    | Supply chain resilience review     |
+      | resource page | /resources/emergency-relief-flooded-states | Emergency Relief in Flooded States |
+      | event page    | /events/supply-chain-resilience-review    | Supply Chain Resilience Review     |
 
   # ... and closed to EDIT. The edit and delete routes of EXISTING content are
   # asserted on media rather than on nodes, and that is deliberate: an entity form

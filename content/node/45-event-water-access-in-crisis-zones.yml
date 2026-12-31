@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Water access in crisis zones
+  - value: Water Access in Crisis Zones
   promote:
   - value: false
   sticky:

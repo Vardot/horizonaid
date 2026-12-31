@@ -19,7 +19,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Year in review partners assembly
+  - value: Year in Review Partners Assembly
   promote:
   - value: false
   sticky:

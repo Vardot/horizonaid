@@ -16,9 +16,9 @@ Feature: Resources - Resources listing - Cards, pager and exposed filters
       And I wait until the page is loaded
      Then "h1" should have text "Resources"
       And I should see "Latest Updates"
-      And I should see "Clinic networks in dense settlements"
-      And I should see "Community-led reconstruction"
-      And I should see "Winterisation reaches frontline households"
+      And I should see "Clinic Networks in Dense Settlements"
+      And I should see "Community-Led Reconstruction"
+      And I should see "Winterisation Reaches Frontline Households"
       And I should not see "The website encountered an unexpected error"
 
   # Every category has its own badge color, set on the category itself. The badges

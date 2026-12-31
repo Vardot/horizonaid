@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Child protection in conflict
+  - value: Child Protection in Conflict
   promote:
   - value: false
   sticky:

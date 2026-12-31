@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Grassroots leadership summit
+  - value: Grassroots Leadership Summit
   promote:
   - value: false
   sticky:

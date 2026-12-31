@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Donor accountability workshop
+  - value: Donor Accountability Workshop
   promote:
   - value: false
   sticky:

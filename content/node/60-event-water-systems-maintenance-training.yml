@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Water systems maintenance training
+  - value: Water Systems Maintenance Training
   promote:
   - value: false
   sticky:

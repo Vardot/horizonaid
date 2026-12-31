@@ -25,14 +25,14 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
     Given I am an anonymous user
      When I go to "/events"
       And I wait until the page is loaded
-     Then I should see "Digital security for advocacy groups"
+     Then I should see "Digital Security for Advocacy Groups"
      When I fill in "Search Keyword" with "winterisation"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then the url should match "search=winterisation"
-      And I should see "Winterisation readiness briefing"
-      And I should not see "Digital security for advocacy groups"
-      And I should not see "Annual fundraising gala"
+      And I should see "Winterisation Readiness Briefing"
+      And I should not see "Digital Security for Advocacy Groups"
+      And I should not see "Annual Fundraising Gala"
 
   # A keyword nobody scheduled must empty the listing rather than fall back to
   # showing everything - and with nothing to page, the pager must go too.
@@ -44,8 +44,8 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
      When I fill in "Search Keyword" with "telescope"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
-     Then I should not see "Digital security for advocacy groups"
-      And I should not see "Winterisation readiness briefing"
+     Then I should not see "Digital Security for Advocacy Groups"
+      And I should not see "Winterisation Readiness Briefing"
       And I don't see pagination
 
   # The Type filter is the Event Categories taxonomy: the format of the event.
@@ -55,13 +55,13 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
     Given I am an anonymous user
      When I go to "/events"
       And I wait until the page is loaded
-     Then I should see "Grassroots leadership summit"
+     Then I should see "Grassroots Leadership Summit"
      When I select "Briefing" from "event_categories"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then the url should match "event_categories=\d+"
-      And I should see "Winterisation readiness briefing"
-      And I should not see "Grassroots leadership summit"
+      And I should see "Winterisation Readiness Briefing"
+      And I should not see "Grassroots Leadership Summit"
 
   # The Topic filter is the Event Topics taxonomy: the sector the event is about.
   # Health must keep the health events and drop the shelter one.
@@ -74,9 +74,9 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then the url should match "event_topics=\d+"
-      And I should see "Mobile health outreach clinic day"
-      And I should not see "Winterisation readiness briefing"
-      And I should not see "Grassroots leadership summit"
+      And I should see "Mobile Health Outreach Clinic Day"
+      And I should not see "Winterisation Readiness Briefing"
+      And I should not see "Grassroots Leadership Summit"
 
   # Two filters at once must intersect rather than replace one another - the usual
   # regression when an exposed filter is rebuilt.
@@ -89,9 +89,9 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
       And I select "Shelter" from "event_topics"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
-     Then I should see "Winterisation readiness briefing"
-      And I should see "Emergency shelter standards review"
-      And I should not see "Food security outlook roundtable"
+     Then I should see "Winterisation Readiness Briefing"
+      And I should see "Emergency Shelter Standards Review"
+      And I should not see "Food Security Outlook Roundtable"
 
   # Reset has to put the visitor back on the whole listing, otherwise anyone who
   # mis-filters is stranded on an empty page.
@@ -103,11 +103,11 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
       And I fill in "Search Keyword" with "telescope"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
-     Then I should not see "Digital security for advocacy groups"
+     Then I should not see "Digital Security for Advocacy Groups"
      When I click the "Reset" button
       And I wait until the page is loaded
      Then "input[name='search']" should have value ""
-      And I should see "Digital security for advocacy groups"
+      And I should see "Digital Security for Advocacy Groups"
       And I should see text matching "Showing 1-9 of \d+"
 
   # Leaving the form untouched must not filter anything away: a listing that
@@ -120,8 +120,8 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
       And I click the "Apply Filters" button
       And I wait until the page is loaded
      Then I should see text matching "Showing 1-9 of \d+"
-      And I should see "Digital security for advocacy groups"
-      And I should see "Water access in crisis zones"
+      And I should see "Digital Security for Advocacy Groups"
+      And I should see "Water Access in Crisis Zones"
 
   # Paging is proved by what changes, not by how many pages exist. The second page
   # moves the range on and carries events the first page does not, so a pager that
@@ -132,14 +132,14 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
      When I go to "/events"
       And I wait until the page is loaded
      Then I see visible pagination
-      And I should not see "Winterisation readiness briefing"
+      And I should not see "Winterisation Readiness Briefing"
      When I click on the link with the title "Go to page 2"
       And I wait until the page is loaded
      Then the url should match "page=1"
       And I should see text matching "Showing 10-\d+ of \d+"
-      And I should see "Winterisation readiness briefing"
+      And I should see "Winterisation Readiness Briefing"
       And "a[href='/events/winterisation-readiness-briefing']" should be attached within 10 seconds
-      And I should not see "Digital security for advocacy groups"
+      And I should not see "Digital Security for Advocacy Groups"
 
   # Paging back has to work as well as paging forward, and the first page must
   # come back as it was.
@@ -150,9 +150,9 @@ Feature: Events - Filtering and paging - Keyword, Type and Topic over the listin
       And I wait until the page is loaded
       And I click on the link with the title "Go to page 2"
       And I wait until the page is loaded
-     Then I should see "Winterisation readiness briefing"
+     Then I should see "Winterisation Readiness Briefing"
      When I click on the link with the title "Go to previous page"
       And I wait until the page is loaded
      Then I should see text matching "Showing 1-9 of \d+"
-      And I should see "Digital security for advocacy groups"
-      And I should not see "Winterisation readiness briefing"
+      And I should see "Digital Security for Advocacy Groups"
+      And I should not see "Winterisation Readiness Briefing"

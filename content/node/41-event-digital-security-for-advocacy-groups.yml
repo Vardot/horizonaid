@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Digital security for advocacy groups
+  - value: Digital Security for Advocacy Groups
   promote:
   - value: false
   sticky:

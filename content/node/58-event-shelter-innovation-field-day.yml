@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Shelter innovation field day
+  - value: Shelter Innovation Field Day
   promote:
   - value: false
   sticky:

@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Localisation in practice panel
+  - value: Localisation in Practice Panel
   promote:
   - value: false
   sticky:
