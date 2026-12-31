@@ -7,9 +7,9 @@ cssVariable: '--bs-link-color'
 value:
   colorSpace: srgb
   components:
-    - 0.0
-    - 0.45098
-    - 0.901961
-  hex: '#0073e6'
+    - 0.05098
+    - 0.172549
+    - 0.329412
+  hex: '#0d2c54'
 displayFormat: hex
 weight: 16

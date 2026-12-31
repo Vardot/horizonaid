@@ -7,9 +7,9 @@ cssVariable: '--bs-link-hover-color'
 value:
   colorSpace: srgb
   components:
-    - 0.031373
-    - 0.258824
-    - 0.596078
-  hex: '#084298'
+    - 0.0
+    - 0.45098
+    - 0.901961
+  hex: '#0073e6'
 displayFormat: hex
 weight: 17

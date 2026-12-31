@@ -7,9 +7,9 @@ cssVariable: '--bs-light'
 value:
   colorSpace: srgb
   components:
-    - 0.972549
+    - 0.968627
     - 0.976471
     - 0.980392
-  hex: '#f8f9fa'
+  hex: '#f7f9fa'
 displayFormat: hex
 weight: 6

@@ -7,9 +7,9 @@ cssVariable: '--bs-emphasis-color'
 value:
   colorSpace: srgb
   components:
-    - 0.0
-    - 0.0
-    - 0.0
-  hex: '#000000'
+    - 0.129412
+    - 0.145098
+    - 0.160784
+  hex: '#212529'
 displayFormat: hex
 weight: 10
