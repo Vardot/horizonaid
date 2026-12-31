@@ -71,13 +71,13 @@ default:
       text_color: auto
       background_overlay: none
       columns: '100'
-      gutter: gx-5 gy-5
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      gutter: 'gx-3 gy-3'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       padding_inline_start: ps-0
       padding_inline_end: pe-0
-      margin_block_start: mt-5
-      margin_block_end: mb-0
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
@@ -101,14 +101,14 @@ default:
       background_color: none
       text_color: auto
       background_overlay: none
-      columns: '100'
-      gutter: gx-3 gy-3
-      padding_block_start: pt-5
-      padding_block_end: pb-5
-      padding_inline_start: ps-5
-      padding_inline_end: pe-5
-      margin_block_start: mt-0
-      margin_block_end: mb-0
+      columns: '83'
+      gutter: 'gx-grid gy-grid'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
+      padding_inline_start: ps-0
+      padding_inline_end: pe-0
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
@@ -118,20 +118,26 @@ default:
       border_width: none
       vertical_alignment: align-items-start
       horizontal_alignment: text-start
-      section_header: true
+      section_header: false
       section_footer: false
       aos_animation: none
       aos_duration: default
       aos_delay: '0'
       aos_once: true
   - parent_uuid: 826207ba-e9ca-4298-9f76-1a9f5069458e
-    slot: header_slot
+    slot: col_1
     uuid: 3ea2591c-30b1-4b4a-a469-ce7f1683f95d
     component_id: sdc.vartheme_bs5_horizonaid.heading
     inputs:
       heading_text: FAQ
       level: 2
       target: _self
+  - parent_uuid: 826207ba-e9ca-4298-9f76-1a9f5069458e
+    slot: col_1
+    uuid: a32ceb00-5695-5bc1-8f7c-767880faec01
+    component_id: sdc.vartheme_bs5_horizonaid.spacer
+    inputs:
+      size: pt-4
   - parent_uuid: 826207ba-e9ca-4298-9f76-1a9f5069458e
     slot: col_1
     uuid: a7d6a7a8-8eb2-4117-bbf3-deb1a6892d93
@@ -214,12 +220,6 @@ default:
         format: canvas_html_block
       text_size: none
       text_color: text-body
-  - parent_uuid: 81044eb1-5aa6-4872-895f-cca5f7438e91
-    slot: col_1
-    uuid: 9c2f7a14-6b3d-4e21-8f05-2a7c1d4e6b90
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
-    inputs:
-      size: py-3
   - parent_uuid: 81044eb1-5aa6-4872-895f-cca5f7438e91
     slot: col_1
     uuid: 237fb187-9e51-4315-ac20-df3e323ecfd5

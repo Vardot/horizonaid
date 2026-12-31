@@ -16,18 +16,18 @@ component_tree:
   02ef78fa-4962-5417-86fd-67987a5baa6c:
     uuid: 02ef78fa-4962-5417-86fd-67987a5baa6c
     component_id: sdc.vartheme_bs5_horizonaid.card-impressed
-    component_version: active
+    component_version: ea7cd51b325a8f6c
     inputs:
       media_position: top
       media_image:
         sourceType: entity-field
         expression: ℹ︎␜entity:node:program␝field_featured_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src_with_alternate_widths,alt↠alt,width↠width,height↠height}
-      ratio: ratio-4x3
+      ratio: ratio-16x9
       fit: object-fit-cover
       card_border: false
       padded: false
       box_shadow: shadow-none
-      corner_style: rounded-3
+      corner_style: rounded-5
       equal_height: true
       stretched_link: true
       link_url:
@@ -37,29 +37,24 @@ component_tree:
     parent_uuid: 02ef78fa-4962-5417-86fd-67987a5baa6c
     slot: overlay
     uuid: dda57353-4ec8-5125-8984-660d28f1d020
-    component_id: sdc.vartheme_bs5_horizonaid.badge
-    component_version: active
+    component_id: sdc.vartheme_bs5_horizonaid.taxonomy
+    component_version: 6dfad91a30acbf92
     inputs:
       label: 'Program'
-      variant: text-bg-dark
-      size: 'fs-6 px-3 py-2'
-      icon: none
-      icon_first: true
-      radius: rounded-pill
-      indicator: none
+      size: taxonomy-lg
+      color: taxonomy-primary
   a8c4a10f-90aa-57a8-b03b-d3c919b8cb34:
     parent_uuid: 02ef78fa-4962-5417-86fd-67987a5baa6c
     slot: content
     uuid: a8c4a10f-90aa-57a8-b03b-d3c919b8cb34
     component_id: sdc.vartheme_bs5_horizonaid.heading
-    component_version: active
+    component_version: df33967ca37528f4
     inputs:
       heading_text:
         sourceType: entity-field
         expression: ℹ︎␜entity:node:program␝title␞␟value
       level: 2
-      text_size: h4
-      text_color: text-dark
+      text_size: h3
   cb2d6bdd-abda-54ed-89b4-d45448c5229d:
     parent_uuid: 02ef78fa-4962-5417-86fd-67987a5baa6c
     slot: content
@@ -70,6 +65,6 @@ component_tree:
       text:
         sourceType: entity-field
         expression: ℹ︎␜entity:node:program␝field_description␞␟value
-      text_size: none
+      text_size: fs-5
       text_color: text-body
 exposed_slots: []

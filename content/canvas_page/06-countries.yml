@@ -80,21 +80,21 @@ default:
     inputs:
       bg_edge2edge: false
       container_type: none
-      background_color: bg-light
+      background_color: bg-accent-subtle
       text_color: auto
       background_overlay: none
       columns: 33-33-33
-      gutter: gx-5 gy-5
-      padding_block_start: pt-5
-      padding_block_end: pb-5
-      padding_inline_start: ps-5
-      padding_inline_end: pe-4
-      margin_block_start: mt-5
-      margin_block_end: mb-5
+      gutter: 'gx-grid gy-grid'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
+      padding_inline_start: ps-0
+      padding_inline_end: pe-0
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
-      radius: rounded-4
+      radius: rounded-5
       border: none
       border_color: none
       border_width: none
@@ -114,10 +114,10 @@ default:
       bg_edge2edge: false
       container_type: none
       background_color: none
-      text_color: text-dark
+      text_color: auto
       background_overlay: none
       columns: 75-25
-      gutter: gx-4 gy-4
+      gutter: 'gx-grid gy-grid'
       padding_block_start: pt-0
       padding_block_end: pb-0
       padding_inline_start: ps-0
@@ -149,6 +149,12 @@ default:
       target: _self
   - parent_uuid: 3aa4068c-28f8-4b6e-be82-0a937517b33a
     slot: col_1
+    uuid: 951d6702-758f-58e5-b1fd-5cce3a7279b2
+    component_id: sdc.vartheme_bs5_horizonaid.spacer
+    inputs:
+      size: py-1
+  - parent_uuid: 3aa4068c-28f8-4b6e-be82-0a937517b33a
+    slot: col_1
     uuid: 622a1186-78c5-4fd8-bf8a-537ff81464de
     component_id: sdc.vartheme_bs5_horizonaid.text
     inputs:
@@ -164,7 +170,7 @@ default:
     uuid: e1b22552-d8d7-454a-a40e-976b02206715
     component_id: sdc.vartheme_bs5_horizonaid.button
     inputs:
-      variant: btn-secondary
+      variant: btn-link
       outline: false
       size: btn-md
       label: Explore Our Impact
@@ -172,7 +178,7 @@ default:
       disabled: false
       icon: none
       icon_first: false
-      alignment: inline
+      alignment: right
       full_width: false
       radius: rounded-pill
       href:
@@ -187,10 +193,10 @@ default:
       description: Lives Protected
       background_color: none
       align: text-center
-      number_size: display-1
-      number_color: text-black
-      description_size: fs-6
-      description_color: text-black
+      number_size: display-numbers
+      number_color: text-secondary
+      description_size: fs-5
+      description_color: text-body
   - parent_uuid: c307133d-2034-4e34-a970-800ccaee80e6
     slot: col_2
     uuid: dd3fe363-dc43-4266-9d4b-89fcbaae3d5a
@@ -200,10 +206,10 @@ default:
       description: Legal Aid Hours
       background_color: none
       align: text-center
-      number_size: display-1
-      number_color: text-black
-      description_size: fs-6
-      description_color: text-black
+      number_size: display-numbers
+      number_color: text-secondary
+      description_size: fs-5
+      description_color: text-body
   - parent_uuid: c307133d-2034-4e34-a970-800ccaee80e6
     slot: col_3
     uuid: b33001f6-f9a7-4a81-8c0f-e6fce093f5aa
@@ -213,15 +219,15 @@ default:
       description: Communities Served
       background_color: none
       align: text-center
-      number_size: display-1
-      number_color: text-black
-      description_size: fs-6
-      description_color: text-black
+      number_size: display-numbers
+      number_color: text-secondary
+      description_size: fs-5
+      description_color: text-body
   - uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     component_id: sdc.vartheme_bs5_horizonaid.map
     inputs:
-      map_height: md
-      corner_style: rounded-4
+      map_height: lg
+      corner_style: rounded-5
       box_shadow: shadow-none
       background_color: bg-secondary-subtle
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
@@ -232,6 +238,12 @@ default:
       heading_text: Where We Work
       level: 2
       target: _self
+  - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
+    slot: content
+    uuid: 7e5d4888-1440-506e-84fe-2b965da9b938
+    component_id: sdc.vartheme_bs5_horizonaid.spacer
+    inputs:
+      size: py-1
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: content
     uuid: 0c7a4d1c-c614-4903-98fd-0a1244621028
@@ -246,7 +258,7 @@ default:
           community trust, and a long-term commitment to dignity and self-determination.</p>
         format: canvas_html_block
       text_size: none
-      text_color: text-body
+      text_color: text-secondary
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
     uuid: 1730d87c-1f0a-4115-aa0d-4d5b9636ee9a
@@ -503,13 +515,13 @@ default:
       text_color: auto
       background_overlay: none
       columns: "100"
-      gutter: gx-4 gy-4
-      padding_block_start: pt-5
-      padding_block_end: pb-4
+      gutter: 'gx-grid gy-grid'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       padding_inline_start: ps-0
       padding_inline_end: pe-0
-      margin_block_start: mt-5
-      margin_block_end: mb-0
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
@@ -535,6 +547,12 @@ default:
       target: _self
   - parent_uuid: d5bc688b-c79c-4973-ad83-191987a0f4fe
     slot: header_slot
+    uuid: e7fe5893-28a8-52d5-80f1-104bb54ec9c1
+    component_id: sdc.vartheme_bs5_horizonaid.spacer
+    inputs:
+      size: py-1
+  - parent_uuid: 379ba3cd-7518-5c1c-be9a-f6e9a49dbc9d
+    slot: col_1
     uuid: f2145340-ef5f-4471-ae3d-f83a69c205b8
     component_id: sdc.vartheme_bs5_horizonaid.text
     inputs:
@@ -545,6 +563,21 @@ default:
         format: canvas_html_block
       text_size: none
       text_color: text-body
+  - parent_uuid: d5bc688b-c79c-4973-ad83-191987a0f4fe
+    slot: header_slot
+    uuid: 379ba3cd-7518-5c1c-be9a-f6e9a49dbc9d
+    component_id: sdc.vartheme_bs5_horizonaid.section
+    inputs:
+      container_type: none
+      bg_edge2edge: false
+      vertical_alignment: align-items-start
+      horizontal_alignment: text-start
+      section_header: false
+      section_footer: false
+      columns: 75-25
+      padding_block_start: pt-0
+      padding_block_end: pb-0
+      gutter: 'gx-grid gy-grid'
   - parent_uuid: d5bc688b-c79c-4973-ad83-191987a0f4fe
     slot: col_1
     uuid: bc838ee3-1abf-4c83-a0e5-a20c40c7dd55

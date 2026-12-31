@@ -71,12 +71,12 @@ default:
         background_overlay: none
         columns: '100'
         gutter: 'gx-3 gy-3'
-        padding_block_start: pt-5
-        padding_block_end: pb-5
+        padding_block_start: pt-0
+        padding_block_end: pb-0
         padding_inline_start: ps-0
         padding_inline_end: pe-0
-        margin_block_start: mt-5
-        margin_block_end: mb-5
+        margin_block_start: mt-section
+        margin_block_end: mb-section
         margin_inline_start: ms-0
         margin_inline_end: me-0
         shadow: none
@@ -103,7 +103,14 @@ default:
         target: _self
     -
       parent_uuid: 7847c5fd-2e4a-4156-b7c6-9a692c9d8230
-      slot: col_1
+      slot: header_slot
+      uuid: c67c66d9-f37a-5cbe-9578-96a67d3d60e4
+      component_id: sdc.vartheme_bs5_horizonaid.spacer
+      inputs:
+        size: pt-4
+    -
+      parent_uuid: 7847c5fd-2e4a-4156-b7c6-9a692c9d8230
+      slot: header_slot
       uuid: d21f9d2b-148e-4723-80ac-793c88f26f86
       component_id: sdc.vartheme_bs5_horizonaid.card-text
       inputs:
@@ -111,7 +118,7 @@ default:
         background_color: bg-secondary-subtle
         padded: true
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         stretched_link: false
         link_target: default
@@ -126,13 +133,6 @@ default:
         label: 'Exposed form: blog-all'
         label_display: '0'
         views_label: ''
-    -
-      parent_uuid: 7847c5fd-2e4a-4156-b7c6-9a692c9d8230
-      slot: col_1
-      uuid: a6519afa-bd34-44a2-9b55-9b3bf7d7fd29
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-4
     -
       parent_uuid: 7847c5fd-2e4a-4156-b7c6-9a692c9d8230
       slot: col_1
