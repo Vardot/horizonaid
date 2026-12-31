@@ -35,14 +35,16 @@ default:
         background_color: bg-dark
         text_color: auto
         columns: '100'
-        gutter: 'gx-4 gy-4'
-        padding_block_start: pt-5
-        padding_block_end: pb-5
+        gutter: 'gx-grid gy-grid'
+        padding_block_start: pt-0
+        padding_block_end: pb-0
         vertical_alignment: align-items-center
         horizontal_alignment: text-center
         section_header: false
         section_footer: false
         aos_once: false
+        radius: rounded-5
+        margin_block_end: mb-section
     -
       parent_uuid: d22f8fb0-6e41-4e85-8ffa-d33a91c1a515
       slot: col_1
@@ -52,13 +54,6 @@ default:
         heading_text: 'Our Impact'
         level: 1
         align: text-center
-    -
-      parent_uuid: d22f8fb0-6e41-4e85-8ffa-d33a91c1a515
-      slot: col_1
-      uuid: bd5cd163-39de-4bd1-95be-b87c7db32142
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-2
     -
       parent_uuid: d22f8fb0-6e41-4e85-8ffa-d33a91c1a515
       slot: col_1
@@ -74,18 +69,20 @@ default:
       component_id: sdc.vartheme_bs5_horizonaid.section
       inputs:
         bg_edge2edge: false
-        container_type: container
+        container_type: none
         background_color: none
         text_color: auto
         columns: 33-33-33
-        gutter: 'gx-4 gy-4'
-        padding_block_start: pt-5
-        padding_block_end: pb-4
-        vertical_alignment: align-items-center
+        gutter: 'gx-grid gy-grid'
+        padding_block_start: pt-0
+        padding_block_end: pb-0
+        vertical_alignment: align-items-start
         horizontal_alignment: text-center
         section_header: false
         section_footer: false
         aos_once: false
+        margin_block_start: mt-section
+        margin_block_end: mb-section
     -
       parent_uuid: 58e778f4-e7b7-4a50-9945-fc13c6af5a8b
       slot: col_1
@@ -95,9 +92,9 @@ default:
         number: 20K+
         description: 'Lives Protected'
         background_color: none
-        number_size: display-1
-        number_color: text-black
-        description_size: fs-6
+        number_size: display-numbers
+        number_color: text-secondary
+        description_size: fs-5
         description_color: text-body
         align: text-center
     -
@@ -109,9 +106,9 @@ default:
         number: 137K+
         description: 'Legal Aid Hours'
         background_color: none
-        number_size: display-1
-        number_color: text-black
-        description_size: fs-6
+        number_size: display-numbers
+        number_color: text-secondary
+        description_size: fs-5
         description_color: text-body
         align: text-center
     -
@@ -123,31 +120,14 @@ default:
         number: 11K+
         description: 'Communities Served'
         background_color: none
-        number_size: display-1
-        number_color: text-black
-        description_size: fs-6
+        number_size: display-numbers
+        number_color: text-secondary
+        description_size: fs-5
         description_color: text-body
         align: text-center
     -
-      uuid: 55414d5e-3fdd-4f26-bbaa-2b8fe80d3fdc
-      component_id: sdc.vartheme_bs5_horizonaid.section
-      inputs:
-        bg_edge2edge: false
-        container_type: container
-        background_color: none
-        text_color: auto
-        columns: '100'
-        gutter: 'gx-4 gy-4'
-        padding_block_start: pt-5
-        padding_block_end: pb-3
-        vertical_alignment: align-items-center
-        horizontal_alignment: text-center
-        section_header: false
-        section_footer: false
-        aos_once: false
-    -
-      parent_uuid: 55414d5e-3fdd-4f26-bbaa-2b8fe80d3fdc
-      slot: col_1
+      parent_uuid: 0b9cb95b-57f0-40b0-8082-2829671fb4df
+      slot: header_slot
       uuid: 70a39047-683c-462b-9830-740c5661b2fc
       component_id: sdc.vartheme_bs5_horizonaid.heading
       inputs:
@@ -159,18 +139,20 @@ default:
       component_id: sdc.vartheme_bs5_horizonaid.section
       inputs:
         bg_edge2edge: false
-        container_type: container
+        container_type: none
         background_color: none
         text_color: auto
         columns: 20-20-20-20-20
-        gutter: 'gx-4 gy-4'
+        gutter: 'gx-grid gy-grid'
         padding_block_start: pt-0
-        padding_block_end: pb-5
+        padding_block_end: pb-0
         vertical_alignment: align-items-start
         horizontal_alignment: text-center
-        section_header: false
-        section_footer: false
+        section_header: true
+        section_footer: true
         aos_once: false
+        margin_block_start: mt-section
+        margin_block_end: mb-section
     -
       parent_uuid: 0b9cb95b-57f0-40b0-8082-2829671fb4df
       slot: col_1
@@ -182,7 +164,7 @@ default:
         background_color: none
         number_size: display-4
         number_color: text-secondary
-        description_size: fs-6
+        description_size: fs-5
         description_color: text-body
         align: text-center
     -
@@ -196,7 +178,7 @@ default:
         background_color: none
         number_size: display-4
         number_color: text-secondary
-        description_size: fs-6
+        description_size: fs-5
         description_color: text-body
         align: text-center
     -
@@ -210,7 +192,7 @@ default:
         background_color: none
         number_size: display-4
         number_color: text-secondary
-        description_size: fs-6
+        description_size: fs-5
         description_color: text-body
         align: text-center
     -
@@ -224,7 +206,7 @@ default:
         background_color: none
         number_size: display-4
         number_color: text-secondary
-        description_size: fs-6
+        description_size: fs-5
         description_color: text-body
         align: text-center
     -
@@ -238,29 +220,12 @@ default:
         background_color: none
         number_size: display-4
         number_color: text-secondary
-        description_size: fs-6
+        description_size: fs-5
         description_color: text-body
         align: text-center
     -
-      uuid: f26185a0-e490-4504-b98b-6700f2168157
-      component_id: sdc.vartheme_bs5_horizonaid.section
-      inputs:
-        bg_edge2edge: false
-        container_type: container
-        background_color: none
-        text_color: auto
-        columns: '100'
-        gutter: 'gx-4 gy-4'
-        padding_block_start: pt-4
-        padding_block_end: pb-5
-        vertical_alignment: align-items-center
-        horizontal_alignment: text-center
-        section_header: false
-        section_footer: false
-        aos_once: false
-    -
-      parent_uuid: f26185a0-e490-4504-b98b-6700f2168157
-      slot: col_1
+      parent_uuid: 0b9cb95b-57f0-40b0-8082-2829671fb4df
+      slot: footer_slot
       uuid: 2a1e7e4d-1cea-49be-a5a9-5837dde9ffd3
       component_id: sdc.vartheme_bs5_horizonaid.button
       inputs:
@@ -272,7 +237,7 @@ default:
         disabled: false
         icon: none
         icon_first: false
-        alignment: inline
+        alignment: center
         full_width: false
         radius: rounded-pill
         href:

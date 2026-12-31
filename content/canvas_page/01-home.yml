@@ -122,12 +122,12 @@ default:
       background_overlay: none
       columns: '100'
       gutter: gx-3 gy-3
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       padding_inline_start: ps-0
       padding_inline_end: pe-0
-      margin_block_start: mt-5
-      margin_block_end: mb-5
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
@@ -137,14 +137,14 @@ default:
       border_width: none
       vertical_alignment: align-items-start
       horizontal_alignment: text-start
-      section_header: false
+      section_header: true
       section_footer: false
       aos_animation: none
       aos_duration: default
       aos_delay: '0'
       aos_once: true
   - parent_uuid: 756bc935-807c-4b93-8158-c8c435e1090d
-    slot: col_1
+    slot: header_slot
     uuid: e7902f48-31d2-4f83-a721-3be937379418
     component_id: sdc.vartheme_bs5_horizonaid.heading
     inputs:
@@ -153,12 +153,7 @@ default:
       level: 2
       target: _self
       align: text-center
-  - parent_uuid: 756bc935-807c-4b93-8158-c8c435e1090d
-    slot: col_1
-    uuid: 7690fb2e-c65d-4e70-bad5-c36f425f8f43
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
-    inputs:
-      size: py-3
+      text_size: display-quote
   - parent_uuid: 756bc935-807c-4b93-8158-c8c435e1090d
     slot: col_1
     uuid: dd2e3cc0-3430-480b-8b5a-57332bcf1648
@@ -183,21 +178,21 @@ default:
     inputs:
       bg_edge2edge: false
       container_type: none
-      background_color: bg-light
+      background_color: bg-secondary-subtle
       text_color: auto
       background_overlay: none
       columns: 33-33-33
-      gutter: gx-5 gy-5
-      padding_block_start: pt-5
-      padding_block_end: pb-5
-      padding_inline_start: ps-5
-      padding_inline_end: pe-4
-      margin_block_start: mt-0
-      margin_block_end: mb-0
+      gutter: 'gx-grid gy-grid'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
+      padding_inline_start: ps-0
+      padding_inline_end: pe-0
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
-      radius: rounded-4
+      radius: rounded-5
       border: none
       border_color: none
       border_width: none
@@ -217,10 +212,10 @@ default:
       bg_edge2edge: false
       container_type: none
       background_color: none
-      text_color: text-dark
+      text_color: auto
       background_overlay: none
       columns: 75-25
-      gutter: gx-5 gy-5
+      gutter: 'gx-grid gy-grid'
       padding_block_start: pt-0
       padding_block_end: pb-0
       padding_inline_start: ps-0
@@ -252,6 +247,12 @@ default:
       target: _self
   - parent_uuid: b5ce7996-079c-46d4-8ce7-6c50701052b0
     slot: col_1
+    uuid: 70a3b142-cd8e-5df4-ade1-185bc09778f3
+    component_id: sdc.vartheme_bs5_horizonaid.spacer
+    inputs:
+      size: py-1
+  - parent_uuid: b5ce7996-079c-46d4-8ce7-6c50701052b0
+    slot: col_1
     uuid: 16036826-004e-46ff-8471-736646f5d40d
     component_id: sdc.vartheme_bs5_horizonaid.text
     inputs:
@@ -275,7 +276,7 @@ default:
       disabled: false
       icon: none
       icon_first: false
-      alignment: inline
+      alignment: right
       full_width: false
       radius: rounded-pill
       href:
@@ -289,10 +290,10 @@ default:
       number: 20K+
       description: Lives Protected
       background_color: none
-      number_size: display-1
-      number_color: text-black
-      description_size: fs-6
-      description_color: text-black
+      number_size: display-numbers
+      number_color: text-secondary
+      description_size: fs-5
+      description_color: text-body
       align: text-center
   - parent_uuid: 71a640b8-79d3-4a96-9b7a-4a5c2044de25
     slot: col_2
@@ -302,10 +303,10 @@ default:
       number: 137K+
       description: Legal Aid Hours
       background_color: none
-      number_size: display-1
-      number_color: text-black
-      description_size: fs-6
-      description_color: text-black
+      number_size: display-numbers
+      number_color: text-secondary
+      description_size: fs-5
+      description_color: text-body
       align: text-center
   - parent_uuid: 71a640b8-79d3-4a96-9b7a-4a5c2044de25
     slot: col_3
@@ -315,10 +316,10 @@ default:
       number: 11K+
       description: Communities Served
       background_color: none
-      number_size: display-1
-      number_color: text-black
-      description_size: fs-6
-      description_color: text-black
+      number_size: display-numbers
+      number_color: text-secondary
+      description_size: fs-5
+      description_color: text-body
       align: text-center
   - uuid: d911f141-949a-4777-b251-fea50466ffcc
     component_id: sdc.vartheme_bs5_horizonaid.section
@@ -330,12 +331,12 @@ default:
       background_overlay: none
       columns: '100'
       gutter: gx-3 gy-3
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       padding_inline_start: ps-0
       padding_inline_end: pe-0
-      margin_block_start: mt-5
-      margin_block_end: mb-5
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
@@ -345,14 +346,14 @@ default:
       border_width: none
       vertical_alignment: align-items-start
       horizontal_alignment: text-start
-      section_header: false
+      section_header: true
       section_footer: false
       aos_animation: none
       aos_duration: default
       aos_delay: '0'
       aos_once: true
   - parent_uuid: d911f141-949a-4777-b251-fea50466ffcc
-    slot: col_1
+    slot: header_slot
     uuid: 9f550a81-36e3-4405-810b-d13f5af3a4e8
     component_id: sdc.vartheme_bs5_horizonaid.heading
     inputs:
@@ -362,17 +363,11 @@ default:
       align: text-center
   - parent_uuid: d911f141-949a-4777-b251-fea50466ffcc
     slot: col_1
-    uuid: 1de3b33c-eb38-4394-b095-28a2e8edf6f3
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
-    inputs:
-      size: py-3
-  - parent_uuid: d911f141-949a-4777-b251-fea50466ffcc
-    slot: col_1
     uuid: 19f1dcf8-18ba-4543-a81d-9b94eb0589c6
     component_id: sdc.vartheme_bs5_horizonaid.programs
     inputs:
       tabs_id: programs-tabs
-      container_type: container
+      container_type: none
   - parent_uuid: 19f1dcf8-18ba-4543-a81d-9b94eb0589c6
     slot: tabs
     uuid: 9dce8407-6266-4211-9387-0aaa921010e1
@@ -477,14 +472,14 @@ default:
     component_id: sdc.vartheme_bs5_horizonaid.section
     inputs:
       bg_edge2edge: true
-      container_type: container
-      background_color: bg-light
+      container_type: none
+      background_color: bg-secondary-subtle
       text_color: auto
       background_overlay: none
       columns: '100'
-      gutter: gx-5 gy-5
-      padding_block_end: pb-5
-      margin_block_start: mt-0
+      gutter: 'gx-0 gy-0'
+      padding_block_end: pb-section
+      margin_block_start: mt-section
       margin_block_end: mb-0
       margin_inline_start: ms-0
       margin_inline_end: me-0
@@ -500,19 +495,15 @@ default:
       aos_duration: default
       aos_delay: '0'
       aos_once: true
-      padding_block_start: pt-5
-  - parent_uuid: b870bd56-8c7e-4be4-bd3b-30f6d308e4bc
-    slot: header_slot
-    uuid: 07b5018a-a869-47da-96b6-1ef20609009e
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
+      padding_block_start: pt-section
+  - uuid: c9b10410-6673-4263-a8e5-1ad5b0aefe26
+    component_id: block.views_block.blog-latest
     inputs:
-      size: py-3
-  - parent_uuid: b870bd56-8c7e-4be4-bd3b-30f6d308e4bc
-    slot: footer_slot
-    uuid: 46c79647-0ea7-4477-b744-e2d7ff657df6
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
-    inputs:
-      size: py-3
+      label: Latest updates
+      label_display: '0'
+      views_label: ''
+      items_per_page: 3
+      exposed: {}
   - uuid: 3c6f7564-911f-4563-a4b4-695384ad1d1e
     component_id: sdc.vartheme_bs5_horizonaid.section
     inputs:
@@ -522,13 +513,13 @@ default:
       text_color: auto
       background_overlay: none
       columns: 20-20-20-20-20
-      gutter: gx-3 gy-3
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      gutter: 'gx-grid gy-grid'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       padding_inline_start: ps-0
       padding_inline_end: pe-0
-      margin_block_start: mt-5
-      margin_block_end: mb-5
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
@@ -554,12 +545,12 @@ default:
       background_color: none
       text_color: auto
       background_overlay: none
-      columns: '100'
+      columns: '83'
       gutter: gx-3 gy-3
       padding_block_start: pt-0
       padding_block_end: pb-0
-      padding_inline_start: ps-5
-      padding_inline_end: pe-5
+      padding_inline_start: ps-0
+      padding_inline_end: pe-0
       margin_block_start: mt-0
       margin_block_end: mb-0
       margin_inline_start: ms-0
@@ -676,12 +667,12 @@ default:
       background_overlay: none
       columns: '100'
       gutter: gx-3 gy-3
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       padding_inline_start: ps-0
       padding_inline_end: pe-0
-      margin_block_start: mt-5
-      margin_block_end: mb-5
+      margin_block_start: mt-section
+      margin_block_end: mb-section
       margin_inline_start: ms-0
       margin_inline_end: me-0
       shadow: none
@@ -718,7 +709,7 @@ default:
       disabled: false
       icon: none
       icon_first: false
-      alignment: inline
+      alignment: left
       full_width: false
       radius: rounded-pill
       href:
@@ -742,14 +733,6 @@ default:
       label_display: '0'
       views_label: ''
       items_per_page: 4
-      exposed: {}
-  - uuid: c9b10410-6673-4263-a8e5-1ad5b0aefe26
-    component_id: block.views_block.blog-latest
-    inputs:
-      label: Latest updates
-      label_display: '0'
-      views_label: ''
-      items_per_page: 3
       exposed: {}
   path:
   - alias: /home

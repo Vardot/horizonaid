@@ -35,16 +35,12 @@ default:
   - parent_uuid: 3104e31c-4125-4822-82df-f8642e1f8df3
     slot: content
     uuid: 0256ef0c-8bfa-4f2b-9b8b-02c3326bd97f
-    component_id: sdc.vartheme_bs5_horizonaid.badge
+    component_id: sdc.vartheme_bs5_horizonaid.taxonomy
     inputs:
       label: Contact
-      variant: text-bg-warning
-      size: fs-6 px-3 py-2
-      radius: rounded-pill
-      icon: none
-      icon_first: true
-      indicator: none
+      size: taxonomy-lg
       url: ''
+      color: taxonomy-tertiary
   - parent_uuid: 3104e31c-4125-4822-82df-f8642e1f8df3
     slot: content
     uuid: ab08d501-42e8-411b-b6f5-326933647cfb
@@ -52,7 +48,6 @@ default:
     inputs:
       heading_text: Get in touch
       level: 1
-      text_size: h2
       target: _self
   - parent_uuid: 3104e31c-4125-4822-82df-f8642e1f8df3
     slot: content
@@ -68,16 +63,18 @@ default:
     component_id: sdc.vartheme_bs5_horizonaid.section
     inputs:
       bg_edge2edge: false
-      container_type: container
+      container_type: none
       background_color: none
       text_color: text-body
       columns: 67-33
-      gutter: gx-5 gy-5
-      padding_block_start: pt-5
-      padding_block_end: pb-5
+      gutter: 'gx-grid gy-grid'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       section_header: false
       section_footer: false
       aos_once: false
+      margin_block_start: mt-section
+      margin_block_end: mb-section
   - parent_uuid: 5ab2f421-3856-4366-90a8-7b7459f23c49
     slot: col_1
     uuid: e6317aa7-53bf-4021-ac9a-f19b94df34ed
@@ -94,11 +91,11 @@ default:
     uuid: a31b4843-c540-47af-84be-2e7685a6daeb
     component_id: sdc.vartheme_bs5_horizonaid.card-text
     inputs:
-      card_border: true
-      background_color: none
+      card_border: false
+      background_color: bg-secondary-subtle
       padded: true
       box_shadow: shadow-none
-      corner_style: rounded-4
+      corner_style: rounded-5
       equal_height: false
       stretched_link: false
       link_url: ''
@@ -119,7 +116,7 @@ default:
     inputs:
       heading_text: Looking for something else?
       level: 2
-      text_size: h5
+      text_size: h4
       target: _self
   - parent_uuid: a31b4843-c540-47af-84be-2e7685a6daeb
     slot: content
@@ -129,7 +126,7 @@ default:
       text:
         value: <p>Our reports and stories are in <a href="/resources">Resources</a>. To support our work, visit <a href="/donate">Donate</a>, or sign up for the <a href="/newsletter">Newsletter</a>.</p>
         format: canvas_html_block
-      text_size: none
+      text_size: fs-5
       text_color: text-body
   path:
   - alias: /contact-us

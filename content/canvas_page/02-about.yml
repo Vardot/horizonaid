@@ -95,6 +95,22 @@ default:
         text_size: none
         text_color: text-body
     -
+      uuid: eadce067-d9d9-53a1-9ec0-1aa0e49e7bf3
+      component_id: sdc.vartheme_bs5_horizonaid.section
+      inputs:
+        container_type: none
+        bg_edge2edge: false
+        vertical_alignment: align-items-start
+        horizontal_alignment: text-start
+        section_header: false
+        section_footer: false
+        columns: '83'
+        gutter: 'gx-grid gy-grid'
+        margin_block_start: mt-section
+        margin_block_end: mb-section
+        padding_block_start: pt-0
+        padding_block_end: pb-0
+    -
       uuid: 9587f625-0e1c-4745-9981-dae328e028d1
       component_id: sdc.vartheme_bs5_horizonaid.section
       inputs:
@@ -104,13 +120,13 @@ default:
         text_color: auto
         background_overlay: none
         columns: 60-40
-        gutter: 'gx-5 gy-5'
-        padding_block_start: pt-5
-        padding_block_end: pb-5
+        gutter: 'gx-grid gy-grid'
+        padding_block_start: pt-0
+        padding_block_end: pb-0
         padding_inline_start: ps-0
         padding_inline_end: pe-0
-        margin_block_start: mt-5
-        margin_block_end: mb-5
+        margin_block_start: mt-section
+        margin_block_end: mb-section
         margin_inline_start: ms-0
         margin_inline_end: me-0
         shadow: none
@@ -118,17 +134,17 @@ default:
         border: none
         border_color: none
         border_width: none
-        vertical_alignment: align-items-center
+        vertical_alignment: align-items-stretch
         horizontal_alignment: text-start
-        section_header: true
+        section_header: false
         section_footer: false
         aos_animation: none
         aos_duration: default
         aos_delay: '0'
         aos_once: true
     -
-      parent_uuid: 9587f625-0e1c-4745-9981-dae328e028d1
-      slot: header_slot
+      parent_uuid: eadce067-d9d9-53a1-9ec0-1aa0e49e7bf3
+      slot: col_1
       uuid: e26b2801-1bb8-4cf7-a5f8-dace7f7a3983
       component_id: sdc.vartheme_bs5_horizonaid.heading
       inputs:
@@ -137,8 +153,8 @@ default:
         target: _self
         align: text-center
     -
-      parent_uuid: 9587f625-0e1c-4745-9981-dae328e028d1
-      slot: header_slot
+      parent_uuid: eadce067-d9d9-53a1-9ec0-1aa0e49e7bf3
+      slot: col_1
       uuid: f110fbb5-369a-4efb-852b-ede4f7e8ce34
       component_id: sdc.vartheme_bs5_horizonaid.text
       inputs:
@@ -147,13 +163,6 @@ default:
           format: canvas_html_block
         text_size: none
         text_color: text-body
-    -
-      parent_uuid: 9587f625-0e1c-4745-9981-dae328e028d1
-      slot: header_slot
-      uuid: b6336188-4610-499f-bd04-7bbdd8e0d9d7
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-3
     -
       parent_uuid: 9587f625-0e1c-4745-9981-dae328e028d1
       slot: col_1
@@ -165,11 +174,11 @@ default:
             target_uuid: b40a6f70-d7c8-49ba-aaac-b2d0f0b43beb
             target_type: media
         target: self
-        ratio: ratio-auto
+        ratio: ratio-16x9
         fit: object-fit-cover
         align: me-auto
-        width: w-auto
-        rounded: rounded-4
+        width: w-100
+        rounded: rounded-5
         loading: lazy
     -
       parent_uuid: 9587f625-0e1c-4745-9981-dae328e028d1
@@ -182,25 +191,12 @@ default:
         padded: true
         box_shadow: shadow-none
         corner_style: rounded-5
-        equal_height: false
+        equal_height: true
         stretched_link: false
         link_target: default
         icon_image: null
         icon_alignment: start
-    -
-      parent_uuid: 532b7623-1aec-46f1-a5c1-edfcbb6c6476
-      slot: content
-      uuid: e7927511-c56a-4a39-80f9-1c2c70defc69
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-1
-    -
-      parent_uuid: 532b7623-1aec-46f1-a5c1-edfcbb6c6476
-      slot: content
-      uuid: 7b2e0da3-ad12-40b4-8d35-50b9e5832698
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-4
+        content_vertical_alignment: middle
     -
       parent_uuid: 532b7623-1aec-46f1-a5c1-edfcbb6c6476
       slot: content
@@ -217,7 +213,7 @@ default:
       uuid: d9a9cb9e-f52f-4343-a098-7b57b3a68583
       component_id: sdc.vartheme_bs5_horizonaid.spacer
       inputs:
-        size: py-2
+        size: py-1
     -
       parent_uuid: 532b7623-1aec-46f1-a5c1-edfcbb6c6476
       slot: content
@@ -235,7 +231,7 @@ default:
       uuid: 75477469-fd1d-4727-98b6-020d51626bb0
       component_id: sdc.vartheme_bs5_horizonaid.spacer
       inputs:
-        size: py-2
+        size: pt-4
     -
       parent_uuid: 532b7623-1aec-46f1-a5c1-edfcbb6c6476
       slot: content
@@ -250,19 +246,12 @@ default:
         disabled: false
         icon: none
         icon_first: false
-        alignment: inline
+        alignment: left
         full_width: false
         radius: rounded-1
         href:
           uri: internal:/impact
           options: {  }
-    -
-      parent_uuid: 532b7623-1aec-46f1-a5c1-edfcbb6c6476
-      slot: content
-      uuid: 9690851a-9d60-4019-82d5-c51d59e0c611
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-4
     -
       uuid: aefa757b-4f48-4ed6-9b46-b9a21823f8f7
       component_id: sdc.vartheme_bs5_horizonaid.section
@@ -274,7 +263,7 @@ default:
         background_overlay: none
         columns: 60-40
         padding_block_start: pt-0
-        padding_block_end: pb-5
+        padding_block_end: pb-0
         padding_inline_start: ps-0
         padding_inline_end: pe-0
         margin_inline_start: ms-0
@@ -284,7 +273,7 @@ default:
         border: none
         border_color: none
         border_width: none
-        vertical_alignment: align-items-center
+        vertical_alignment: align-items-stretch
         horizontal_alignment: text-start
         section_header: false
         section_footer: false
@@ -292,8 +281,9 @@ default:
         aos_duration: default
         aos_delay: '0'
         aos_once: true
-        margin_block_start: mt-0
-        margin_block_end: mb-0
+        margin_block_start: mt-section
+        margin_block_end: mb-section
+        gutter: 'gx-grid gy-grid'
     -
       parent_uuid: aefa757b-4f48-4ed6-9b46-b9a21823f8f7
       slot: col_1
@@ -305,11 +295,11 @@ default:
             target_uuid: 9cd01749-4f3a-431b-82af-757fd5c01df6
             target_type: media
         target: self
-        ratio: ratio-auto
+        ratio: ratio-16x9
         fit: object-fit-cover
         align: me-auto
-        width: w-auto
-        rounded: rounded-4
+        width: w-100
+        rounded: rounded-5
         loading: lazy
     -
       parent_uuid: aefa757b-4f48-4ed6-9b46-b9a21823f8f7
@@ -322,25 +312,12 @@ default:
         padded: true
         box_shadow: shadow-none
         corner_style: rounded-5
-        equal_height: false
+        equal_height: true
         stretched_link: false
         link_target: default
         icon_image: null
         icon_alignment: start
-    -
-      parent_uuid: 54fd81b4-b76e-409f-9bb1-cb9e7b8555ff
-      slot: content
-      uuid: 549672cd-0d3d-4604-b9fe-af3825ca6990
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-1
-    -
-      parent_uuid: 54fd81b4-b76e-409f-9bb1-cb9e7b8555ff
-      slot: content
-      uuid: d2e1f221-f0a1-4e2e-8139-13617bb2e7a3
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-4
+        content_vertical_alignment: middle
     -
       parent_uuid: 54fd81b4-b76e-409f-9bb1-cb9e7b8555ff
       slot: content
@@ -357,7 +334,7 @@ default:
       uuid: 77fb01d4-e107-4b35-84a9-9f7bceff7318
       component_id: sdc.vartheme_bs5_horizonaid.spacer
       inputs:
-        size: py-2
+        size: py-1
     -
       parent_uuid: 54fd81b4-b76e-409f-9bb1-cb9e7b8555ff
       slot: content
@@ -375,7 +352,7 @@ default:
       uuid: 114576d9-693c-4891-8801-b74bb7efae9d
       component_id: sdc.vartheme_bs5_horizonaid.spacer
       inputs:
-        size: py-2
+        size: pt-4
     -
       parent_uuid: 54fd81b4-b76e-409f-9bb1-cb9e7b8555ff
       slot: content
@@ -390,26 +367,12 @@ default:
         disabled: false
         icon: none
         icon_first: false
-        alignment: inline
+        alignment: left
         full_width: false
         radius: rounded-1
         href:
           uri: internal:/programs
           options: {  }
-    -
-      parent_uuid: 54fd81b4-b76e-409f-9bb1-cb9e7b8555ff
-      slot: content
-      uuid: 2cda9d7c-20e8-41cd-96cd-3bda4fafea23
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-4
-    -
-      parent_uuid: 54fd81b4-b76e-409f-9bb1-cb9e7b8555ff
-      slot: content
-      uuid: 0ce0223d-4b0b-4e31-b292-7232347ad378
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-1
     -
       uuid: 6ff7e757-e528-40e6-bc27-01991e3e82e7
       component_id: sdc.vartheme_bs5_horizonaid.section
@@ -420,13 +383,13 @@ default:
         text_color: auto
         background_overlay: none
         columns: 33-33-33
-        gutter: 'gx-5 gy-5'
-        padding_block_start: pt-5
-        padding_block_end: pb-5
+        gutter: 'gx-grid gy-grid'
+        padding_block_start: pt-0
+        padding_block_end: pb-0
         padding_inline_start: ps-0
         padding_inline_end: pe-0
-        margin_block_start: mt-5
-        margin_block_end: mb-5
+        margin_block_start: mt-section
+        margin_block_end: mb-section
         margin_inline_start: ms-0
         margin_inline_end: me-0
         shadow: none
@@ -465,6 +428,13 @@ default:
     -
       parent_uuid: 6ff7e757-e528-40e6-bc27-01991e3e82e7
       slot: col_1
+      uuid: 75832e9e-005a-5670-98f1-db3d8308675d
+      component_id: sdc.vartheme_bs5_horizonaid.spacer
+      inputs:
+        size: pt-4
+    -
+      parent_uuid: 6ff7e757-e528-40e6-bc27-01991e3e82e7
+      slot: col_1
       uuid: bf69995d-1d24-476c-820e-122a55955c8c
       component_id: sdc.vartheme_bs5_horizonaid.button
       inputs:
@@ -476,7 +446,7 @@ default:
         disabled: false
         icon: none
         icon_first: false
-        alignment: inline
+        alignment: left
         full_width: false
         radius: rounded-1
         href:
@@ -497,7 +467,7 @@ default:
         background_color: bg-accent-subtle
         padded: true
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         stretched_link: false
         link_target: default
@@ -527,7 +497,7 @@ default:
       uuid: 42cbba88-6b91-46fc-a1ba-d1b12969955f
       component_id: sdc.vartheme_bs5_horizonaid.spacer
       inputs:
-        size: py-4
+        size: py-3
     -
       parent_uuid: 6ff7e757-e528-40e6-bc27-01991e3e82e7
       slot: col_2
@@ -543,7 +513,7 @@ default:
         background_color: bg-primary-subtle
         padded: true
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         stretched_link: false
         link_target: default
@@ -582,7 +552,7 @@ default:
         background_color: bg-primary-subtle
         padded: true
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         stretched_link: false
         link_target: default
@@ -612,7 +582,7 @@ default:
       uuid: 6b9879b9-6701-41d7-8561-186456e656d4
       component_id: sdc.vartheme_bs5_horizonaid.spacer
       inputs:
-        size: py-4
+        size: py-3
     -
       parent_uuid: 6ff7e757-e528-40e6-bc27-01991e3e82e7
       slot: col_3
@@ -628,7 +598,7 @@ default:
         background_color: bg-accent-subtle
         padded: true
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         stretched_link: false
         link_target: default
@@ -658,17 +628,17 @@ default:
       inputs:
         bg_edge2edge: true
         container_type: container
-        background_color: bg-light
+        background_color: bg-secondary-subtle
         text_color: auto
         background_overlay: none
         columns: 33-33-33
-        gutter: 'gx-3 gy-3'
-        padding_block_start: pt-5
-        padding_block_end: pb-5
+        gutter: 'gx-grid gy-grid'
+        padding_block_start: pt-section
+        padding_block_end: pb-section
         padding_inline_start: ps-0
         padding_inline_end: pe-0
-        margin_block_start: mt-0
-        margin_block_end: mb-0
+        margin_block_start: mt-section
+        margin_block_end: mb-section
         margin_inline_start: ms-0
         margin_inline_end: me-0
         shadow: none
@@ -684,13 +654,6 @@ default:
         aos_duration: default
         aos_delay: '0'
         aos_once: true
-    -
-      parent_uuid: 27ba25e1-7aec-413a-be2d-7bb9decd28ca
-      slot: header_slot
-      uuid: e354984b-0237-460f-905e-064ec1a4a2d4
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-4
     -
       parent_uuid: 27ba25e1-7aec-413a-be2d-7bb9decd28ca
       slot: header_slot
@@ -720,7 +683,7 @@ default:
         card_border: false
         background_color: bg-dark
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         image:
           CANVAS_ENTITY_REFERENCE:
@@ -766,7 +729,7 @@ default:
         card_border: false
         background_color: bg-dark
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         image:
           CANVAS_ENTITY_REFERENCE:
@@ -805,7 +768,7 @@ default:
         card_border: false
         background_color: bg-dark
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         image:
           CANVAS_ENTITY_REFERENCE:
@@ -851,7 +814,7 @@ default:
         card_border: false
         background_color: bg-dark
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         image:
           CANVAS_ENTITY_REFERENCE:
@@ -890,7 +853,7 @@ default:
         card_border: false
         background_color: bg-dark
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         image:
           CANVAS_ENTITY_REFERENCE:
@@ -936,7 +899,7 @@ default:
         card_border: false
         background_color: bg-dark
         box_shadow: shadow-none
-        corner_style: rounded-4
+        corner_style: rounded-5
         equal_height: false
         image:
           CANVAS_ENTITY_REFERENCE:
@@ -967,13 +930,6 @@ default:
         text_size: none
         text_color: text-white
     -
-      parent_uuid: 27ba25e1-7aec-413a-be2d-7bb9decd28ca
-      slot: footer_slot
-      uuid: 1bf23b4c-60f0-48b9-9646-21d64a378821
-      component_id: sdc.vartheme_bs5_horizonaid.spacer
-      inputs:
-        size: py-4
-    -
       uuid: 6328e8b2-a3fa-4ff9-bfd6-c40867f87511
       component_id: sdc.vartheme_bs5_horizonaid.section
       inputs:
@@ -983,13 +939,13 @@ default:
         text_color: auto
         background_overlay: none
         columns: 20-20-20-20-20
-        gutter: 'gx-3 gy-3'
-        padding_block_start: pt-5
-        padding_block_end: pb-5
+        gutter: 'gx-grid gy-grid'
+        padding_block_start: pt-0
+        padding_block_end: pb-0
         padding_inline_start: ps-0
         padding_inline_end: pe-0
-        margin_block_start: mt-5
-        margin_block_end: mb-5
+        margin_block_start: mt-section
+        margin_block_end: mb-section
         margin_inline_start: ms-0
         margin_inline_end: me-0
         shadow: none
@@ -1016,12 +972,12 @@ default:
         background_color: none
         text_color: auto
         background_overlay: none
-        columns: '100'
+        columns: '83'
         gutter: 'gx-3 gy-3'
         padding_block_start: pt-0
         padding_block_end: pb-0
-        padding_inline_start: ps-5
-        padding_inline_end: pe-5
+        padding_inline_start: ps-0
+        padding_inline_end: pe-0
         margin_block_start: mt-0
         margin_block_end: mb-0
         margin_inline_start: ms-0
@@ -1143,14 +1099,14 @@ default:
         background_color: none
         text_color: auto
         background_overlay: none
-        columns: '100'
-        gutter: 'gx-3 gy-3'
-        padding_block_start: pt-4
-        padding_block_end: pb-4
-        padding_inline_start: ps-5
-        padding_inline_end: pe-5
-        margin_block_start: mt-0
-        margin_block_end: mb-0
+        columns: '83'
+        gutter: 'gx-grid gy-grid'
+        padding_block_start: pt-0
+        padding_block_end: pb-0
+        padding_inline_start: ps-0
+        padding_inline_end: pe-0
+        margin_block_start: mt-section
+        margin_block_end: mb-section
         margin_inline_start: ms-0
         margin_inline_end: me-0
         shadow: none
@@ -1160,7 +1116,7 @@ default:
         border_width: none
         vertical_alignment: align-items-start
         horizontal_alignment: text-start
-        section_header: true
+        section_header: false
         section_footer: false
         aos_animation: none
         aos_duration: default
@@ -1168,13 +1124,20 @@ default:
         aos_once: true
     -
       parent_uuid: c69823bf-fcce-4551-ae31-dd9fc4b1bff2
-      slot: header_slot
+      slot: col_1
       uuid: 70ffcf48-af98-43a1-b26e-0028c64e7a89
       component_id: sdc.vartheme_bs5_horizonaid.heading
       inputs:
         heading_text: FAQ
         level: 2
         target: _self
+    -
+      parent_uuid: c69823bf-fcce-4551-ae31-dd9fc4b1bff2
+      slot: col_1
+      uuid: 7c66d908-c476-5386-b300-d3a1687c1c45
+      component_id: sdc.vartheme_bs5_horizonaid.spacer
+      inputs:
+        size: pt-4
     -
       parent_uuid: c69823bf-fcce-4551-ae31-dd9fc4b1bff2
       slot: col_1

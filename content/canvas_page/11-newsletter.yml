@@ -35,16 +35,12 @@ default:
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000202
     slot: content
     uuid: 7f1c2a80-5d31-4e07-9a11-f00000000203
-    component_id: sdc.vartheme_bs5_horizonaid.badge
+    component_id: sdc.vartheme_bs5_horizonaid.taxonomy
     inputs:
       label: Newsletter
-      variant: text-bg-warning
-      size: fs-6 px-3 py-2
-      radius: rounded-pill
-      icon: none
-      icon_first: true
-      indicator: none
+      size: taxonomy-lg
       url: ''
+      color: taxonomy-tertiary
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000202
     slot: content
     uuid: 7f1c2a80-5d31-4e07-9a11-f00000000204
@@ -52,7 +48,6 @@ default:
     inputs:
       heading_text: Stay informed
       level: 1
-      text_size: h2
       target: _self
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000202
     slot: content
@@ -68,16 +63,18 @@ default:
     component_id: sdc.vartheme_bs5_horizonaid.section
     inputs:
       bg_edge2edge: false
-      container_type: container
+      container_type: none
       background_color: none
       text_color: text-body
       columns: '100'
       gutter: gx-3 gy-3
-      padding_block_start: pt-5
-      padding_block_end: pb-4
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       section_header: false
       section_footer: false
       aos_once: false
+      margin_block_start: mt-section
+      margin_block_end: mb-section
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000206
     slot: col_1
     uuid: 7f1c2a80-5d31-4e07-9a11-f00000000207
@@ -123,16 +120,19 @@ default:
     component_id: sdc.vartheme_bs5_horizonaid.section
     inputs:
       bg_edge2edge: false
-      container_type: container
+      container_type: none
       background_color: none
       text_color: text-body
       columns: 33-33-33
-      gutter: gx-5 gy-5
-      padding_block_start: pt-2
-      padding_block_end: pb-5
+      gutter: 'gx-grid gy-grid'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
       section_header: false
       section_footer: false
       aos_once: false
+      margin_block_start: mt-section
+      margin_block_end: mb-section
+      vertical_alignment: align-items-stretch
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000210
     slot: col_1
     uuid: 7f1c2a80-5d31-4e07-9a11-f00000000220
@@ -142,7 +142,7 @@ default:
       background_color: bg-primary-subtle
       padded: true
       box_shadow: shadow-none
-      corner_style: rounded-4
+      corner_style: rounded-5
       equal_height: true
       stretched_link: false
       link_url: ''
@@ -163,7 +163,7 @@ default:
     inputs:
       heading_text: Field updates
       level: 2
-      text_size: h5
+      text_size: h4
       target: _self
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000220
     slot: content
@@ -173,7 +173,7 @@ default:
       text:
         value: <p>Stories from the countries where we work.</p>
         format: canvas_html_block
-      text_size: none
+      text_size: fs-5
       text_color: text-body
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000210
     slot: col_2
@@ -184,7 +184,7 @@ default:
       background_color: bg-primary-subtle
       padded: true
       box_shadow: shadow-none
-      corner_style: rounded-4
+      corner_style: rounded-5
       equal_height: true
       stretched_link: false
       link_url: ''
@@ -205,7 +205,7 @@ default:
     inputs:
       heading_text: Impact reports
       level: 2
-      text_size: h5
+      text_size: h4
       target: _self
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000221
     slot: content
@@ -215,7 +215,7 @@ default:
       text:
         value: <p>What your support made possible.</p>
         format: canvas_html_block
-      text_size: none
+      text_size: fs-5
       text_color: text-body
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000210
     slot: col_3
@@ -226,7 +226,7 @@ default:
       background_color: bg-primary-subtle
       padded: true
       box_shadow: shadow-none
-      corner_style: rounded-4
+      corner_style: rounded-5
       equal_height: true
       stretched_link: false
       link_url: ''
@@ -247,7 +247,7 @@ default:
     inputs:
       heading_text: Events
       level: 2
-      text_size: h5
+      text_size: h4
       target: _self
   - parent_uuid: 7f1c2a80-5d31-4e07-9a11-f00000000222
     slot: content
@@ -257,7 +257,7 @@ default:
       text:
         value: <p>Briefings and webinars, before they fill up.</p>
         format: canvas_html_block
-      text_size: none
+      text_size: fs-5
       text_color: text-body
   path:
   - alias: /newsletter
