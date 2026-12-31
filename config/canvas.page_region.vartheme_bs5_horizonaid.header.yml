@@ -80,7 +80,7 @@ component_tree:
       open_label: Close search
       placement: end
       panel: bar
-      expand_in_editor: true
+      expand_in_editor: false
   0:col_2:0:content:1:content:0:
     parent_uuid: 832987db-bd19-4634-8d3f-d5e6c95bb149
     slot: content
