@@ -56,7 +56,7 @@ default:
         <h2>How the work was delivered</h2>
         <p>Hours are logged by case type, and the allocation is published. Publishing the allocation lets partners and communities see the trade-offs and challenge them.</p>
         <ul><li>Every hour logged against a case category</li><li>Allocation reviewed quarterly against demand</li><li>Waiting times published alongside the split</li><li>Cases that time out counted and reported</li></ul>
-        <drupal-media data-entity-type="media" data-entity-uuid="fbca9adb-bf14-44fb-a1a3-c6f02b725a23" data-align="center" alt="Legal aid hours and where they go"></drupal-media>
+        <drupal-media data-entity-type="media" data-entity-uuid="fbca9adb-bf14-44fb-a1a3-c6f02b725a23" data-view-mode="large" alt="Legal aid hours and where they go"></drupal-media>
         <h2>What changed beyond the immediate goal</h2>
         <p>Urgent cases now reach a lawyer faster, and publishing the numbers had effects of its own.</p>
         <h3>1. Shorter waits for urgent cases</h3>

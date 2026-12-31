@@ -56,7 +56,7 @@ default:
         <h2>How the work was delivered</h2>
         <p>A meal at school is the cheapest attendance intervention available. Meals are cooked on site from local produce, so the money also reaches farmers near each school.</p>
         <ul><li>Meals sourced locally, on contracts smallholders can win</li><li>Cooking managed by a parent committee</li><li>Attendance recorded daily against the meal register</li><li>Menu set with a nutritionist, not by what is cheapest</li></ul>
-        <drupal-media data-entity-type="media" data-entity-uuid="6f159f66-1671-42eb-adbf-b82d691dd330" data-align="center" alt="School feeding and attendance"></drupal-media>
+        <drupal-media data-entity-type="media" data-entity-uuid="6f159f66-1671-42eb-adbf-b82d691dd330" data-view-mode="large" alt="School feeding and attendance"></drupal-media>
         <h2>What changed beyond the immediate goal</h2>
         <p>Attendance rose at every school, and the meal changed more than the register.</p>
         <h3>1. Attendance that holds</h3>

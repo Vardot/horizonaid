@@ -56,7 +56,7 @@ default:
         <h2>How the work was delivered</h2>
         <p>Every positive screen is attached to a named clinic before the traveller moves on. Each traveller leaves the crossing with a named clinic, an appointment and a phone number to call.</p>
         <ul><li>Screening points staffed by health workers, not administrators</li><li>Treatment started at the point of screening where possible</li><li>Onward referral written down and given to the patient</li><li>Results shared with the district health office weekly</li></ul>
-        <drupal-media data-entity-type="media" data-entity-uuid="63c0f85c-2459-4aa2-af2c-4b012f5857c6" data-align="center" alt="Border health screening outcomes"></drupal-media>
+        <drupal-media data-entity-type="media" data-entity-uuid="63c0f85c-2459-4aa2-af2c-4b012f5857c6" data-view-mode="large" alt="Border health screening outcomes"></drupal-media>
         <h2>What changed beyond the immediate goal</h2>
         <p>Referral rates rose at every crossing, and the system produced three further results.</p>
         <h3>1. Treatment actually started</h3>

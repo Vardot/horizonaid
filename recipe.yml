@@ -270,7 +270,7 @@ config:
             admin_label: ''
             plugin_id: result
             empty: false
-            content: '<span class="vb-result-summary"><span class="vb-result-summary__label">Showing</span> <span class="vb-result-summary__count"><strong>@start-@end</strong> of @total</span></span>'
+            content: '<span class="vb-result-summary">Showing <strong>@start-@end</strong> of @total</span>'
         'display.results_block.display_options.defaults.style': false
         'display.results_block.display_options.style':
           type: components_views_style
@@ -540,13 +540,14 @@ config:
     views.view.blog:
       setProperties:
         display.all.display_options.row.options.view_mode: impressed_card_medium_light
+        display.all.display_options.style.options.prop_mappings.grid_utility_classes: gx-grid gy-grid
         display.all.display_options.filters.field_tags_target_id.expose.identifier: program
         display.all.display_options.exposed_form.options.bef.filter.field_tags_target_id.advanced.rewrite.filter_rewrite_values: "- Any -|Search Program"
         display.all.display_options.exposed_form.options.bef.filter.search_title.advanced.placeholder_text: 'Search keywords'
         display.all.display_options.exposed_form.options.bef.filter.search_title.advanced.hide_label: false
         display.all.display_options.filters.search_title.expose.label: 'Search Keyword'
         display.all.display_options.filters.field_tags_target_id.expose.label: Program
-        display.all.display_options.header.result.content: '<span class="vb-result-summary"><span class="vb-result-summary__label">Showing</span> <span class="vb-result-summary__count"><strong>@start-@end</strong> of @total</span></span>'
+        display.all.display_options.header.result.content: '<span class="vb-result-summary">Showing <strong>@start-@end</strong> of @total</span>'
         display.all.display_options.exposed_form.options.submit_button: Apply Filters
         display.all.display_options.exposed_form.options.reset_button: true
         display.default.display_options.exposed_form.options.submit_button: Apply Filters
@@ -636,7 +637,7 @@ config:
                 specify_validation: false
                 validate:
                   type: none
-                  fail: not found
+                  fail: ignore
                 validate_options: []
                 break_phrase: false
                 not: false
@@ -682,9 +683,9 @@ config:
                 component_id: vartheme_bs5_horizonaid:impressed-card-slider
                 rows_slot: cards
                 prop_mappings:
-                  heading_text: Latest News
+                  heading_text: Latest Updates
                   heading_level: 2
-                  background_color: bg-tertiary
+                  background_color: bg-secondary-subtle
                   bg_edge2edge: 1
                   link_1_label: Healthcare & Medicine
                   link_1_url: /resources
@@ -769,78 +770,159 @@ config:
             inputs:
               label: Breadcrumbs
               label_display: "0"
+          9e9a9596-0499-5ecd-a2e8-6878ead07d15:
+            uuid: 9e9a9596-0499-5ecd-a2e8-6878ead07d15
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
+            inputs:
+              bg_edge2edge: true
+              container_type: container
+              radius: rounded-5
+              columns: '100'
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_block_start: mt-0
+              margin_block_end: mb-5
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              section_header: true
+              background_color: bg-primary-subtle
+              text_color: auto
+              horizontal_alignment: text-center
+              vertical_alignment: align-items-start
+              section_footer: false
+          eeab58a1-33a5-5ece-8037-d2bc40987503:
+            parent_uuid: 9e9a9596-0499-5ecd-a2e8-6878ead07d15
+            slot: header_slot
+            uuid: eeab58a1-33a5-5ece-8037-d2bc40987503
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
+            inputs:
+              bg_edge2edge: false
+              container_type: none
+              background_color: none
+              text_color: auto
+              gutter: 'gx-grid gy-grid'
+              vertical_alignment: align-items-start
+              section_header: false
+              section_footer: false
+              columns: '83'
+              horizontal_alignment: text-center
+          5c4505d2-9a9f-5dad-ae29-48445c824692:
+            parent_uuid: eeab58a1-33a5-5ece-8037-d2bc40987503
+            slot: col_1
+            uuid: 5c4505d2-9a9f-5dad-ae29-48445c824692
+            component_id: sdc.vartheme_bs5_horizonaid.group
+            component_version: aef7f7b22127c944
+            inputs:
+              direction: horizontal
+              gap: gap-3
+              align_items: align-items-center
+              justify_content: justify-content-center
+          04804e94-98f2-5cae-a141-119a53afa077:
+            parent_uuid: 5c4505d2-9a9f-5dad-ae29-48445c824692
+            slot: content
+            uuid: 04804e94-98f2-5cae-a141-119a53afa077
+            component_id: sdc.vartheme_bs5_horizonaid.taxonomy
+            component_version: 6dfad91a30acbf92
+            inputs:
+              label:
+                sourceType: entity-field
+                expression: 'ℹ︎␜entity:node:blog␝field_blog_categories␞0␟entity␜␜entity:taxonomy_term:blog_categories␝name␞␟value'
+              size: taxonomy-lg
+              color: taxonomy-primary
+          7a4f53f9-fc6a-512f-95d0-b2c257bd1724:
+            parent_uuid: eeab58a1-33a5-5ece-8037-d2bc40987503
+            slot: col_1
+            uuid: 7a4f53f9-fc6a-512f-95d0-b2c257bd1724
+            component_id: sdc.vartheme_bs5_horizonaid.spacer
+            component_version: c5c53dd687f8cc6d
+            inputs:
+              size: py-2
           12f585e3-f476-48b1-a7d2-16614ec08489:
+            parent_uuid: eeab58a1-33a5-5ece-8037-d2bc40987503
+            slot: col_1
             uuid: 12f585e3-f476-48b1-a7d2-16614ec08489
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:blog␝title␞␟value
               level: 1
-          61ee420f-a3c5-47da-87d1-8821baf57d7b:
-            uuid: 61ee420f-a3c5-47da-87d1-8821baf57d7b
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 409081be7dd0a59b
+          5a744656-d985-51ac-9223-3a4054dca33f:
+            parent_uuid: eeab58a1-33a5-5ece-8037-d2bc40987503
+            slot: col_1
+            uuid: 5a744656-d985-51ac-9223-3a4054dca33f
+            component_id: sdc.vartheme_bs5_horizonaid.text
+            component_version: c4ddb22de87220b3
             inputs:
-              size: py-1
+              text:
+                sourceType: entity-field
+                expression: 'ℹ︎␜entity:node:blog␝field_description␞␟value'
+              text_size: none
+              text_color: text-body
+          679e51f2-e2e4-5118-9269-0492ad2dc73b:
+            parent_uuid: eeab58a1-33a5-5ece-8037-d2bc40987503
+            slot: col_1
+            uuid: 679e51f2-e2e4-5118-9269-0492ad2dc73b
+            component_id: sdc.vartheme_bs5_horizonaid.spacer
+            component_version: c5c53dd687f8cc6d
+            inputs:
+              size: pt-4
           1a87765a-fb43-4623-b661-2c93b0a6d05d:
+            parent_uuid: eeab58a1-33a5-5ece-8037-d2bc40987503
+            slot: col_1
             uuid: 1a87765a-fb43-4623-b661-2c93b0a6d05d
             component_id: sdc.vartheme_bs5_horizonaid.date
-            component_version: 69cd1843b2f2a0e5
+            component_version: 99438525b1dfa367
             inputs:
               date:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:blog␝created␞␟value
                 adapter: unix_to_date
-          774714fd-ddd4-410f-9047-134d0ba86823:
-            uuid: 774714fd-ddd4-410f-9047-134d0ba86823
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 409081be7dd0a59b
-            inputs:
-              size: py-2
+              format: 'j F Y'
+              icon: calendar4-week
+              weight: fw-bold
+              text_color: text-secondary
           02a93dcf-d3fa-4718-b7ef-5a019d0a66b9:
+            parent_uuid: 9e9a9596-0499-5ecd-a2e8-6878ead07d15
+            slot: col_1
             uuid: 02a93dcf-d3fa-4718-b7ef-5a019d0a66b9
             component_id: sdc.vartheme_bs5_horizonaid.image
-            component_version: 5184771bfefa5a67
+            component_version: 7e79c17efde7621f
             inputs:
               media:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:blog␝field_featured_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src_with_alternate_widths,alt↠alt,width↠width,height↠height}
               target: self
-              ratio: ratio-16x9
+              ratio: ratio-21x9
               width: w-100
-              rounded: rounded-3
+              rounded: rounded-5
               loading: lazy
-          14cca4e1-08cd-455d-abfb-2f398e14a6a1:
-            uuid: 14cca4e1-08cd-455d-abfb-2f398e14a6a1
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 409081be7dd0a59b
-            inputs:
-              size: py-4
           cf1edb93-6c5a-4233-ba1a-a6f7ca0558dc:
             uuid: cf1edb93-6c5a-4233-ba1a-a6f7ca0558dc
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 4171719f53c41b9d
+            component_version: 92d9922611251bad
             inputs:
               bg_edge2edge: false
-              columns: 75-25
-              padding_inline_start: ps-5
-              padding_inline_end: pe-5
-              margin_inline_start: ms-5
-              margin_inline_end: me-5
+              columns: 83-17
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
               radius: none
               section_header: false
               section_footer: false
               aos_once: true
-          3cd84d95-0b0c-4fa1-bc29-a1a5a941f076:
-            parent_uuid: cf1edb93-6c5a-4233-ba1a-a6f7ca0558dc
-            slot: col_1
-            uuid: 3cd84d95-0b0c-4fa1-bc29-a1a5a941f076
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 409081be7dd0a59b
-            inputs:
-              size: py-4
+              margin_block_start: mt-0
+              margin_block_end: mb-section
+              padding_block_start: pt-2
+              padding_block_end: pb-0
+              gutter: 'gx-grid gy-grid'
           eb3e968b-08ca-456a-853f-7a62ca1abee3:
             parent_uuid: cf1edb93-6c5a-4233-ba1a-a6f7ca0558dc
             slot: col_1
@@ -874,22 +956,27 @@ config:
           7f1c2a80-5d31-4e07-9a11-c1d2e3f40001:
             uuid: 7f1c2a80-5d31-4e07-9a11-c1d2e3f40001
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
               bg_edge2edge: false
               container_type: none
               background_color: none
               text_color: auto
               columns: 100
-              gutter: gx-5 gy-5
-              padding_block_start: pt-5
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
               padding_block_end: pb-0
-              margin_block_start: mt-5
+              margin_block_start: mt-section
               vertical_alignment: align-items-start
               horizontal_alignment: text-start
               section_header: false
               section_footer: false
               aos_once: false
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
           7f1c2a80-5d31-4e07-9a11-c1d2e3f40002:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c1d2e3f40001
             slot: col_1
@@ -914,18 +1001,18 @@ config:
           1acc5cc6-57db-4cb0-8a82-bd8fce040599:
             uuid: 1acc5cc6-57db-4cb0-8a82-bd8fce040599
             component_id: sdc.vartheme_bs5_horizonaid.card-impressed
-            component_version: aa6c2c2cab020330
+            component_version: ea7cd51b325a8f6c
             inputs:
               media_position: "top"
               media_image:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_featured_image\u241e\u241fentity\u241c\u241centity:media:image\u241dfield_media_image\u241e\u241f{src\u21a0src_with_alternate_widths,alt\u21a0alt,width\u21a0width,height\u21a0height}"
-              ratio: "ratio-16x9"
+              ratio: ratio-16x9
               fit: "object-fit-cover"
               card_border: false
               padded: false
               box_shadow: "shadow-none"
-              corner_style: "rounded-3"
+              corner_style: rounded-5
               equal_height: true
               stretched_link: true
               link_url:
@@ -936,7 +1023,7 @@ config:
             slot: content
             uuid: 45de38cb-d018-4f49-b06c-28a6b75cd4fa
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
@@ -958,36 +1045,19 @@ config:
               trim_units: "words"
               suffix: " ..."
               strip_html: true
-          aa2fea80-0aec-4390-a6d4-006a6c67a369:
-            parent_uuid: 1acc5cc6-57db-4cb0-8a82-bd8fce040599
-            slot: content
-            uuid: aa2fea80-0aec-4390-a6d4-006a6c67a369
-            component_id: sdc.vartheme_bs5_horizonaid.date
-            component_version: 69cd1843b2f2a0e5
-            inputs:
-              date:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:blog\u241dcreated\u241e\u241fvalue"
-                adapter: "unix_to_date"
-              text_color: "text-white"
           24ba3122-db28-40e3-bc50-72642df36880:
             parent_uuid: 1acc5cc6-57db-4cb0-8a82-bd8fce040599
             slot: overlay
             uuid: 24ba3122-db28-40e3-bc50-72642df36880
-            component_id: sdc.vartheme_bs5_horizonaid.badge
-            component_version: 13d91759ac4fcdfe
+            component_id: sdc.vartheme_bs5_horizonaid.taxonomy
+            component_version: 6dfad91a30acbf92
             inputs:
               label:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
-              variant: "text-bg-dark"
-              size: "fs-6 px-3 py-2"
-              icon: "none"
-              icon_first: true
-              radius: "rounded-pill"
-              indicator: "none"
-              indicator_text: "99+"
+              size: taxonomy-lg
+              color: taxonomy-primary
           86e6beae-4dc5-4539-adec-61ca0338b4de:
             parent_uuid: 1acc5cc6-57db-4cb0-8a82-bd8fce040599
             slot: content
@@ -998,7 +1068,7 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_description\u241e\u241fvalue"
-              text_size: "fs-6"
+              text_size: fs-5
               text_color: "text-white"
     canvas.content_template.node.blog.impressed_card_medium:
       repointComponentTreeToTheme:
@@ -1008,18 +1078,18 @@ config:
           89b58bd7-8727-4b98-b2d7-8726085c7951:
             uuid: 89b58bd7-8727-4b98-b2d7-8726085c7951
             component_id: sdc.vartheme_bs5_horizonaid.card-impressed
-            component_version: aa6c2c2cab020330
+            component_version: ea7cd51b325a8f6c
             inputs:
               media_position: "top"
               media_image:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_featured_image\u241e\u241fentity\u241c\u241centity:media:image\u241dfield_media_image\u241e\u241f{src\u21a0src_with_alternate_widths,alt\u21a0alt,width\u21a0width,height\u21a0height}"
-              ratio: "ratio-4x3"
+              ratio: ratio-16x9
               fit: "object-fit-cover"
               card_border: false
               padded: false
               box_shadow: "shadow-none"
-              corner_style: "rounded-3"
+              corner_style: rounded-5
               equal_height: true
               stretched_link: true
               link_url:
@@ -1030,43 +1100,26 @@ config:
             slot: content
             uuid: 10923ba4-b5af-4fa1-918e-143feb8ca8c4
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dtitle\u241e\u241fvalue"
               level: 3
               text_color: "text-white"
-          3efbb442-1e3d-4085-be67-3a0894eb5a1b:
-            parent_uuid: 89b58bd7-8727-4b98-b2d7-8726085c7951
-            slot: content
-            uuid: 3efbb442-1e3d-4085-be67-3a0894eb5a1b
-            component_id: sdc.vartheme_bs5_horizonaid.date
-            component_version: 69cd1843b2f2a0e5
-            inputs:
-              date:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:blog\u241dcreated\u241e\u241fvalue"
-                adapter: "unix_to_date"
-              text_color: "text-white"
           6a36a2fa-5c91-4f98-94a3-c044481a8421:
             parent_uuid: 89b58bd7-8727-4b98-b2d7-8726085c7951
             slot: overlay
             uuid: 6a36a2fa-5c91-4f98-94a3-c044481a8421
-            component_id: sdc.vartheme_bs5_horizonaid.badge
-            component_version: 13d91759ac4fcdfe
+            component_id: sdc.vartheme_bs5_horizonaid.taxonomy
+            component_version: 6dfad91a30acbf92
             inputs:
               label:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
-              variant: "text-bg-dark"
-              size: "fs-6 px-3 py-2"
-              icon: "none"
-              icon_first: true
-              radius: "rounded-pill"
-              indicator: "none"
-              indicator_text: "99+"
+              size: taxonomy-lg
+              color: taxonomy-primary
           a57f12e8-650a-4496-9571-7cf2f71cc7f0:
             parent_uuid: 89b58bd7-8727-4b98-b2d7-8726085c7951
             slot: content
@@ -1077,7 +1130,7 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_description\u241e\u241fvalue"
-              text_size: "fs-6"
+              text_size: fs-5
               text_color: "text-white"
     canvas.content_template.node.blog.impressed_card_small:
       repointComponentTreeToTheme:
@@ -1087,17 +1140,17 @@ config:
           6a94ee03-0d3b-40b5-9448-17a4d9978d74:
             uuid: 6a94ee03-0d3b-40b5-9448-17a4d9978d74
             component_id: sdc.vartheme_bs5_horizonaid.card-impressed
-            component_version: aa6c2c2cab020330
+            component_version: ea7cd51b325a8f6c
             inputs:
               media_position: "top"
               media_image:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_featured_image\u241e\u241fentity\u241c\u241centity:media:image\u241dfield_media_image\u241e\u241f{src\u21a0src_with_alternate_widths,alt\u21a0alt,width\u21a0width,height\u21a0height}"
-              ratio: "ratio-16x9"
+              ratio: ratio-16x9
               fit: "object-fit-cover"
               card_border: false
               padded: false
-              corner_style: "rounded-3"
+              corner_style: rounded-5
               equal_height: true
               stretched_link: true
               link_url:
@@ -1108,7 +1161,7 @@ config:
             slot: content
             uuid: 1f53f146-64c0-4c2f-a9e3-e32f0097dac6
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
@@ -1119,20 +1172,15 @@ config:
             parent_uuid: 6a94ee03-0d3b-40b5-9448-17a4d9978d74
             slot: overlay
             uuid: 0a5985f5-2264-461b-8da4-a5316727a311
-            component_id: sdc.vartheme_bs5_horizonaid.badge
-            component_version: 13d91759ac4fcdfe
+            component_id: sdc.vartheme_bs5_horizonaid.taxonomy
+            component_version: 6dfad91a30acbf92
             inputs:
               label:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
-              variant: "text-bg-dark"
-              size: "fs-6 px-3 py-2"
-              icon: "none"
-              icon_first: true
-              radius: "rounded-pill"
-              indicator: "none"
-              indicator_text: "99+"
+              size: taxonomy-lg
+              color: taxonomy-primary
           fae2e0a0-cf50-4de6-901a-72be3161b1ab:
             parent_uuid: 6a94ee03-0d3b-40b5-9448-17a4d9978d74
             slot: content
@@ -1143,7 +1191,7 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_description\u241e\u241fvalue"
-              text_size: "fs-6"
+              text_size: fs-5
               text_color: "text-white"
     canvas.content_template.node.blog.impressed_card_xlarge:
       repointComponentTreeToTheme:
@@ -1153,18 +1201,18 @@ config:
           9d045856-dab4-4f82-843a-76538cdedd3b:
             uuid: 9d045856-dab4-4f82-843a-76538cdedd3b
             component_id: sdc.vartheme_bs5_horizonaid.card-impressed
-            component_version: aa6c2c2cab020330
+            component_version: ea7cd51b325a8f6c
             inputs:
               media_position: "top"
               media_image:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_featured_image\u241e\u241fentity\u241c\u241centity:media:image\u241dfield_media_image\u241e\u241f{src\u21a0src_with_alternate_widths,alt\u21a0alt,width\u21a0width,height\u21a0height}"
-              ratio: "ratio-21x9"
+              ratio: ratio-16x9
               fit: "object-fit-cover"
               card_border: false
               padded: false
               box_shadow: "shadow-none"
-              corner_style: "rounded-3"
+              corner_style: rounded-5
               equal_height: true
               stretched_link: true
               link_url:
@@ -1175,7 +1223,7 @@ config:
             slot: content
             uuid: f27e2b01-0a43-42ae-af5f-478f5a805fa5
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
@@ -1197,36 +1245,19 @@ config:
               trim_units: "words"
               suffix: " ..."
               strip_html: true
-          22eb0f66-dc53-4f4a-8eff-80b5a86c675b:
-            parent_uuid: 9d045856-dab4-4f82-843a-76538cdedd3b
-            slot: content
-            uuid: 22eb0f66-dc53-4f4a-8eff-80b5a86c675b
-            component_id: sdc.vartheme_bs5_horizonaid.date
-            component_version: 69cd1843b2f2a0e5
-            inputs:
-              date:
-                sourceType: "entity-field"
-                expression: "\u2139\ufe0e\u241centity:node:blog\u241dcreated\u241e\u241fvalue"
-                adapter: "unix_to_date"
-              text_color: "text-white"
           29d6d42e-a905-4453-b234-6e7c3faf90e5:
             parent_uuid: 9d045856-dab4-4f82-843a-76538cdedd3b
             slot: overlay
             uuid: 29d6d42e-a905-4453-b234-6e7c3faf90e5
-            component_id: sdc.vartheme_bs5_horizonaid.badge
-            component_version: 13d91759ac4fcdfe
+            component_id: sdc.vartheme_bs5_horizonaid.taxonomy
+            component_version: 6dfad91a30acbf92
             inputs:
               label:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
-              variant: "text-bg-dark"
-              size: "fs-6 px-3 py-2"
-              icon: "none"
-              icon_first: true
-              radius: "rounded-pill"
-              indicator: "none"
-              indicator_text: "99+"
+              size: taxonomy-lg
+              color: taxonomy-primary
           9fabc1cb-0b01-40db-a553-9c8779f60ad9:
             parent_uuid: 9d045856-dab4-4f82-843a-76538cdedd3b
             slot: content
@@ -1237,7 +1268,7 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_description\u241e\u241fvalue"
-              text_size: "fs-6"
+              text_size: fs-5
               text_color: "text-white"
     canvas.content_template.node.blog.impressed_card_xsmall:
       repointComponentTreeToTheme:
@@ -1249,7 +1280,7 @@ config:
             slot: content
             uuid: 75d1b88b-9b9f-4525-8fc0-3dde57e49f32
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
@@ -1259,17 +1290,17 @@ config:
           e74677f9-f0a2-4cea-9393-a003f327ea2c:
             uuid: e74677f9-f0a2-4cea-9393-a003f327ea2c
             component_id: sdc.vartheme_bs5_horizonaid.card-impressed
-            component_version: aa6c2c2cab020330
+            component_version: ea7cd51b325a8f6c
             inputs:
               media_position: "top"
               media_image:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_featured_image\u241e\u241fentity\u241c\u241centity:media:image\u241dfield_media_image\u241e\u241f{src\u21a0src_with_alternate_widths,alt\u21a0alt,width\u21a0width,height\u21a0height}"
-              ratio: "ratio-1x1"
+              ratio: ratio-16x9
               fit: "object-fit-cover"
               card_border: false
               padded: false
-              corner_style: "rounded-3"
+              corner_style: rounded-5
               equal_height: true
               stretched_link: true
               link_url:
@@ -1279,20 +1310,15 @@ config:
             parent_uuid: e74677f9-f0a2-4cea-9393-a003f327ea2c
             slot: overlay
             uuid: 3da6f0c5-7a02-476d-9d5b-fd4056445889
-            component_id: sdc.vartheme_bs5_horizonaid.badge
-            component_version: 13d91759ac4fcdfe
+            component_id: sdc.vartheme_bs5_horizonaid.taxonomy
+            component_version: 6dfad91a30acbf92
             inputs:
               label:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
-              variant: "text-bg-dark"
-              size: "fs-6 px-3 py-2"
-              icon: "none"
-              icon_first: true
-              radius: "rounded-pill"
-              indicator: "none"
-              indicator_text: "99+"
+              size: taxonomy-lg
+              color: taxonomy-primary
           08a45813-f367-49cd-a526-fd73ceccf74f:
             parent_uuid: e74677f9-f0a2-4cea-9393-a003f327ea2c
             slot: content
@@ -1303,7 +1329,7 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_description\u241e\u241fvalue"
-              text_size: "fs-6"
+              text_size: fs-5
               text_color: "text-white"
     canvas.content_template.node.blog.overlay_card_large:
       repointComponentTreeToTheme:
@@ -1323,7 +1349,388 @@ config:
     canvas.content_template.node.blog.text_card_small:
       repointComponentTreeToTheme:
         theme: default
+    # The list of news on this page is a display that is added to the view above.
     canvas.content_template.node.country.full:
+      setComponentTreeIfComponentsExist:
+        component_tree:
+          52355fec-5883-4caa-a0de-7de44d8e54cc:
+            uuid: 52355fec-5883-4caa-a0de-7de44d8e54cc
+            component_id: block.system_breadcrumb_block
+            inputs:
+              label: Breadcrumbs
+              label_display: '0'
+            component_version: 0d7e961dd03aa710
+          714e727b-c0fc-4c16-a447-8a28e184b681:
+            uuid: 714e727b-c0fc-4c16-a447-8a28e184b681
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            inputs:
+              horizontal_alignment: text-center
+              bg_edge2edge: true
+              columns: '100'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: rounded-5
+              section_header: true
+              section_footer: false
+              aos_once: true
+              background_color: bg-primary-subtle
+              container_type: container
+              gutter: 'gx-grid gy-grid'
+              margin_block_start: mt-0
+              margin_block_end: mb-section
+            component_version: active
+          1c33ac7b-f84e-5255-a3f0-936e4c2d0b96:
+            parent_uuid: 714e727b-c0fc-4c16-a447-8a28e184b681
+            slot: header_slot
+            uuid: 1c33ac7b-f84e-5255-a3f0-936e4c2d0b96
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
+            inputs:
+              bg_edge2edge: false
+              container_type: none
+              background_color: none
+              text_color: auto
+              gutter: 'gx-grid gy-grid'
+              vertical_alignment: align-items-start
+              section_header: false
+              section_footer: false
+              columns: '83'
+              horizontal_alignment: text-center
+          e633b3ac-1aa8-4ba4-a71d-d2a666c4804a:
+            uuid: e633b3ac-1aa8-4ba4-a71d-d2a666c4804a
+            component_id: sdc.vartheme_bs5_horizonaid.heading
+            inputs:
+              heading_text:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:country␝title␞␟value
+              level: 1
+              align: text-center
+            parent_uuid: 1c33ac7b-f84e-5255-a3f0-936e4c2d0b96
+            slot: col_1
+            component_version: active
+          1daf6b3f-bafa-4f23-a607-9aa7e0a3220c:
+            uuid: 1daf6b3f-bafa-4f23-a607-9aa7e0a3220c
+            component_id: sdc.vartheme_bs5_horizonaid.text
+            inputs:
+              text:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:country␝field_description␞␟value
+              text_size: none
+            parent_uuid: 1c33ac7b-f84e-5255-a3f0-936e4c2d0b96
+            slot: col_1
+            component_version: active
+          9b2fa7c9-9d6b-4daa-a90f-fa0ad04f8f81:
+            uuid: 9b2fa7c9-9d6b-4daa-a90f-fa0ad04f8f81
+            component_id: sdc.vartheme_bs5_horizonaid.image
+            inputs:
+              media:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:country␝field_featured_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src,alt↠alt,width↠width,height↠height}
+              target: self
+              ratio: ratio-21x9
+              fit: object-fit-cover
+              width: w-100
+              rounded: rounded-5
+              loading: lazy
+            parent_uuid: 714e727b-c0fc-4c16-a447-8a28e184b681
+            slot: col_1
+            component_version: active
+          7f71243c-56f4-4816-acef-985ccd8ea3c8:
+            uuid: 7f71243c-56f4-4816-acef-985ccd8ea3c8
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            inputs:
+              bg_edge2edge: false
+              columns: '75-25'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: none
+              section_header: false
+              section_footer: false
+              aos_once: true
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              gutter: 'gx-grid gy-grid'
+            component_version: active
+          2dd04357-efd6-4c5b-a4b2-5bd31bb62097:
+            uuid: 2dd04357-efd6-4c5b-a4b2-5bd31bb62097
+            component_id: sdc.vartheme_bs5_horizonaid.heading
+            inputs:
+              heading_text: Our Role
+              level: 2
+            parent_uuid: 7f71243c-56f4-4816-acef-985ccd8ea3c8
+            slot: col_1
+            component_version: active
+          69d8b172-6d77-47e3-a88e-1cd334257d76:
+            uuid: 69d8b172-6d77-47e3-a88e-1cd334257d76
+            component_id: sdc.vartheme_bs5_horizonaid.rich-text
+            inputs:
+              text:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:country␝field_our_role␞␟processed
+              trim: false
+            parent_uuid: 7f71243c-56f4-4816-acef-985ccd8ea3c8
+            slot: col_1
+            component_version: active
+          fcd58410-8068-4b43-a0e1-5308437cde22:
+            uuid: fcd58410-8068-4b43-a0e1-5308437cde22
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            inputs:
+              bg_edge2edge: false
+              columns: 40-60
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: none
+              section_header: false
+              section_footer: false
+              aos_once: true
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              gutter: 'gx-grid gy-grid'
+              vertical_alignment: align-items-stretch
+            component_version: active
+          14149c90-55e5-4bf8-a015-3fb3b8b7da3d:
+            uuid: 14149c90-55e5-4bf8-a015-3fb3b8b7da3d
+            component_id: sdc.vartheme_bs5_horizonaid.card-text
+            inputs:
+              background_color: bg-secondary-subtle
+              corner_style: rounded-5
+              equal_height: true
+              content_vertical_alignment: middle
+              padded: true
+            parent_uuid: fcd58410-8068-4b43-a0e1-5308437cde22
+            slot: col_1
+            component_version: 02426ae05de8a760
+          32a55f13-a009-4bdc-ac00-34b9b61aeecc:
+            uuid: 32a55f13-a009-4bdc-ac00-34b9b61aeecc
+            component_id: sdc.vartheme_bs5_horizonaid.heading
+            inputs:
+              heading_text: On the Ground
+              level: 2
+              text_color: text-secondary
+            parent_uuid: 14149c90-55e5-4bf8-a015-3fb3b8b7da3d
+            slot: content
+            component_version: active
+          4720be4c-d609-5eb2-be6b-b15c7cacf388:
+            parent_uuid: 14149c90-55e5-4bf8-a015-3fb3b8b7da3d
+            slot: content
+            uuid: 4720be4c-d609-5eb2-be6b-b15c7cacf388
+            component_id: sdc.vartheme_bs5_horizonaid.spacer
+            component_version: c5c53dd687f8cc6d
+            inputs:
+              size: py-1
+          83f89d83-e92d-4f90-a274-1acf7597641a:
+            uuid: 83f89d83-e92d-4f90-a274-1acf7597641a
+            component_id: sdc.vartheme_bs5_horizonaid.text
+            inputs:
+              text:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:country␝field_on_the_ground␞␟processed
+              text_color: text-body
+            parent_uuid: 14149c90-55e5-4bf8-a015-3fb3b8b7da3d
+            slot: content
+            component_version: active
+          efb1643b-84ab-5b3e-a92b-64ce6a7d4089:
+            parent_uuid: fcd58410-8068-4b43-a0e1-5308437cde22
+            slot: col_2
+            uuid: efb1643b-84ab-5b3e-a92b-64ce6a7d4089
+            component_id: sdc.vartheme_bs5_horizonaid.image
+            component_version: 7e79c17efde7621f
+            inputs:
+              media:
+                sourceType: entity-field
+                expression: 'ℹ︎␜entity:node:country␝field_on_the_ground_image␞␟entity␜␜entity:media:image␝field_media_image␞␟{src↠src,alt↠alt,width↠width,height↠height}'
+              ratio: ratio-16x9
+              fit: object-fit-cover
+              width: w-100
+              rounded: rounded-5
+          2f2c6adc-9384-4686-aa28-362708c6a717:
+            uuid: 2f2c6adc-9384-4686-aa28-362708c6a717
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            inputs:
+              bg_edge2edge: false
+              columns: '100'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: rounded-5
+              section_header: true
+              section_footer: false
+              aos_once: true
+              background_color: bg-accent-subtle
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              gutter: 'gx-grid gy-grid'
+              container_type: none
+            component_version: active
+          434b60f9-6acc-52f5-8be1-fc5cf71143a8:
+            parent_uuid: 2f2c6adc-9384-4686-aa28-362708c6a717
+            slot: header_slot
+            uuid: 434b60f9-6acc-52f5-8be1-fc5cf71143a8
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
+            inputs:
+              bg_edge2edge: false
+              container_type: none
+              background_color: none
+              text_color: auto
+              gutter: 'gx-grid gy-grid'
+              vertical_alignment: align-items-start
+              section_header: false
+              section_footer: false
+              columns: 83-17
+              horizontal_alignment: text-start
+          b3f597f6-4848-4fb4-a212-4abfdb9362a2:
+            uuid: b3f597f6-4848-4fb4-a212-4abfdb9362a2
+            component_id: sdc.vartheme_bs5_horizonaid.heading
+            inputs:
+              heading_text: By the Numbers
+              level: 2
+            parent_uuid: 434b60f9-6acc-52f5-8be1-fc5cf71143a8
+            slot: col_1
+            component_version: active
+          e7a3c519-2b64-4f81-8c2a-5d90b7e14f63:
+            uuid: e7a3c519-2b64-4f81-8c2a-5d90b7e14f63
+            component_id: sdc.vartheme_bs5_horizonaid.spacer
+            inputs:
+              size: py-1
+            parent_uuid: 434b60f9-6acc-52f5-8be1-fc5cf71143a8
+            slot: col_1
+            component_version: active
+          188d50c9-7f6c-4f46-abc0-11a7a3c1717b:
+            uuid: 188d50c9-7f6c-4f46-abc0-11a7a3c1717b
+            component_id: sdc.vartheme_bs5_horizonaid.text
+            inputs:
+              text:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:country␝field_figures_description␞␟value
+            parent_uuid: 434b60f9-6acc-52f5-8be1-fc5cf71143a8
+            slot: col_1
+            component_version: active
+          b0a6d6a5-4c1c-4d0c-9c55-0f2f6f1d7a31:
+            uuid: b0a6d6a5-4c1c-4d0c-9c55-0f2f6f1d7a31
+            component_id: sdc.vartheme_bs5_horizonaid.figures
+            inputs:
+              numbers:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:country␝field_figure_number␞␟value
+              descriptions:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:country␝field_figure_description␞␟value
+              padded: false
+              align: text-center
+              number_size: display-numbers
+              number_color: text-secondary
+            parent_uuid: 2f2c6adc-9384-4686-aa28-362708c6a717
+            slot: col_1
+            component_version: active
+          d500e527-5aa8-41e3-a441-524a820242c7:
+            uuid: d500e527-5aa8-41e3-a441-524a820242c7
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            inputs:
+              horizontal_alignment: text-center
+              bg_edge2edge: false
+              columns: '100'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: none
+              section_header: false
+              section_footer: false
+              aos_once: true
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              gutter: 'gx-grid gy-grid'
+            component_version: active
+          5d1f0c7e-8f0b-4f3a-b7a4-6f6c3a4e2c18:
+            uuid: 5d1f0c7e-8f0b-4f3a-b7a4-6f6c3a4e2c18
+            parent_uuid: d500e527-5aa8-41e3-a441-524a820242c7
+            slot: col_1
+            component_id: block.views_block.countries-partners
+            component_version: e6ef2710b8fad0f5
+            inputs:
+              label: Key Country Partners
+              label_display: visible
+              views_label: ''
+              items_per_page: null
+          1c9132b1-8f65-50be-9f74-0cc202d7ea92:
+            uuid: 1c9132b1-8f65-50be-9f74-0cc202d7ea92
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
+            inputs:
+              bg_edge2edge: false
+              container_type: none
+              background_color: none
+              text_color: auto
+              gutter: 'gx-grid gy-grid'
+              vertical_alignment: align-items-start
+              section_header: false
+              section_footer: false
+              columns: '100'
+              horizontal_alignment: text-start
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+          aa91b869-7048-53a4-bc0a-b1fd953d558b:
+            parent_uuid: 1c9132b1-8f65-50be-9f74-0cc202d7ea92
+            slot: col_1
+            uuid: aa91b869-7048-53a4-bc0a-b1fd953d558b
+            component_id: block.views_block.blog-latest_light
+            component_version: bbf13c45f9c9e5f5
+            inputs:
+              label: ''
+              label_display: '0'
+              views_label: ''
+              exposed: []
+          63df4e0d-67b3-4a01-afa4-304211f63967:
+            uuid: 63df4e0d-67b3-4a01-afa4-304211f63967
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
+            inputs:
+              bg_edge2edge: false
+              columns: '100'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: none
+              section_header: false
+              section_footer: false
+              aos_once: true
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              gutter: 'gx-grid gy-grid'
+          30b064c4-ada7-4da2-ac60-2583e5a8044a:
+            uuid: 30b064c4-ada7-4da2-ac60-2583e5a8044a
+            parent_uuid: 63df4e0d-67b3-4a01-afa4-304211f63967
+            slot: col_1
+            component_id: block.views_block.countries-related_slider
+            component_version: '4503195950845117'
+            inputs:
+              label: See other countries
+              label_display: '0'
+              views_label: ''
+              items_per_page: '12'
       repointComponentTreeToTheme:
         theme: default
     canvas.content_template.node.country.card:
@@ -1615,7 +2022,7 @@ config:
                 component_id: vartheme_bs5_horizonaid:views-view-grid
                 rows_slot: rows
                 prop_mappings:
-                  grid_utility_classes: gy-4
+                  grid_utility_classes: gx-grid gy-grid
                   column_utility_classes: ''
                   col_xs: col-12
                   col_sm: col-sm-6
@@ -1631,7 +2038,8 @@ config:
                 col_xl: col-xl-4
                 col_xxl: col-xxl-4
                 grid_utility_classes:
-                - gy-4
+                - gx-grid
+                - gy-grid
                 - gx-4
             row:
               type: entity:node
@@ -1677,7 +2085,7 @@ config:
         display.block_1.display_options.row.options.view_mode: card
         display.related.display_options.row.options.view_mode: card
         display.default.display_options.style.options.prop_mappings:
-          grid_utility_classes: gy-4
+          grid_utility_classes: gx-grid gy-grid
           column_utility_classes: ''
           col_xs: col-12
           col_sm: col-sm-6
@@ -1687,7 +2095,7 @@ config:
           col_xxl: col-xxl-4
           attributes: ''
         display.block_1.display_options.style.options.prop_mappings:
-          grid_utility_classes: gy-4
+          grid_utility_classes: gx-grid gy-grid
           column_utility_classes: ''
           col_xs: col-12
           col_sm: col-sm-6
@@ -1697,7 +2105,7 @@ config:
           col_xxl: col-xxl-4
           attributes: ''
         display.latest.display_options.style.options.prop_mappings:
-          grid_utility_classes: gy-4
+          grid_utility_classes: gx-grid gy-grid
           column_utility_classes: ''
           col_xs: col-12
           col_sm: col-sm-6
@@ -1805,7 +2213,7 @@ config:
             component_id: vartheme_bs5_horizonaid:views-view-grid
             rows_slot: rows
             prop_mappings:
-              grid_utility_classes: gy-4 mt-0 mb-block
+              grid_utility_classes: gx-grid gy-grid
               column_utility_classes: ''
               col_xs: col-12
               col_sm: col-sm-6
@@ -1819,7 +2227,7 @@ config:
         display.default.display_options.pager.options.quantity: 5
         display.default.display_options.style.options.prop_mappings.grid_utility_classes: gy-grid gx-grid
         display.block_1.display_options.style.options.prop_mappings.grid_utility_classes: gy-grid gx-grid
-        display.default.display_options.header.result.content: <div class="views-result-summary fs-5 text-secondary mb-block">Showing <strong>@start-@end</strong> of @total</div>
+        display.default.display_options.header.result.content: <span class="vb-result-summary">Showing <strong>@start-@end</strong> of @total</span>
         display.page_1.display_options.menu:
           type: none
           title: ''
@@ -1847,7 +2255,7 @@ config:
         display.all.display_options.style.options.prop_mappings.col_lg: col-lg-12
         display.all.display_options.style.options.prop_mappings.col_xl: col-xl-12
         display.all.display_options.style.options.prop_mappings.col_xxl: col-xxl-12
-        display.all.display_options.style.options.prop_mappings.grid_utility_classes: gy-5
+        display.all.display_options.style.options.prop_mappings.grid_utility_classes: gy-section
     canvas.content_template.node.program.full:
       setComponentTreeIfComponentsExist:
         component_tree:
@@ -1861,52 +2269,51 @@ config:
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30010:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30010
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
-              bg_edge2edge: false
-              container_type: "container"
-              background_color: "none"
+              bg_edge2edge: true
+              container_type: container
+              background_color: bg-accent-subtle
               text_color: "auto"
-              columns: 100
-              gutter: "gx-5 gy-5"
-              padding_block_start: "pt-0"
-              padding_block_end: "pb-0"
+              columns: '100'
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
               vertical_alignment: "align-items-start"
-              horizontal_alignment: "text-center"
-              section_header: false
+              horizontal_alignment: text-center
+              section_header: true
               section_footer: false
               aos_once: false
+              radius: rounded-5
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_block_start: mt-0
+              margin_block_end: mb-section
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30016:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30010
-            slot: col_1
+            slot: header_slot
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30016
-            component_id: sdc.vartheme_bs5_horizonaid.card-icon-text
-            component_version: ecf7fdb0e8ac5d2e
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
             inputs:
-              icon_alignment: "center"
-              card_border: false
-              background_color: "bg-accent-subtle"
-              padded: true
-              box_shadow: "shadow-none"
-              corner_style: "rounded-4"
-              equal_height: false
-              stretched_link: false
-              link_url: ''
-              link_target: "default"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30017:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30016
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30017
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-3"
+              bg_edge2edge: false
+              container_type: none
+              background_color: none
+              text_color: auto
+              gutter: 'gx-grid gy-grid'
+              vertical_alignment: align-items-start
+              section_header: false
+              section_footer: false
+              columns: '83'
+              horizontal_alignment: text-center
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30018:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30016
-            slot: content
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30018
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
@@ -1915,7 +2322,7 @@ config:
               text_size: "h1"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30019:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30016
-            slot: content
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30019
             component_id: sdc.vartheme_bs5_horizonaid.text
             component_version: c4ddb22de87220b3
@@ -1923,56 +2330,46 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_description\u241e\u241fvalue"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d3001a:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30016
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d3001a
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-3"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d3001b:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30016
-            slot: content
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30010
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d3001b
             component_id: sdc.vartheme_bs5_horizonaid.image
-            component_version: 20b07c548b4cf729
+            component_version: 7e79c17efde7621f
             inputs:
               media:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_featured_image\u241e\u241fentity\u241c\u241centity:media:image\u241dfield_media_image\u241e\u241f{src\u21a0src_with_alternate_widths,alt\u21a0alt,width\u21a0width,height\u21a0height}"
               link_url: ''
               target: "self"
-              ratio: "ratio-16x9"
+              ratio: ratio-21x9
               fit: "object-fit-cover"
               align: "mx-auto"
-              width: "w-100"
-              rounded: "rounded-3"
+              width: w-100
+              rounded: rounded-5
               loading: "eager"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d3001c:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30016
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d3001c
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-3"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30020:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30020
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
-              container_type: "container"
-              columns: 100
-              gutter: "gx-4 gy-4"
-              padding_block_start: "pt-5"
-              padding_block_end: "pb-5"
+              container_type: none
+              columns: 75-25
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30021:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30020
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30021
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
+            component_version: df33967ca37528f4
             inputs:
               heading_text: "About This Program"
               level: 2
@@ -1989,52 +2386,51 @@ config:
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30050:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30050
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
               bg_edge2edge: false
-              container_type: "container"
+              container_type: none
               background_color: "none"
               text_color: "auto"
               columns: "40-60"
-              gutter: "gx-5 gy-5"
-              padding_block_start: "pt-5"
-              padding_block_end: "pb-5"
-              vertical_alignment: "align-items-center"
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              vertical_alignment: align-items-stretch
               horizontal_alignment: "text-start"
               section_header: false
               section_footer: false
               aos_once: false
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30051:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30050
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30051
             component_id: sdc.vartheme_bs5_horizonaid.card-text
-            component_version: e029fefa26d20f4f
+            component_version: 02426ae05de8a760
             inputs:
               card_border: false
               background_color: "bg-secondary-subtle"
               padded: true
               box_shadow: "shadow-none"
-              corner_style: "rounded-4"
-              equal_height: false
+              corner_style: rounded-5
+              equal_height: true
               stretched_link: false
               link_url: ''
               link_target: "default"
               icon_alignment: "start"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30052:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30051
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30052
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-3"
+              content_vertical_alignment: middle
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30053:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30051
             slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30053
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
@@ -2045,9 +2441,9 @@ config:
             slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30054
             component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
+            component_version: c5c53dd687f8cc6d
             inputs:
-              size: "py-2"
+              size: py-1
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30055:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30051
             slot: content
@@ -2058,20 +2454,12 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_on_the_ground\u241e\u241fprocessed"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30056:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30051
-            slot: content
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30056
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-3"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30057:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30050
             slot: col_2
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30057
             component_id: sdc.vartheme_bs5_horizonaid.image
-            component_version: 20b07c548b4cf729
+            component_version: 7e79c17efde7621f
             inputs:
               media:
                 sourceType: "entity-field"
@@ -2081,42 +2469,73 @@ config:
               ratio: "ratio-16x9"
               fit: "object-fit-cover"
               align: "me-auto"
-              width: "w-100"
-              rounded: "rounded-3"
+              width: w-100
+              rounded: rounded-5
               loading: "lazy"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30060:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30060
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
               bg_edge2edge: false
-              container_type: "container"
-              background_color: "bg-tertiary"
+              container_type: none
+              background_color: bg-secondary-subtle
               text_color: "auto"
               columns: 100
-              gutter: "gx-5 gy-5"
-              padding_block_start: "pt-5"
-              padding_block_end: "pb-5"
-              radius: "rounded-4"
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
+              radius: rounded-5
               vertical_alignment: "align-items-start"
-              horizontal_alignment: "text-center"
+              horizontal_alignment: text-start
               section_header: true
               section_footer: false
               aos_once: false
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30061:
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+          8cb5c29b-693d-59f2-8878-efb7b39fd69b:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30060
             slot: header_slot
+            uuid: 8cb5c29b-693d-59f2-8878-efb7b39fd69b
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
+            inputs:
+              bg_edge2edge: false
+              container_type: none
+              background_color: none
+              text_color: auto
+              gutter: 'gx-grid gy-grid'
+              vertical_alignment: align-items-start
+              section_header: false
+              section_footer: false
+              columns: 83-17
+              horizontal_alignment: text-start
+          7f1c2a80-5d31-4e07-9a11-b0a1c2d30061:
+            parent_uuid: 8cb5c29b-693d-59f2-8878-efb7b39fd69b
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30061
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figures_heading\u241e\u241fvalue"
               level: 2
+          ca8af541-5bdf-5681-a0bd-0728e926da63:
+            parent_uuid: 8cb5c29b-693d-59f2-8878-efb7b39fd69b
+            slot: col_1
+            uuid: ca8af541-5bdf-5681-a0bd-0728e926da63
+            component_id: sdc.vartheme_bs5_horizonaid.spacer
+            component_version: c5c53dd687f8cc6d
+            inputs:
+              size: py-1
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30062:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30060
-            slot: header_slot
+            parent_uuid: 8cb5c29b-693d-59f2-8878-efb7b39fd69b
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30062
             component_id: sdc.vartheme_bs5_horizonaid.text
             component_version: c4ddb22de87220b3
@@ -2129,7 +2548,7 @@ config:
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30070
             component_id: sdc.vartheme_bs5_horizonaid.figures
-            component_version: a0ced58f0418dd97
+            component_version: 856ce3141519fecf
             inputs:
               numbers:
                 sourceType: "entity-field"
@@ -2138,45 +2557,43 @@ config:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_figure_description\u241e\u241fvalue"
               align: "text-center"
-              number_size: "display-3"
-              number_color: "text-secondary"
+              number_size: display-numbers
+              number_color: text-secondary
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30080:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
               bg_edge2edge: false
-              container_type: "container"
+              container_type: none
               background_color: "none"
               text_color: "auto"
               columns: "33-67"
-              gutter: "gx-5 gy-5"
-              padding_block_start: "pt-5"
-              padding_block_end: "pb-5"
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
               vertical_alignment: "align-items-start"
               horizontal_alignment: "text-start"
               section_header: false
               section_footer: false
               aos_once: false
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30081:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30081
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_delivery_heading\u241e\u241fvalue"
               level: 2
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d30082:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
-            slot: col_1
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30082
-            component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
-            inputs:
-              size: "py-2"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30083:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30080
             slot: col_1
@@ -2203,38 +2620,44 @@ config:
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300d0:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d0
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
               bg_edge2edge: false
-              container_type: "container"
+              container_type: none
               background_color: "none"
               text_color: "auto"
               columns: 100
-              gutter: "gx-5 gy-5"
-              padding_block_start: "pt-5"
-              padding_block_end: "pb-5"
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
               vertical_alignment: "align-items-start"
               horizontal_alignment: "text-start"
               section_header: false
               section_footer: false
               aos_once: false
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300d1:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d0
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d1
             component_id: sdc.vartheme_bs5_horizonaid.map
-            component_version: 15729bf098abe7a0
+            component_version: 9d96feb78f113af9
             inputs:
               map_height: "lg"
-              corner_style: "rounded-4"
-              background_color: "bg-tertiary"
+              corner_style: rounded-5
+              background_color: bg-secondary-subtle
               box_shadow: "shadow-none"
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300d2:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d1
             slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d2
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
@@ -2245,9 +2668,9 @@ config:
             slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d3
             component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
+            component_version: c5c53dd687f8cc6d
             inputs:
-              size: "py-2"
+              size: py-1
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300d4:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d1
             slot: content
@@ -2258,6 +2681,7 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_map_text\u241e\u241fvalue"
+              text_color: text-secondary
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300e0:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300d1
             slot: countries
@@ -2272,21 +2696,27 @@ config:
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30040:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30040
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
               bg_edge2edge: false
               container_type: "none"
               background_color: "none"
               text_color: "auto"
               columns: 100
-              gutter: "gx-5 gy-5"
-              padding_block_start: "pt-0"
-              padding_block_end: "pb-0"
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
               vertical_alignment: "align-items-start"
               horizontal_alignment: "text-start"
               section_header: false
               section_footer: false
               aos_once: false
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
           7f1c2a80-5d31-4e07-9a11-b0a1c2d30044:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d30040
             slot: col_1
@@ -2301,60 +2731,68 @@ config:
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300c0:
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c0
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
               bg_edge2edge: false
-              container_type: "container"
-              background_color: "none"
+              container_type: none
+              background_color: bg-primary-subtle
               text_color: "auto"
-              columns: 100
-              gutter: "gx-5 gy-5"
-              padding_block_start: "pt-5"
-              padding_block_end: "pb-5"
+              columns: '100'
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
               vertical_alignment: "align-items-start"
               horizontal_alignment: "text-start"
               section_header: false
               section_footer: false
               aos_once: false
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300c1:
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              radius: rounded-5
+          7f1c2a80-5d31-4e07-9a11-b0a1c2d300c2:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c0
             slot: col_1
-            uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c1
-            component_id: sdc.vartheme_bs5_horizonaid.card-text
-            component_version: e029fefa26d20f4f
-            inputs:
-              card_border: false
-              background_color: "bg-primary-subtle"
-              padded: true
-              box_shadow: "shadow-none"
-              corner_style: "rounded-4"
-              equal_height: false
-              stretched_link: false
-              link_url: ''
-              link_target: "default"
-              icon_alignment: "start"
-          7f1c2a80-5d31-4e07-9a11-b0a1c2d300c2:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c1
-            slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c2
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_cta_heading\u241e\u241fvalue"
               level: 2
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300c3:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c1
-            slot: content
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c0
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c3
             component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
+            component_version: c5c53dd687f8cc6d
             inputs:
-              size: "py-2"
+              size: py-1
+          b62b73ef-045c-504b-9a13-681ee5086364:
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c0
+            slot: col_1
+            uuid: b62b73ef-045c-504b-9a13-681ee5086364
+            component_id: sdc.vartheme_bs5_horizonaid.section
+            component_version: 92d9922611251bad
+            inputs:
+              bg_edge2edge: false
+              container_type: none
+              background_color: none
+              text_color: auto
+              gutter: 'gx-grid gy-grid'
+              vertical_alignment: align-items-start
+              section_header: false
+              section_footer: false
+              columns: 67-33
+              horizontal_alignment: text-start
+              margin_block_end: mb-3
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300c4:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c1
-            slot: content
+            parent_uuid: b62b73ef-045c-504b-9a13-681ee5086364
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c4
             component_id: sdc.vartheme_bs5_horizonaid.text
             component_version: c4ddb22de87220b3
@@ -2362,20 +2800,21 @@ config:
               text:
                 sourceType: "entity-field"
                 expression: "\u2139\ufe0e\u241centity:node:program\u241dfield_cta_text\u241e\u241fvalue"
+              text_size: fs-5
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300c5:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c1
-            slot: content
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c0
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c5
             component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
+            component_version: c5c53dd687f8cc6d
             inputs:
-              size: "py-3"
+              size: pt-4
           7f1c2a80-5d31-4e07-9a11-b0a1c2d300c6:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c1
-            slot: content
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c0
+            slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-b0a1c2d300c6
             component_id: sdc.vartheme_bs5_horizonaid.button
-            component_version: 64089b7681474537
+            component_version: 5a1671359a2cad24
             inputs:
               variant: "btn-primary"
               outline: false
@@ -2386,7 +2825,7 @@ config:
               disabled: false
               icon: "none"
               icon_first: false
-              alignment: "inline"
+              alignment: left
               full_width: false
               radius: "rounded-pill"
       repointComponentTreeToTheme:
@@ -2404,6 +2843,7 @@ config:
         display.all.display_options.style.options.prop_mappings.col_lg: col-lg-3
         display.all.display_options.style.options.prop_mappings.col_xl: col-xl-3
         display.all.display_options.style.options.prop_mappings.col_xxl: col-xxl-3
+        display.all.display_options.style.options.prop_mappings.grid_utility_classes: gx-grid gy-grid
         display.all.display_options.header:
           area:
             id: area
@@ -3087,52 +3527,63 @@ config:
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20:
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 9b679273be9319ad
+            component_version: 92d9922611251bad
             inputs:
-              bg_edge2edge: false
+              bg_edge2edge: true
               container_type: container
-              background_color: bg-tertiary
+              background_color: bg-secondary-subtle
               text_color: auto
               background_overlay: none
               columns: 67-33
-              gutter: gx-4 gy-4
-              padding_block_start: pt-5
-              padding_block_end: pb-5
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-0
+              padding_block_end: pb-0
               padding_inline_start: ps-0
               padding_inline_end: pe-0
               margin_block_start: mt-0
               margin_block_end: mb-5
               margin_inline_start: ms-0
               margin_inline_end: me-0
-              radius: rounded-4
-          7f1c2a80-5d31-4e07-9a11-c0b3e5f10a21:
+              radius: rounded-5
+              section_header: false
+          cfdb1642-134e-5c10-a019-0590d87acbb4:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
             slot: col_1
+            uuid: cfdb1642-134e-5c10-a019-0590d87acbb4
+            component_id: sdc.vartheme_bs5_horizonaid.group
+            component_version: aef7f7b22127c944
+            inputs:
+              direction: horizontal
+              gap: gap-3
+              align_items: align-items-center
+          7f1c2a80-5d31-4e07-9a11-c0b3e5f10a21:
+            parent_uuid: cfdb1642-134e-5c10-a019-0590d87acbb4
+            slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a21
             component_id: sdc.vartheme_bs5_horizonaid.taxonomy
-            component_version: 3351b78763f50152
+            component_version: 6dfad91a30acbf92
             inputs:
               label:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:event␝field_event_categories␞0␟entity␜␜entity:taxonomy_term:event_categories␝name␞␟value
               url: ''
               target: _self
-              size: taxonomy-sm
+              size: taxonomy-lg
               color: taxonomy-secondary
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a26:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a26
             component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
+            component_version: c5c53dd687f8cc6d
             inputs:
-              size: py-1
+              size: py-2
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a22:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a22
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 0889e2ce906c3164
+            component_version: df33967ca37528f4
             inputs:
               heading_text:
                 sourceType: entity-field
@@ -3154,28 +3605,47 @@ config:
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a27
             component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
+            component_version: c5c53dd687f8cc6d
             inputs:
-              size: py-1
-          7f1c2a80-5d31-4e07-9a11-c0b3e5f10a24:
+              size: pt-4
+          13ece87f-8b35-5046-adaa-3e3edafd8d30:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
             slot: col_1
+            uuid: 13ece87f-8b35-5046-adaa-3e3edafd8d30
+            component_id: sdc.vartheme_bs5_horizonaid.group
+            component_version: aef7f7b22127c944
+            inputs:
+              direction: horizontal
+              gap: gap-3
+              align_items: align-items-center
+              padding_block_end: pb-3
+          7f1c2a80-5d31-4e07-9a11-c0b3e5f10a24:
+            parent_uuid: 13ece87f-8b35-5046-adaa-3e3edafd8d30
+            slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a24
             component_id: sdc.vartheme_bs5_horizonaid.date
-            component_version: d3ef992079effe12
+            component_version: 99438525b1dfa367
             inputs:
               timestamp:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:event␝field_when␞0␟value
               format: j F Y
-              icon: calendar-event
-              display: block
+              icon: calendar4-week
+              display: inline
               weight: fw-bold
               text_color: text-secondary
-              size: fs-6
+          c0336105-89a7-52a3-ab0e-470041fbe72e:
+            parent_uuid: 13ece87f-8b35-5046-adaa-3e3edafd8d30
+            slot: content
+            uuid: c0336105-89a7-52a3-ab0e-470041fbe72e
+            component_id: sdc.vartheme_bs5_horizonaid.divider-vertical
+            component_version: 4b52b0ce4599e74f
+            inputs:
+              margin_start: ms-0
+              margin_end: me-0
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a29:
-            parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
-            slot: col_1
+            parent_uuid: 13ece87f-8b35-5046-adaa-3e3edafd8d30
+            slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a29
             component_id: sdc.vartheme_bs5_horizonaid.text
             component_version: c4ddb22de87220b3
@@ -3183,22 +3653,22 @@ config:
               text:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:event␝field_location␞␟value
-              text_size: fs-6
+              text_size: none
               text_color: text-secondary
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a28:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a28
             component_id: sdc.vartheme_bs5_horizonaid.spacer
-            component_version: 80de1b3919d08f87
+            component_version: c5c53dd687f8cc6d
             inputs:
-              size: py-2
+              size: pt-4
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a25:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a20
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a25
             component_id: sdc.vartheme_bs5_horizonaid.button
-            component_version: 64089b7681474537
+            component_version: 5a1671359a2cad24
             inputs:
               variant: btn-primary
               outline: false
@@ -3209,27 +3679,33 @@ config:
                 expression: ℹ︎␜entity:node:event␝field_registration_url␞␟url
               target: self
               disabled: false
-              icon: arrow-up-right
+              icon: box-arrow-up-right
               icon_first: false
-              alignment: inline
+              alignment: left
               full_width: false
               radius: rounded-pill
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a05:
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a05
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 4171719f53c41b9d
+            component_version: 92d9922611251bad
             inputs:
-              container_type: container
-              columns: 75-25
-              gutter: gx-4 gy-4
-              padding_block_start: pt-5
-              padding_block_end: pb-5
+              container_type: none
+              columns: 83-17
+              gutter: 'gx-grid gy-grid'
+              padding_block_start: pt-2
+              padding_block_end: pb-0
+              margin_block_start: mt-0
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a06:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a05
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a06
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text: About this Event
               level: 2
@@ -3243,12 +3719,20 @@ config:
               text:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:event␝body␞␟processed
+          f0c0e92d-3319-59f0-ad01-453d7af8baba:
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a05
+            slot: col_1
+            uuid: f0c0e92d-3319-59f0-ad01-453d7af8baba
+            component_id: sdc.vartheme_bs5_horizonaid.spacer
+            component_version: c5c53dd687f8cc6d
+            inputs:
+              size: pt-4
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a08:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a05
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a08
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text: What You'll Learn
               level: 3
@@ -3262,12 +3746,20 @@ config:
               text:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:event␝field_what_you_will_learn␞␟processed
+          c68d4681-a85b-518c-92fe-6b9601b6ec57:
+            parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a05
+            slot: col_1
+            uuid: c68d4681-a85b-518c-92fe-6b9601b6ec57
+            component_id: sdc.vartheme_bs5_horizonaid.spacer
+            component_version: c5c53dd687f8cc6d
+            inputs:
+              size: pt-4
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0a:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a05
             slot: col_1
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0a
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text: Speakers
               level: 3
@@ -3290,7 +3782,7 @@ config:
             inputs:
               heading: Share
               display_title: true
-              alignment: start
+              alignment: end
               orientation: vertical
               mobile_visibility: all
               native_share: false
@@ -3298,19 +3790,27 @@ config:
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0d:
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0d
             component_id: sdc.vartheme_bs5_horizonaid.section
-            component_version: 4171719f53c41b9d
+            component_version: 92d9922611251bad
             inputs:
-              container_type: container
+              container_type: none
               columns: '100'
-              gutter: gx-4 gy-4
+              gutter: 'gx-grid gy-grid'
               padding_block_start: pt-0
-              padding_block_end: pb-5
+              padding_block_end: pb-0
+              margin_block_start: mt-section
+              margin_block_end: mb-section
+              padding_inline_start: ps-0
+              padding_inline_end: pe-0
+              margin_inline_start: ms-0
+              margin_inline_end: me-0
+              section_footer: true
+              section_header: true
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0e:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0d
-            slot: col_1
+            slot: header_slot
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0e
             component_id: sdc.vartheme_bs5_horizonaid.heading
-            component_version: 98b47f40fce531b1
+            component_version: df33967ca37528f4
             inputs:
               heading_text: More Events
               level: 2
@@ -3327,10 +3827,10 @@ config:
               exposed: []
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a10:
             parent_uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0d
-            slot: col_1
+            slot: footer_slot
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a10
             component_id: sdc.vartheme_bs5_horizonaid.button
-            component_version: 64089b7681474537
+            component_version: 5a1671359a2cad24
             inputs:
               variant: btn-primary
               outline: false
@@ -3341,7 +3841,7 @@ config:
               disabled: false
               icon: none
               icon_first: false
-              alignment: inline
+              alignment: left
               full_width: false
               radius: rounded-pill
 extra:
