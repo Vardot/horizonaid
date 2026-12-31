@@ -23,7 +23,7 @@ default:
       target_id: 1
   title:
     -
-      value: 'Teacher training in displacement settings'
+      value: 'Teacher Training in Displacement Settings'
   created:
     -
       value: 1782205200
@@ -50,22 +50,22 @@ default:
       value: |-
         <h2>Introduction</h2>
         <p><strong>COX'S BAZAR</strong> — A second cohort of local teachers completed training designed for classrooms that move. These teachers work in classrooms that may be dismantled and rebuilt elsewhere at a week's notice. This update covers what the training changed for them and for their pupils.</p>
-        <h2>The problem, before the work started</h2>
+        <h2>The Problem, Before the Work Started</h2>
         <p>Teaching in displacement is a different job, and teachers are rarely trained for it. Teachers faced mixed-age classes, traumatised children and no materials, with no preparation for any of it. Many left within the year.</p>
         <blockquote><p>Nobody trained me for sixty children of five different ages who have all lost something. So we trained for that.</p><p><strong>Rehana Begum</strong>, teacher trainer</p></blockquote>
-        <h2>How the work was delivered</h2>
+        <h2>How the Work Was Delivered</h2>
         <p>Training covers the classroom conditions teachers actually face, not the ones the curriculum assumes. Sessions take place in working learning centres, during the term, with the teaching materials actually available on site.</p>
         <ul><li>Training delivered on site, in the classrooms in question</li><li>Large mixed-age groups treated as the norm, not the exception</li><li>Psychosocial first aid included as core, not an add-on</li><li>Mentoring continued after the training week</li></ul>
         <drupal-media data-entity-type="media" data-entity-uuid="eb19191f-3c64-4787-8f4e-c65ae6df3d8e" data-view-mode="large" alt="Teacher training in displacement settings"></drupal-media>
-        <h2>What changed beyond the immediate goal</h2>
+        <h2>What Changed Beyond the Immediate Goal</h2>
         <p>Both cohorts completed the course, and the effects reached beyond the teachers who took part.</p>
-        <h3>1. Teachers who stay in post</h3>
+        <h3>1. Teachers Who Stay in Post</h3>
         <p>Mentored teachers were far more likely to still be teaching a year later.</p>
-        <h3>2. Calmer classrooms</h3>
+        <h3>2. Calmer Classrooms</h3>
         <p>Psychosocial techniques reduced the disruption that ends lessons early.</p>
-        <h3>3. Training that spreads</h3>
+        <h3>3. Training That Spreads</h3>
         <p>Mentored teachers began running sessions for new arrivals themselves.</p>
-        <h2>What comes next</h2>
+        <h2>What Comes Next</h2>
         <p>The next cohort trains mentors rather than teachers, so the programme grows without us. The programme succeeds when the mentors train the next cohort without our staff in the room.</p>
       format: content_format
   field_description:

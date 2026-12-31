@@ -15,8 +15,8 @@ Feature: Events - Events listing - Cards, pager and exposed filters
       And I wait until the page is loaded
      Then "h1" should have text "Events"
       And I should see "Upcoming Events"
-      And I should see "Water access in crisis zones"
-      And I should see "Impact reporting transparency talk"
+      And I should see "Water Access in Crisis Zones"
+      And I should see "Impact Reporting Transparency Talk"
       And I should not see "The website encountered an unexpected error"
 
   # Each card is a Bootstrap stretched-link: an empty anchor covering the card, so

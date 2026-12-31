@@ -19,7 +19,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Education in emergencies forum
+  - value: Education in Emergencies Forum
   promote:
   - value: false
   sticky:

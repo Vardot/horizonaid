@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Cash transfer programming clinic
+  - value: Cash Transfer Programming Clinic
   promote:
   - value: false
   sticky:

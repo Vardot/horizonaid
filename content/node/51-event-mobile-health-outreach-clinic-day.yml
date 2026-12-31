@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Mobile health outreach clinic day
+  - value: Mobile Health Outreach Clinic Day
   promote:
   - value: false
   sticky:

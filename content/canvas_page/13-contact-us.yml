@@ -46,7 +46,7 @@ default:
     uuid: ab08d501-42e8-411b-b6f5-326933647cfb
     component_id: sdc.vartheme_bs5_horizonaid.heading
     inputs:
-      heading_text: Get in touch
+      heading_text: Get in Touch
       level: 1
       target: _self
   - parent_uuid: 3104e31c-4125-4822-82df-f8642e1f8df3
@@ -114,7 +114,7 @@ default:
     uuid: 1d4d4886-392c-4936-8480-709b114c5e5c
     component_id: sdc.vartheme_bs5_horizonaid.heading
     inputs:
-      heading_text: Looking for something else?
+      heading_text: Looking for Something Else?
       level: 2
       text_size: h4
       target: _self

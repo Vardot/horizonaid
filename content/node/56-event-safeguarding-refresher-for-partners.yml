@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Safeguarding refresher for partners
+  - value: Safeguarding Refresher for Partners
   promote:
   - value: false
   sticky:

@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Impact reporting transparency talk
+  - value: Impact Reporting Transparency Talk
   promote:
   - value: false
   sticky:

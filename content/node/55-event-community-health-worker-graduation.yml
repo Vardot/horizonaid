@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Community health worker graduation
+  - value: Community Health Worker Graduation
   promote:
   - value: false
   sticky:

@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Supply chain resilience review
+  - value: Supply Chain Resilience Review
   promote:
   - value: false
   sticky:

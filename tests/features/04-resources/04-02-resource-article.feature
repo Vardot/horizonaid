@@ -24,10 +24,10 @@ Feature: Resources - Resource article - Story, share actions and related reading
       And I wait until the page is loaded
      Then the page should have a main landmark
       And the page should have exactly one h1
-      And "h1" should have text "Clinic networks in dense settlements"
+      And "h1" should have text "Clinic Networks in Dense Settlements"
       And I should see "Introduction"
-      And I should see "The problem, before the work started"
-      And I should see "What comes next"
+      And I should see "The Problem, Before the Work Started"
+      And I should see "What Comes Next"
       And "main img" should be visible within 10 seconds
 
   # The head of the article says what it is and when it was published. Both come
@@ -97,7 +97,7 @@ Feature: Resources - Resource article - Story, share actions and related reading
 
     Examples: Shipped resource articles
       | path                                                   | title                                      |
-      | /resources/clinic-networks-dense-settlements            | Clinic networks in dense settlements       |
-      | /resources/community-led-reconstruction                 | Community-led reconstruction               |
-      | /resources/winterisation-reaches-frontline-households   | Winterisation reaches frontline households |
-      | /resources/emergency-relief-flooded-states              | Emergency relief in flooded states         |
+      | /resources/clinic-networks-dense-settlements            | Clinic Networks in Dense Settlements       |
+      | /resources/community-led-reconstruction                 | Community-Led Reconstruction               |
+      | /resources/winterisation-reaches-frontline-households   | Winterisation Reaches Frontline Households |
+      | /resources/emergency-relief-flooded-states              | Emergency Relief in Flooded States         |

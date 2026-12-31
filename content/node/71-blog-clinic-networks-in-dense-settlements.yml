@@ -23,7 +23,7 @@ default:
       target_id: 1
   title:
     -
-      value: 'Clinic networks in dense settlements'
+      value: 'Clinic Networks in Dense Settlements'
   created:
     -
       value: 1793696400
@@ -50,22 +50,22 @@ default:
       value: |-
         <h2>Introduction</h2>
         <p><strong>NAIROBI</strong> — Neighbourhood clinics and a twice-weekly mobile unit now serve informal settlements. Between the fixed sites and the mobile unit, care is now available from early morning to late evening. This report covers who uses it and when.</p>
-        <h2>The problem, before the work started</h2>
+        <h2>The Problem, Before the Work Started</h2>
         <p>In dense settlements the barrier is not distance but hours; a clinic thirty minutes away is closed by the time you arrive. Day labourers lost a day's wage for every clinic visit, so minor illnesses went untreated until they became serious.</p>
         <blockquote><p>People do not skip care because it is far. They skip it because they cannot lose the working day.</p><p><strong>Dr Peter Kimani</strong>, clinical lead</p></blockquote>
-        <h2>How the work was delivered</h2>
+        <h2>How the Work Was Delivered</h2>
         <p>A network of small clinics with staggered hours covers the day between them. Staggered hours and a shared patient record let a patient seen at one clinic follow up at another.</p>
         <ul><li>Opening hours staggered across the network, including evenings</li><li>Shared referral so a full clinic sends rather than turns away</li><li>Stock pooled and moved between sites weekly</li><li>One patient record used across the network</li></ul>
         <drupal-media data-entity-type="media" data-entity-uuid="77f64522-d62e-448c-ab81-5a4137f8057c" data-view-mode="large" alt="Clinic networks in dense settlements"></drupal-media>
-        <h2>What changed beyond the immediate goal</h2>
+        <h2>What Changed Beyond the Immediate Goal</h2>
         <p>Patient numbers rose across the network, and three changes followed that were not in the plan.</p>
-        <h3>1. Evening attendance</h3>
+        <h3>1. Evening Attendance</h3>
         <p>A large share of visits arrived after five, from people who could not come earlier.</p>
-        <h3>2. Fewer wasted trips</h3>
+        <h3>2. Fewer Wasted Trips</h3>
         <p>Shared referral meant a full clinic redirected instead of sending people home.</p>
-        <h3>3. Stock where it is needed</h3>
+        <h3>3. Stock Where It Is Needed</h3>
         <p>Pooling reduced both stockouts and expiry across the network.</p>
-        <h2>What comes next</h2>
+        <h2>What Comes Next</h2>
         <p>The next phase adds two evening-only sites and puts the shared record on the district system. Success is the district health office keeping the evening hours once it takes over.</p>
       format: content_format
   field_description:

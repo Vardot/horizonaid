@@ -23,7 +23,7 @@ default:
       target_id: 1
   title:
     -
-      value: 'Cash support and market recovery'
+      value: 'Cash Support and Market Recovery'
   created:
     -
       value: 1788253200
@@ -50,22 +50,22 @@ default:
       value: |-
         <h2>Introduction</h2>
         <p><strong>MAIDUGURI</strong> — What happened to local markets in districts where we replaced in-kind aid with direct cash. Over a year, traders reopened and prices settled in the districts where families received cash. This report compares those districts with the ones still receiving goods.</p>
-        <h2>The problem, before the work started</h2>
+        <h2>The Problem, Before the Work Started</h2>
         <p>Goods distributed compete with the traders a recovering market needs. Free goods undercut the shops that remained open, and several closed. Families sold rations at a loss to pay for what the parcels did not include.</p>
         <blockquote><p>Hand out food and the shop closes. Hand out cash and the shop restocks.</p><p><strong>Aisha Bukar</strong>, markets adviser</p></blockquote>
-        <h2>How the work was delivered</h2>
+        <h2>How the Work Was Delivered</h2>
         <p>Cash lets families buy locally, so the market recovers while the household is supported. Transfers go to mobile wallets, so families can buy at the nearest shop and payments continue when roads close.</p>
         <ul><li>Market assessment before any transfer, to confirm supply exists</li><li>Transfer value indexed to a monitored local basket</li><li>Payment through agents families can reach on foot</li><li>Traders monitored for price response</li></ul>
         <drupal-media data-entity-type="media" data-entity-uuid="d30a48eb-a7b9-4965-a517-1a163a93a9be" data-view-mode="large" alt="Cash support and market recovery"></drupal-media>
-        <h2>What changed beyond the immediate goal</h2>
+        <h2>What Changed Beyond the Immediate Goal</h2>
         <p>Families met their basic needs, and local markets recovered alongside them.</p>
-        <h3>1. Traders back in business</h3>
+        <h3>1. Traders Back in Business</h3>
         <p>Shops that had closed reopened within the first two transfer rounds.</p>
-        <h3>2. Choice for households</h3>
+        <h3>2. Choice for Households</h3>
         <p>Families bought what they actually lacked, which differed household to household.</p>
-        <h3>3. Lower delivery cost</h3>
+        <h3>3. Lower Delivery Cost</h3>
         <p>Cash cost a fraction of the logistics an equivalent in-kind distribution needs.</p>
-        <h2>What comes next</h2>
+        <h2>What Comes Next</h2>
         <p>The next phase links transfers to the national social register so support continues beyond us. This succeeds if the social register keeps paying these families after our transfers stop.</p>
       format: content_format
   field_description:

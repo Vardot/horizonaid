@@ -17,7 +17,7 @@ Feature: Events - Event page - Date, programme and registration
       And I wait until the page is loaded
      Then the page should have a main landmark
       And the page should have exactly one h1
-      And "h1" should have text "Winterisation readiness briefing"
+      And "h1" should have text "Winterisation Readiness Briefing"
       And I should see "Briefing"
       And I should see "24 September 2027"
       And the "Register Today" link should be visible
@@ -61,7 +61,7 @@ Feature: Events - Event page - Date, programme and registration
     Given I am an anonymous user
      When I go to "/events/winterisation-readiness-briefing"
       And I wait until the page is loaded
-     Then I should see "Emergency shelter standards review"
+     Then I should see "Emergency Shelter Standards Review"
       And "a[href='/events/emergency-shelter-standards-review']" should be attached within 10 seconds
 
   # One row per shipped event, so an event whose alias, title or render pipeline
@@ -81,7 +81,7 @@ Feature: Events - Event page - Date, programme and registration
 
     Examples: Shipped events
       | path                                        | title                              |
-      | /events/winterisation-readiness-briefing     | Winterisation readiness briefing   |
-      | /events/water-access-crisis-zones            | Water access in crisis zones       |
-      | /events/supply-chain-resilience-review       | Supply chain resilience review     |
-      | /events/impact-reporting-transparency-talk   | Impact reporting transparency talk |
+      | /events/winterisation-readiness-briefing     | Winterisation Readiness Briefing   |
+      | /events/water-access-crisis-zones            | Water Access in Crisis Zones       |
+      | /events/supply-chain-resilience-review       | Supply Chain Resilience Review     |
+      | /events/impact-reporting-transparency-talk   | Impact Reporting Transparency Talk |

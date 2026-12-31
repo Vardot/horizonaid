@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Emergency shelter standards review
+  - value: Emergency Shelter Standards Review
   promote:
   - value: false
   sticky:

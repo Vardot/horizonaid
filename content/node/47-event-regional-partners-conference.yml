@@ -18,7 +18,7 @@ default:
   uid:
   - target_id: 1
   title:
-  - value: Regional partners conference
+  - value: Regional Partners Conference
   promote:
   - value: false
   sticky:
