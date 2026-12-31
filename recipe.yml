@@ -2162,7 +2162,7 @@ config:
             specify_validation: false
             validate:
               type: none
-              fail: not found
+              fail: ignore
             validate_options: {}
             break_phrase: true
             not: false
