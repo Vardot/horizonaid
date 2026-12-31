@@ -28,6 +28,7 @@ install:
 - vartheme_bs5_horizonaid
 - better_exposed_filters
 - canvas_page_template_component
+- options
 config:
   strict: false
   actions:
@@ -833,7 +834,9 @@ config:
                 sourceType: entity-field
                 expression: 'ℹ︎␜entity:node:blog␝field_blog_categories␞0␟entity␜␜entity:taxonomy_term:blog_categories␝name␞␟value'
               size: taxonomy-lg
-              color: taxonomy-primary
+              color:
+                sourceType: entity-field
+                expression: 'ℹ︎␜entity:node:blog␝field_blog_categories␞0␟entity␜␜entity:taxonomy_term:blog_categories␝field_badge_color␞␟value'
           7a4f53f9-fc6a-512f-95d0-b2c257bd1724:
             parent_uuid: eeab58a1-33a5-5ece-8037-d2bc40987503
             slot: col_1
@@ -1057,7 +1060,9 @@ config:
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
               size: taxonomy-lg
-              color: taxonomy-primary
+              color:
+                sourceType: "entity-field"
+                expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dfield_badge_color\u241e\u241fvalue"
           86e6beae-4dc5-4539-adec-61ca0338b4de:
             parent_uuid: 1acc5cc6-57db-4cb0-8a82-bd8fce040599
             slot: content
@@ -1119,7 +1124,9 @@ config:
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
               size: taxonomy-lg
-              color: taxonomy-primary
+              color:
+                sourceType: "entity-field"
+                expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dfield_badge_color\u241e\u241fvalue"
           a57f12e8-650a-4496-9571-7cf2f71cc7f0:
             parent_uuid: 89b58bd7-8727-4b98-b2d7-8726085c7951
             slot: content
@@ -1180,7 +1187,9 @@ config:
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
               size: taxonomy-lg
-              color: taxonomy-primary
+              color:
+                sourceType: "entity-field"
+                expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dfield_badge_color\u241e\u241fvalue"
           fae2e0a0-cf50-4de6-901a-72be3161b1ab:
             parent_uuid: 6a94ee03-0d3b-40b5-9448-17a4d9978d74
             slot: content
@@ -1257,7 +1266,9 @@ config:
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
               size: taxonomy-lg
-              color: taxonomy-primary
+              color:
+                sourceType: "entity-field"
+                expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dfield_badge_color\u241e\u241fvalue"
           9fabc1cb-0b01-40db-a553-9c8779f60ad9:
             parent_uuid: 9d045856-dab4-4f82-843a-76538cdedd3b
             slot: content
@@ -1318,7 +1329,9 @@ config:
                 expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dname\u241e\u241fvalue"
               url: ''
               size: taxonomy-lg
-              color: taxonomy-primary
+              color:
+                sourceType: "entity-field"
+                expression: "\u2139\ufe0e\u241centity:node:blog\u241dfield_blog_categories\u241e0\u241fentity\u241c\u241centity:taxonomy_term:blog_categories\u241dfield_badge_color\u241e\u241fvalue"
           08a45813-f367-49cd-a526-fd73ceccf74f:
             parent_uuid: e74677f9-f0a2-4cea-9393-a003f327ea2c
             slot: content

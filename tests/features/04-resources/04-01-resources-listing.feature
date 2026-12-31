@@ -21,6 +21,17 @@ Feature: Resources - Resources listing - Cards, pager and exposed filters
       And I should see "Winterisation reaches frontline households"
       And I should not see "The website encountered an unexpected error"
 
+  # Every category has its own badge color, set on the category itself. The badges
+  # show at a glance what is news, a report or a policy brief.
+  @check @regression @fast @local @development @resources
+  Scenario: Check the badge of a resource has the color of its type
+    Given I am an anonymous user
+     When I go to "/resources"
+      And I wait until the page is loaded
+     Then "main .view-blog .badge.bg-dark:text-is('News')" should be visible within 10 seconds
+      And "main .view-blog .badge.bg-accent:text-is('Report')" should be visible
+      And "main .view-blog .badge.bg-primary:text-is('Policy brief')" should be visible
+
   # Each card is a Bootstrap stretched-link: an empty anchor covering the card,
   # so it carries the alias but no visible text of its own. The href is the real
   # contract between the listing and the article, so assert the anchor is in the

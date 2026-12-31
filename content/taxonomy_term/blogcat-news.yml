@@ -26,3 +26,6 @@ default:
   path:
     -
       alias: null
+  field_badge_color:
+    -
+      value: taxonomy-primary
