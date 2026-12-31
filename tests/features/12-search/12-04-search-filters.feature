@@ -27,7 +27,7 @@ Feature: Search - The filter rail - Category, Content Type and Date Published
      When I go to "/search?keywords=the&f[0]=content_type:event"
       And I wait until the page is loaded
      Then ".view-display-id-results_block .card-impressed" should be visible
-      And ".view-display-id-results_block .card-impressed .badge:not(:has(:text-is('Event')))" should have a count of 0
+      And ".view-display-id-results_block .card-impressed .badge:not(:text-is('Event'))" should have a count of 0
       And ".block-facets[class*='search-content-type'] .is-active" should be visible
 
   @check @acceptance @local @development @staging @production @search

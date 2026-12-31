@@ -19,8 +19,8 @@ Feature: Search - Content types and combined filters - Every indexed type render
      When I go to "/search?keywords=the&f[0]=content_type:<type>"
       And I wait until the page is loaded
      Then ".view-display-id-results_block .card-impressed" should be visible
-      And ".view-display-id-results_block .card-impressed .badge:has(:text-is('<label>'))" should be visible
-      And ".view-display-id-results_block .card-impressed .badge:not(:has(:text-is('<label>')))" should have a count of 0
+      And ".view-display-id-results_block .card-impressed .badge:text-is('<label>')" should be visible
+      And ".view-display-id-results_block .card-impressed .badge:not(:text-is('<label>'))" should have a count of 0
       And ".view-display-id-results_block .card-impressed:not(:has(a.stretched-link[href^='/']))" should have a count of 0
       And ".view-display-id-results_block .card-impressed h2:empty" should have a count of 0
       And I should not see "LogicException"
@@ -40,9 +40,9 @@ Feature: Search - Content types and combined filters - Every indexed type render
     Given I am an anonymous user
      When I go to "/search?keywords=the&f[0]=content_type:blog&f[1]=content_type:country"
       And I wait until the page is loaded
-     Then ".view-display-id-results_block .badge:has(:text-is('Blog post'))" should be visible
-      And ".view-display-id-results_block .badge:has(:text-is('Country'))" should be visible
-      And ".view-display-id-results_block .badge:not(:has(:text-is('Blog post'))):not(:has(:text-is('Country')))" should have a count of 0
+     Then ".view-display-id-results_block .badge:text-is('Blog post')" should be visible
+      And ".view-display-id-results_block .badge:text-is('Country')" should be visible
+      And ".view-display-id-results_block .badge:not(:text-is('Blog post')):not(:text-is('Country'))" should have a count of 0
       And "#content-type-blog:checked" should have a count of 1
       And "#content-type-country:checked" should have a count of 1
 
