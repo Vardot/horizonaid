@@ -28,8 +28,8 @@ component_tree:
       link_text: View Country
       link_target: default
       link_url:
-        sourceType: entity-field
-        expression: ℹ︎␜entity:node:country␝path␞␟alias
+        sourceType: host-entity-url
+        absolute: false
   20939547-5ae4-4a97-a58c-5fefc7da991e:
     uuid: 20939547-5ae4-4a97-a58c-5fefc7da991e
     parent_uuid: acfce303-ce63-42a5-a166-ab08dd1abc4f
