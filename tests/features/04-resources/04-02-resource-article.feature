@@ -30,6 +30,17 @@ Feature: Resources - Resource article - Story, share actions and related reading
       And I should see "What comes next"
       And "main img" should be visible within 10 seconds
 
+  # The head of the article says what it is and when it was published. Both come
+  # from fields through the content template, so a prop that lost its field shows
+  # here as a missing badge or date.
+  @check @regression @fast @local @development @resources
+  Scenario: Check a resource article shows its type and its date
+    Given I am an anonymous user
+     When I go to "/resources/clinic-networks-dense-settlements"
+      And I wait until the page is loaded
+     Then I should see "Report" in the "main .taxonomy" element
+      And I should see "3 November 2026"
+
   # The Webshare block is recipe configuration, not decoration: each network is a
   # separate link with its own accessible name, and the names are what an
   # assistive-technology user hears. A share block that lost a platform in the
@@ -57,8 +68,18 @@ Feature: Resources - Resource article - Story, share actions and related reading
      Then "Home" should be in the breadcrumb
       And "Resources" should be in the breadcrumb
       And the link "Resources" with the href "/resources" should exist
-      And I should see "Latest News"
+      And I should see "Latest Updates"
       And I should see "Join Our Mission"
+
+  # The related list has room for three cards. It also has to have them when no
+  # other resource shares the program of the article.
+  @check @regression @fast @local @development @resources
+  Scenario: Check a resource article closes with three other resources
+    Given I am an anonymous user
+     When I go to "/resources/clinic-networks-dense-settlements"
+      And I wait until the page is loaded
+     Then I should see 3 "main .view-blog .card-impressed" elements
+      And "main .view-blog a[href='/resources/clinic-networks-dense-settlements']" should have a count of 0
 
   # One row per shipped alias, so a resource whose alias, title or render
   # pipeline breaks when the recipe is re-applied fails its own named row

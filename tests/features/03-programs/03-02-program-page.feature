@@ -27,6 +27,16 @@ Feature: Programs - Programme page - Sections, country map and breadcrumb
       And "main img" should be visible within 10 seconds
       And I should not see "The website encountered an unexpected error"
 
+  # The latest resources stand on every programme page. A list that is filtered by the
+  # page it is on would be empty here, with only its title and its button left.
+  @check @regression @fast @local @development @programs
+  Scenario: Check a programme page shows the latest resources
+    Given I am an anonymous user
+     When I go to "/programs/education"
+      And I wait until the page is loaded
+     Then I should see "Latest Updates"
+      And I should see 3 "main .view-blog .card-impressed" elements
+
   # Each programme is opened by its own alias and has to answer with its own name,
   # its own figures section and its own delivery section. The headings differ per
   # programme because they are written per programme, so they travel in the
