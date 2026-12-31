@@ -56,7 +56,7 @@ default:
         <h2>How the work was delivered</h2>
         <p>A network of small clinics with staggered hours covers the day between them. Staggered hours and a shared patient record let a patient seen at one clinic follow up at another.</p>
         <ul><li>Opening hours staggered across the network, including evenings</li><li>Shared referral so a full clinic sends rather than turns away</li><li>Stock pooled and moved between sites weekly</li><li>One patient record used across the network</li></ul>
-        <drupal-media data-entity-type="media" data-entity-uuid="77f64522-d62e-448c-ab81-5a4137f8057c" data-align="center" alt="Clinic networks in dense settlements"></drupal-media>
+        <drupal-media data-entity-type="media" data-entity-uuid="77f64522-d62e-448c-ab81-5a4137f8057c" data-view-mode="large" alt="Clinic networks in dense settlements"></drupal-media>
         <h2>What changed beyond the immediate goal</h2>
         <p>Patient numbers rose across the network, and three changes followed that were not in the plan.</p>
         <h3>1. Evening attendance</h3>

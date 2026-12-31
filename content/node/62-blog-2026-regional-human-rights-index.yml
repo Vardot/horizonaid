@@ -56,7 +56,7 @@ default:
         <h2>How the work was delivered</h2>
         <p>The index is built from verified case data, published by district and repeated annually. Each figure traces to a verified case, so a ministry that disputes it has to dispute the record, not the method.</p>
         <ul><li>Cases verified against at least two independent sources</li><li>Published by district so local actors can use it</li><li>Methodology published in full alongside the figures</li><li>The same method repeated each year for comparability</li></ul>
-        <drupal-media data-entity-type="media" data-entity-uuid="e1408d47-fc69-4b5e-a7bb-38ea345953f5" data-align="center" alt="2026 regional human rights index"></drupal-media>
+        <drupal-media data-entity-type="media" data-entity-uuid="e1408d47-fc69-4b5e-a7bb-38ea345953f5" data-view-mode="large" alt="2026 regional human rights index"></drupal-media>
         <h2>What changed beyond the immediate goal</h2>
         <p>The index was built to inform donors. Its larger effect has been on the groups that use it locally.</p>
         <h3>1. Local advocacy</h3>

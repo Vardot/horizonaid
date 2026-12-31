@@ -15,12 +15,12 @@ component_tree:
   acfce303-ce63-42a5-a166-ab08dd1abc4f:
     uuid: acfce303-ce63-42a5-a166-ab08dd1abc4f
     component_id: sdc.vartheme_bs5_horizonaid.card-country
-    component_version: active
+    component_version: 4f1c4bab151c3347
     inputs:
       card_border: false
       background_color: bg-dark
       box_shadow: shadow-none
-      corner_style: rounded-4
+      corner_style: rounded-5
       equal_height: false
       image:
         sourceType: entity-field
@@ -35,7 +35,7 @@ component_tree:
     parent_uuid: acfce303-ce63-42a5-a166-ab08dd1abc4f
     slot: content
     component_id: sdc.vartheme_bs5_horizonaid.heading
-    component_version: active
+    component_version: df33967ca37528f4
     inputs:
       heading_text:
         sourceType: entity-field

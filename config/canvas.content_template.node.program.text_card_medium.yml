@@ -21,10 +21,10 @@ component_tree:
       background_color: none
       text_color: auto
       columns: 40-60
-      gutter: gx-5 gy-5
-      padding_block_start: pt-5
-      padding_block_end: pb-4
-      vertical_alignment: align-items-center
+      gutter: 'gx-grid gy-grid'
+      padding_block_start: pt-0
+      padding_block_end: pb-0
+      vertical_alignment: align-items-stretch
       horizontal_alignment: text-start
       section_header: false
       section_footer: false
@@ -40,28 +40,13 @@ component_tree:
       background_color: bg-secondary-subtle
       padded: true
       box_shadow: shadow-none
-      corner_style: rounded-4
-      equal_height: false
+      corner_style: rounded-5
+      equal_height: true
       stretched_link: false
       link_url: ''
       link_target: default
       icon_alignment: start
-    component_version: active
-  7f1c2a80-5d31-4e07-9a11-e00000000003:
-    uuid: 7f1c2a80-5d31-4e07-9a11-e00000000003
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
-    parent_uuid: 7f1c2a80-5d31-4e07-9a11-e00000000002
-    slot: content
-    inputs:
-      size: py-4
-    component_version: active
-  7f1c2a80-5d31-4e07-9a11-e00000000004:
-    uuid: 7f1c2a80-5d31-4e07-9a11-e00000000004
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
-    parent_uuid: 7f1c2a80-5d31-4e07-9a11-e00000000002
-    slot: content
-    inputs:
-      size: py-3
+      content_vertical_alignment: middle
     component_version: active
   7f1c2a80-5d31-4e07-9a11-e00000000010:
     uuid: 7f1c2a80-5d31-4e07-9a11-e00000000010
@@ -81,7 +66,7 @@ component_tree:
     parent_uuid: 7f1c2a80-5d31-4e07-9a11-e00000000002
     slot: content
     inputs:
-      size: py-2
+      size: py-1
     component_version: active
   7f1c2a80-5d31-4e07-9a11-e00000000011:
     uuid: 7f1c2a80-5d31-4e07-9a11-e00000000011
@@ -101,7 +86,7 @@ component_tree:
     parent_uuid: 7f1c2a80-5d31-4e07-9a11-e00000000002
     slot: content
     inputs:
-      size: py-2
+      size: pt-4
     component_version: active
   7f1c2a80-5d31-4e07-9a11-e00000000012:
     uuid: 7f1c2a80-5d31-4e07-9a11-e00000000012
@@ -120,25 +105,9 @@ component_tree:
       disabled: false
       icon: none
       icon_first: false
-      alignment: inline
+      alignment: left
       full_width: false
       radius: rounded-1
-    component_version: active
-  7f1c2a80-5d31-4e07-9a11-e00000000007:
-    uuid: 7f1c2a80-5d31-4e07-9a11-e00000000007
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
-    parent_uuid: 7f1c2a80-5d31-4e07-9a11-e00000000002
-    slot: content
-    inputs:
-      size: py-4
-    component_version: active
-  7f1c2a80-5d31-4e07-9a11-e00000000008:
-    uuid: 7f1c2a80-5d31-4e07-9a11-e00000000008
-    component_id: sdc.vartheme_bs5_horizonaid.spacer
-    parent_uuid: 7f1c2a80-5d31-4e07-9a11-e00000000002
-    slot: content
-    inputs:
-      size: py-3
     component_version: active
   7f1c2a80-5d31-4e07-9a11-e00000000020:
     uuid: 7f1c2a80-5d31-4e07-9a11-e00000000020
@@ -155,7 +124,7 @@ component_tree:
       fit: object-fit-cover
       align: me-auto
       width: w-100
-      rounded: rounded-3
+      rounded: rounded-5
       loading: lazy
     component_version: active
 exposed_slots: []
