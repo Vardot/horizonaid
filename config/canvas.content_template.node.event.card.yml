@@ -34,8 +34,8 @@ component_tree:
         sourceType: entity-field
         expression: ℹ︎␜entity:node:event␝field_when␞0␟end_value
       link_url:
-        sourceType: entity-field
-        expression: ℹ︎␜entity:node:event␝path␞␟alias
+        sourceType: host-entity-url
+        absolute: false
   d1a7c2e0-4b31-4f88-9c2a-1e5b7f0a3d62:
     uuid: d1a7c2e0-4b31-4f88-9c2a-1e5b7f0a3d62
     parent_uuid: d1a7c2e0-4b31-4f88-9c2a-1e5b7f0a3d61
