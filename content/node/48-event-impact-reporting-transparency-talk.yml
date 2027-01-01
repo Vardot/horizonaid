@@ -8,6 +8,7 @@ _meta:
     5b1d9c74-3e28-4a6f-9c15-7d0e2fa84b31: taxonomy_term
     67a76fae-bc22-4aa1-a144-4f39e44428ce: media
     c4a8576f-91df-4c42-be2f-1d0d2ab2506a: taxonomy_term
+    150cc2bb-45a9-4e56-b6ce-60c553f0bbb2: taxonomy_term
 default:
   revision_uid:
   - target_id: 1
@@ -37,6 +38,7 @@ default:
   - entity: 5b1d9c74-3e28-4a6f-9c15-7d0e2fa84b31
   field_event_topics:
   - entity: c4a8576f-91df-4c42-be2f-1d0d2ab2506a
+  - entity: 150cc2bb-45a9-4e56-b6ce-60c553f0bbb2
   body:
   - value: '<p>How we measure, verify and communicate programme outcomes to donors and the public — including where our own reporting has fallen short.</p>'
     format: full_html
