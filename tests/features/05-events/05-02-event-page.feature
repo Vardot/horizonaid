@@ -64,6 +64,26 @@ Feature: Events - Event page - Date, programme and registration
      Then I should see "Emergency Shelter Standards Review"
       And "a[href='/events/emergency-shelter-standards-review']" should be attached within 10 seconds
 
+  # The design shows three more events below every event. This one was the only
+  # event of its topic, so the heading stood there without a card.
+  @check @regression @fast @local @development @events
+  Scenario: Verify an event page shows three more events
+    Given I am an anonymous user
+     When I go to "/events/supply-chain-resilience-review"
+      And I wait until the page is loaded
+     Then I should see "More Events"
+      And ".view-display-id-related h3" should have a count of 3
+
+  # These two events share both of their topics. The list reads every topic and
+  # shows such an event once.
+  @check @regression @fast @local @development @events
+  Scenario: Verify an event that shares two topics is listed once
+    Given I am an anonymous user
+     When I go to "/events/winterisation-readiness-briefing"
+      And I wait until the page is loaded
+     Then ".view-display-id-related h3" should have a count of 3
+      And ".view-display-id-related h3:has-text('Emergency Shelter Standards Review')" should have a count of 1
+
   # One row per shipped event, so an event whose alias, title or render pipeline
   # breaks when the recipe is re-applied fails its own named row instead of hiding
   # behind a single sample. An event page is reached directly, so it renders

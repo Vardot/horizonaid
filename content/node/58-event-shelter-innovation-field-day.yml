@@ -8,6 +8,7 @@ _meta:
     5b1d9c74-3e28-4a6f-9c15-7d0e2fa84b31: taxonomy_term
     25b155c0-57b9-4c41-a4d5-b6dd9482c0d1: media
     48f77027-e1b1-4635-a614-ba0558154fec: taxonomy_term
+    150cc2bb-45a9-4e56-b6ce-60c553f0bbb2: taxonomy_term
 default:
   revision_uid:
   - target_id: 1
@@ -37,6 +38,7 @@ default:
   - entity: 5b1d9c74-3e28-4a6f-9c15-7d0e2fa84b31
   field_event_topics:
   - entity: 48f77027-e1b1-4635-a614-ba0558154fec
+  - entity: 150cc2bb-45a9-4e56-b6ce-60c553f0bbb2
   body:
   - value: '<p>A field day on shelter innovation, showing prototypes now in use and the ones we abandoned after testing.</p>'
     format: full_html

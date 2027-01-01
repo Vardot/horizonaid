@@ -8,6 +8,7 @@ _meta:
     5b1d9c74-3e28-4a6f-9c15-7d0e2fa84b31: taxonomy_term
     437e4b95-01b6-4cf5-ab32-e9bf1f1abd49: media
     cbc4a87a-f190-48f7-9021-a91c81e69161: taxonomy_term
+    03bbde66-c8a5-4c32-bda7-90133328c20a: taxonomy_term
 default:
   revision_uid:
   - target_id: 1
@@ -37,6 +38,7 @@ default:
   - entity: 5b1d9c74-3e28-4a6f-9c15-7d0e2fa84b31
   field_event_topics:
   - entity: cbc4a87a-f190-48f7-9021-a91c81e69161
+  - entity: 03bbde66-c8a5-4c32-bda7-90133328c20a
   body:
   - value: '<p>A graduation ceremony for this year''s community health worker cohort, with reflections from graduates on their first months in the field.</p>'
     format: full_html
