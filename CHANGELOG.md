@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.18] - 2027-01-01
+### Added
+- Choose a badge color for each type of resource
+  ([#3639477](https://git.drupalcode.org/project/horizonaid/-/work_items/3639477)).
+
+### Fixed
+- Follow the approved design on all pages, in the header, the footer and the brand kit. Existing sites keep
+  their pages
+  ([#3639477](https://git.drupalcode.org/project/horizonaid/-/work_items/3639477)).
+- Accessibility: a clear focus ring on links and buttons, a hero slider that waits for the visitor, and
+  names for menus and rows of cards
+  ([#3639296](https://git.drupalcode.org/project/vartheme_bs5_horizonaid/-/work_items/3639296)).
+- The alternative texts of 40 demo pictures describe the picture
+  ([#3639475](https://git.drupalcode.org/project/horizonaid/-/work_items/3639475)).
+- List each program once on a site with more than one language
+  ([#3639476](https://git.drupalcode.org/project/horizonaid/-/work_items/3639476)).
+- List the latest events once, in the language of the page
+  ([#3639479](https://git.drupalcode.org/project/horizonaid/-/work_items/3639479)).
+- Drupal Canvas editor: the search panel of the header is closed
+  ([#3639478](https://git.drupalcode.org/project/horizonaid/-/work_items/3639478)).
+
+### Changed
+- Require Vartheme BS5 Horizon Aid 1.0.22.
+
 ## [1.0.17] - 2026-12-30
 ### Added
 - Support languages that are written from right to left, such as Arabic and Hebrew, in every component
@@ -461,7 +485,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   query with Enter in the field.
 - Update the version badge to `1.0.0-alpha1` in `README.md`.
 
-[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.17...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.18...1.0.x
+[1.0.18]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.17...1.0.18
 [1.0.17]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.16...1.0.17
 [1.0.16]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.15...1.0.16
 [1.0.15]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.14...1.0.15
