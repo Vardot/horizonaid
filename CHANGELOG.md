@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.19] - 2027-01-02
+### Fixed
+- Three different events below "More Events" on every event page. Related resources read all tags
+  ([#3639481](https://git.drupalcode.org/project/horizonaid/-/work_items/3639481)).
+- Fix the sharing texts and pictures of the main pages, the number of countries, the topic links, the year
+  in the footer and the button of the main menu. For new sites
+  ([#3639482](https://git.drupalcode.org/project/horizonaid/-/work_items/3639482)).
+- Add the missing fields to the forms of countries, programs and events, and the editorial workflow to
+  countries and programs. For new sites
+  ([#3639483](https://git.drupalcode.org/project/horizonaid/-/work_items/3639483)).
+- Add the last day and the time to the page of an event, and the main pages and the whole text to the
+  search. For new sites
+  ([#3639484](https://git.drupalcode.org/project/horizonaid/-/work_items/3639484)).
+- Add a clear text for resources without a match, and the brand kit for a Site Admin. For new sites
+  ([#3639485](https://git.drupalcode.org/project/horizonaid/-/work_items/3639485)).
+- Fix the preview link of a draft country or program. For new sites. On an existing site, give Anonymous and
+  Authenticated the permission "Access unpublished" for this content
+  ([#3639487](https://git.drupalcode.org/project/horizonaid/-/work_items/3639487)).
+
+### Changed
+- Require the newest releases of the Varbase recipes and the theme.
+
 ## [1.0.18] - 2027-01-01
 ### Added
 - Choose a badge color for each type of resource
@@ -485,7 +507,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   query with Enter in the field.
 - Update the version badge to `1.0.0-alpha1` in `README.md`.
 
-[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.18...1.0.x
+[Unreleased]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.19...1.0.x
+[1.0.19]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.18...1.0.19
 [1.0.18]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.17...1.0.18
 [1.0.17]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.16...1.0.17
 [1.0.16]: https://git.drupalcode.org/project/horizonaid/-/compare/1.0.15...1.0.16
