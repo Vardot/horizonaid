@@ -4,10 +4,10 @@ Feature: Editorial - Resource - create, read, update and delete
       I want to create, read, update and delete a Resource through the admin UI
       So that the Resources section works end to end, moderation state and all.
 
-  # A Resource is a Blog post node published under /resources. It is the one
-  # editorial bundle on this site under the Varbase editorial workflow, so it does
-  # NOT save with a Published checkbox: it saves into a moderation state, and the
-  # default state on a new node is Draft. That is the trap this feature exists for
+  # A Resource is a Blog post node published under /resources. Like all content it
+  # is under the Varbase editorial workflow, so it does NOT save with a Published
+  # checkbox: it saves into a moderation state, and the default state on a new node
+  # is Draft. That is the trap this feature exists for
   # - an editor who fills the form and presses Save gets an unpublished page and no
   # error, so a suite that only checked "has been created" would call that a pass.
   #

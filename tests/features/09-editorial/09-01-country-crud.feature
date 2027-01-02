@@ -24,11 +24,10 @@ Feature: Editorial - Country - create, read, update and delete
   #     anything else. Without that, a failed login would read as a page that
   #     merely lacks the expected content, and the scenario would pass silently.
   #
-  # Field set read from the running site: Title and Summary (required), Our role
-  # (required, CKEditor 5), On the ground, three Figure number / Figure
-  # description pairs, Featured image and Key partners. Country is NOT under the
-  # editorial workflow, so it publishes through the Published checkbox rather than
-  # a moderation state.
+  # Field set read from the running site: Title and Summary (required), Country
+  # code, Our role (required, CKEditor 5), On the ground, three Figure number /
+  # Figure description pairs, Featured image and Key partners. Country follows the
+  # editorial workflow: a new country is a draft until "Published" is chosen.
   #
   # ENVIRONMENT PREREQUISITE: the Autosave Form module must be uninstalled on the
   # site under test, the way the Varbase CI install step does it. It saves an open
@@ -48,10 +47,12 @@ Feature: Editorial - Country - create, read, update and delete
       And I wait until the page is loaded
      Then I should see "Create Country"
      When I fill in "Title" with "Functional testing suite country"
+      And I fill in "Country code" with "JO"
       And I fill in "Summary" with "A Country created by the Horizon Aid functional testing suite."
       And I fill in the rich text editor field "Our role" with "<p>What we do in the round-trip country.</p>"
       And I fill in "Figure number (value 1)" with "42"
       And I fill in "Figure description (value 1)" with "Round-trip figure"
+      And I select "Published" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "Country Functional testing suite country has been created."
@@ -120,6 +121,7 @@ Feature: Editorial - Country - create, read, update and delete
       And I fill in "Title" with "Functional testing suite edited country"
       And I fill in "Summary" with "A Country the suite is about to edit."
       And I fill in the rich text editor field "Our role" with "<p>The first version of our role.</p>"
+      And I select "Published" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "has been created"
@@ -194,8 +196,7 @@ Feature: Editorial - Country - create, read, update and delete
       And I should see "Our role field is required"
       And I should not see "has been created"
 
-  # An unpublished Country must not be readable by the public. Country is not
-  # moderated, so this is the plain Published checkbox, and it is asserted from a
+  # A draft of a Country must not be readable by the public. It is asserted from a
   # second, anonymous session rather than from the editor's own, which would see
   # unpublished content either way.
   #
@@ -212,7 +213,7 @@ Feature: Editorial - Country - create, read, update and delete
       And I fill in "Title" with "Functional testing suite unpublished country"
       And I fill in "Summary" with "This country must never be readable by an anonymous visitor."
       And I fill in the rich text editor field "Our role" with "<p>Unpublished round-trip country.</p>"
-      And I uncheck "Published"
+      And I select "Draft" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "has been created"

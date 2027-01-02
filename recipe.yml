@@ -1787,6 +1787,14 @@ config:
             rows: 6
             placeholder: ''
           third_party_settings: {}
+        content.field_registration_url:
+          type: link_default
+          weight: 14
+          region: content
+          settings:
+            placeholder_url: ''
+            placeholder_title: ''
+          third_party_settings: {}
     views.view.events:
       simpleConfigUpdate:
         display.default.display_options.filters.search_title.expose.label: Search Keyword
@@ -3598,6 +3606,10 @@ config:
       - view term names in event_topics
       - view term names in program_type
       - view term names in blog_categories
+    workflows.workflow.varbase_editorial_workflow:
+      addNodeTypes:
+      - country
+      - program
     canvas.content_template.node.event.full:
       setComponentTreeIfComponentsExist:
         component_tree:

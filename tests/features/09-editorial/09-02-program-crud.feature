@@ -13,8 +13,8 @@ Feature: Editorial - Program - create, read, update and delete
   # scenario stays portable across installs. It points at Colombia, one of the 12
   # shipped demo countries, and never edits it.
   #
-  # The 5 shipped demo programs are never edited or deleted here. Program is NOT
-  # under the editorial workflow, so it publishes through the Published checkbox.
+  # The 5 shipped demo programs are never edited or deleted here. Program follows
+  # the editorial workflow: a new program is a draft until "Published" is chosen.
   #
   # ENVIRONMENT PREREQUISITE: the Autosave Form module must be uninstalled on the
   # site under test, the way the Varbase CI install step does it. It saves an open
@@ -37,6 +37,9 @@ Feature: Editorial - Program - create, read, update and delete
       And I fill in the rich text editor field "Content" with "<p>What the round-trip program does.</p>"
       And I select "Education" from "field_program_type"
       And I fill in "field_countries[0][target_id]" with "Colombia"
+      And I fill in "Map heading" with "Where the round-trip program runs"
+      And I fill in "Map text" with "The round-trip program runs in one country."
+      And I select "Published" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "Program Functional testing suite program has been created."
@@ -52,6 +55,8 @@ Feature: Editorial - Program - create, read, update and delete
      Then the response status code should be 200
       And "h1" should have text "Functional testing suite program" within 10 seconds
       And I should see "What the round-trip program does."
+      And I should see "Where the round-trip program runs"
+      And I should see "The round-trip program runs in one country."
     # The program has one country and no figure: the page shows what there is.
       And I should not see "went wrong"
 
@@ -177,7 +182,7 @@ Feature: Editorial - Program - create, read, update and delete
       And I wait until the page is loaded
       And I fill in "Title" with "Functional testing suite unpublished program"
       And I fill in "Summary" with "This program must never be readable by an anonymous visitor."
-      And I uncheck "Published"
+      And I select "Draft" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "has been created"

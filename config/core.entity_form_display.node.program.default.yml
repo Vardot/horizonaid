@@ -55,13 +55,13 @@ content:
     third_party_settings: {  }
   field_cta_heading:
     type: string_textfield
-    weight: 31
+    weight: 33
     region: content
     settings: {  }
     third_party_settings: {  }
   field_cta_text:
     type: string_textarea
-    weight: 32
+    weight: 34
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -124,6 +124,18 @@ content:
   field_headline:
     type: string_textfield
     weight: 20
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_map_heading:
+    type: string_textfield
+    weight: 31
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_map_text:
+    type: string_textarea
+    weight: 32
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -218,8 +230,6 @@ content:
     settings: {  }
     third_party_settings: {  }
 hidden:
-  field_map_heading: true
-  field_map_text: true
   publish_on: true
   publish_state: true
   unpublish_on: true

@@ -15,8 +15,8 @@ Feature: Editorial - Event - create, read, update and delete
   #
   # Every event created here is scheduled far in the future so it never collides
   # with the 24 shipped demo events (latest is December 2027), and it is deleted
-  # again at the end. Event is NOT under the editorial workflow, so it publishes
-  # through the Published checkbox.
+  # again at the end. Event follows the editorial workflow: a new event is a draft
+  # until "Published" is chosen.
   #
   # The Events listing itself is asserted by the public-page folders, not here: it
   # pages nine at a time in date order, so a 2030 event legitimately sits on the
@@ -50,6 +50,8 @@ Feature: Editorial - Event - create, read, update and delete
     # set the range. Driving the hidden select would be testing the widget's
     # internals rather than the Event content type.
       And I fill in the rich text editor field "Body" with "<p>The body of the round-trip event.</p>"
+      And I fill in "Registration link" with "https://example.com/register"
+      And I select "Published" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "Event Functional testing suite event has been created."
@@ -68,6 +70,7 @@ Feature: Editorial - Event - create, read, update and delete
       And I should see "The body of the round-trip event."
       And I should see "14 May 2030"
       And I should see "Test Hall, Ground Floor"
+      And the link "Register Today" with the href "https://example.com/register" should exist
 
     # DELETE - and confirm the public alias stops resolving.
     Given I am a logged in user with the "webmaster" user
@@ -127,6 +130,7 @@ Feature: Editorial - Event - create, read, update and delete
     # start plus the default one-hour duration, so an editor who sets the start has
     # set the range. Driving the hidden select would be testing the widget's
     # internals rather than the Event content type.
+      And I select "Published" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "has been created"
@@ -143,6 +147,7 @@ Feature: Editorial - Event - create, read, update and delete
     # Move it, then read the new dates back and check the public page shows them.
      When I fill in "edit-field-when-0-time-wrapper-value-date" with "2030-06-20" by its "id" attribute
       And I fill in "Location" with "Main Auditorium, First Floor"
+      And I fill in "Registration link" with ""
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "has been updated"
@@ -158,6 +163,8 @@ Feature: Editorial - Event - create, read, update and delete
      Then I should see "20 June 2030"
       And I should not see "14 May 2030"
       And I should see "Main Auditorium, First Floor"
+      # Without a registration link there is no button.
+      And I should not see "Register Today"
 
     # Clean up the event this scenario created.
     Given I am a logged in user with the "webmaster" user
@@ -209,7 +216,7 @@ Feature: Editorial - Event - create, read, update and delete
       And I fill in "field_event_categories[target_id]" with "Webinar"
       And I fill in "edit-field-when-0-time-wrapper-value-date" with "2030-07-01" by its "id" attribute
       And I fill in "edit-field-when-0-time-wrapper-value-time" with "09:00" by its "id" attribute
-      And I uncheck "Published"
+      And I select "Draft" from "#edit-moderation-state-0-state"
       And I submit by id "edit-submit"
       And I wait until the page is loaded
      Then I should see "has been created"

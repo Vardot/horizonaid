@@ -9,7 +9,7 @@ field_name: field_country_code
 entity_type: node
 bundle: country
 label: 'Country code'
-description: 'Two-letter ISO code, used to highlight the country on a map.'
+description: 'Two-letter ISO code, for example JO for Jordan. Used to highlight the country on a map.'
 required: false
 translatable: true
 default_value: {  }
