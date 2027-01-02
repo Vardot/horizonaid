@@ -47,7 +47,7 @@ Feature: Resources - Filtering and paging - Keyword, Program and Type over the l
      When I fill in "Search Keyword" with "telescope"
       And I click the "Apply Filters" button
       And I wait until the page is loaded
-     Then I should see "There are no blog posts yet."
+     Then I should see "No resources match. Change or reset the filters."
       And I should not see "Clinic Networks in Dense Settlements"
       And I should not see "School Feeding and Attendance"
       And I don't see pagination

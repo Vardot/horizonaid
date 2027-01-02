@@ -78,8 +78,8 @@ border, code and highlight, plus Bootstrap's named colours (Blue to Gray dark). 
 
 Canvas global CSS (`canvas.asset_library.global`) derives the colours Bootstrap compiles as literals
 (tints, focus ring, button states, utilities); keep it when you add your own global CSS. Content
-editors and content admins have the `administer brand kit` permission. The theme loads the brand kit
-CSS after its own, so these colours win over its defaults.
+editors, content admins and site admins have the `administer brand kit` permission. The theme loads the
+brand kit CSS after its own, so these colours win over its defaults.
 
 ## Telemetry
 

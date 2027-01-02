@@ -134,6 +134,10 @@ Feature: Permissions - Roles - what each Horizon Aid role may and may not do
      When I go to "/admin/people"
       And I wait until the page is loaded
      Then "h1" should have text "People" within 10 seconds
+     When I go to "/admin/people/create"
+      And I wait until the page is loaded
+     Then the "Content editor" checkbox should be visible
+      And the "Administrator" checkbox should not be visible
      When I go to "/admin/structure/taxonomy"
       And I wait until the page is loaded
      Then "h1" should have text "Taxonomy" within 10 seconds

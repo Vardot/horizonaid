@@ -548,6 +548,21 @@ config:
         display.all.display_options.exposed_form.options.bef.filter.search_title.advanced.hide_label: false
         display.all.display_options.filters.search_title.expose.label: 'Search Keyword'
         display.all.display_options.filters.field_tags_target_id.expose.label: Program
+        display.all.display_options.defaults.empty: false
+        display.all.display_options.empty:
+          area:
+            id: area
+            table: views
+            field: area
+            relationship: none
+            group_type: group
+            admin_label: ''
+            plugin_id: text
+            empty: true
+            content:
+              value: '<p>No resources match. Change or reset the filters.</p>'
+              format: full_html
+            tokenize: false
         display.all.display_options.header.result.content: '<span class="vb-result-summary">Showing <strong>@start-@end</strong> of @total</span>'
         display.all.display_options.exposed_form.options.submit_button: Apply Filters
         display.all.display_options.exposed_form.options.reset_button: true
@@ -3544,6 +3559,7 @@ config:
       - 'view vocabulary name of event_topics'
     user.role.site_admin:
       grantPermissions:
+      - 'administer brand kit'
       - 'create country content'
       - 'create program content'
       - 'delete any country content'
