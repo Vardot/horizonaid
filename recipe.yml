@@ -3606,6 +3606,8 @@ config:
       - 'view vocabulary name of event_topics'
     user.role.anonymous:
       grantPermissions:
+      - access_unpublished node country
+      - access_unpublished node program
       - view terms in event_categories
       - view terms in event_topics
       - view terms in program_type
@@ -3616,6 +3618,8 @@ config:
       - view term names in blog_categories
     user.role.authenticated:
       grantPermissions:
+      - access_unpublished node country
+      - access_unpublished node program
       - view terms in event_categories
       - view terms in event_topics
       - view terms in program_type
