@@ -886,7 +886,7 @@ display:
             cta_label: 'View All Countries'
             cta_target: _self
             cta_url: /countries
-            description_text: 'We work in more than 16 countries. Each country page sets out our role, the work on the ground, the figures behind it and the partners who make it possible.'
+            description_text: 'We work in 12 countries. Each country page sets out our role, the work on the ground, the figures behind it and the partners who make it possible.'
             heading_level: 2
             heading_text: 'See Other Countries'
           rows_slot: cards

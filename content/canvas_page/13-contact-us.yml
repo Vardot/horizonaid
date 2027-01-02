@@ -16,6 +16,10 @@ default:
   - target_id: 1
   title:
   - value: Contact us
+  description:
+  - value: Ask about our programs, partnerships or giving. Send Horizon Aid a message, and our team will get back to you.
+  image:
+  - entity: eb19191f-3c64-4787-8f4e-c65ae6df3d8e
   components:
   - uuid: 9285dbb6-1bcb-4776-acb2-e8c13e3f76d4
     component_id: block.system_breadcrumb_block
@@ -133,4 +137,4 @@ default:
   revision_translation_affected:
   - value: true
   metatags:
-  - value: '{"canonical_url":"[canvas_page:url]","description":"[canvas_page:description]","title":"[canvas_page:title] | [site:name]"}'
+  - value: '{"description":"[canvas_page:description]","title":"[canvas_page:title] | [site:name]"}'

@@ -241,4 +241,4 @@ component_tree:
     component_id: sdc.vartheme_bs5_horizonaid.html-code
     component_version: active
     inputs:
-      code: <div class="copyright-text mb-0"><p class="mb-0 d-flex align-items-center gap-1 justify-content-start justify-content-md-end">Copyright © 2026</p></div>
+      code: '<div class="copyright-text mb-0"><p class="mb-0 d-flex align-items-center gap-1 justify-content-start justify-content-md-end">Copyright © [current-date:custom:Y]</p></div>'

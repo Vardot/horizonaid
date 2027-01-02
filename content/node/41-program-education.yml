@@ -85,7 +85,7 @@ default:
       entity: 20e27874-e572-4ad3-89a9-42fa60d0a69c
   field_figures_description:
     -
-      value: 'Since 2004, our Education programme has reached children and teachers across 16 countries — building safe learning environments and training local educators to give every child a path forward.'
+      value: 'Since 2004, our Education programme has reached children and teachers across three countries — building safe learning environments and training local educators to give every child a path forward.'
   field_figures_heading:
     -
       value: 'Education by the Numbers'
@@ -111,7 +111,7 @@ default:
       value: 'Where Education Runs'
   field_map_text:
     -
-      value: 'Horizon Aid’s Education programme operates across more than 16 countries, working alongside communities facing conflict, displacement, and chronic poverty — where children are most at risk of losing access to learning entirely.'
+      value: 'Horizon Aid’s Education programme operates across three countries, working alongside communities facing conflict, displacement, and chronic poverty — where children are most at risk of losing access to learning entirely.'
   field_on_the_ground:
     -
       value: 'We build safe schools, train local teachers, and design every programme around the community it serves — so learning continues no matter what.'

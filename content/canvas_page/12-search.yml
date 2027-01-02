@@ -13,6 +13,9 @@ default:
   title:
     -
       value: Search
+  description:
+    -
+      value: 'Search the pages, resources, events, programs and countries of Horizon Aid.'
   components:
   -
       uuid: c8f44716-9fac-547b-b0e0-901fc075e447
@@ -222,4 +225,4 @@ default:
       alias: /search
   metatags:
     -
-      value: '{"canonical_url":"[canvas_page:url]","description":"Search the resources, events, programs and countries of [site:name].","title":"[canvas_page:title] | [site:name]"}'
+      value: '{"description":"[canvas_page:description]","title":"[canvas_page:title] | [site:name]"}'

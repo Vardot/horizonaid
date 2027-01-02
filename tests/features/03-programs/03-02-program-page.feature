@@ -35,6 +35,10 @@ Feature: Programs - Programme page - Sections, country map and breadcrumb
      When I go to "/programs/education"
       And I wait until the page is loaded
      Then I should see "Latest Updates"
+      # Each topic beside the cards opens the page of its programme.
+      And the link "Healthcare & Medicine" with the href "/programs/health" should exist
+      And the link "Sustenance & Growth" with the href "/programs/agriculture" should exist
+      And the link "Universal Education" with the href "/programs/education" should exist
       And I should see 3 "main .view-blog .card-impressed" elements
 
   # Each programme is opened by its own alias and has to answer with its own name,

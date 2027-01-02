@@ -27,6 +27,10 @@ default:
   - target_id: 1
   title:
   - value: Our Programs
+  description:
+  - value: 'Education, women, agriculture, medicine and health: our programs are designed and led by the communities they serve.'
+  image:
+  - entity: 528d1bdd-3121-443b-9f66-17eb5b425ac6
   components:
   - uuid: 6629d8c3-7c22-4a19-9ae3-9f1768bb578a
     component_id: block.system_breadcrumb_block
@@ -178,7 +182,7 @@ default:
     component_id: sdc.vartheme_bs5_horizonaid.text
     inputs:
       text:
-        value: '<p>We work in 16 countries across the Middle East, Africa, Asia and Latin America, from Lebanon and Yemen to Kenya, Ukraine and Colombia. The Countries page shows each one and the programmes running there.</p>'
+        value: '<p>We work in 12 countries across the Middle East, Africa, Asia and Latin America, from Lebanon and Yemen to Kenya, Ukraine and Colombia. The Countries page shows each one and the programmes running there.</p>'
         format: canvas_html_block
       text_size: none
       text_color: text-body
@@ -235,5 +239,5 @@ default:
   revision_translation_affected:
   - value: true
   metatags:
-  - value: '{"canonical_url":"[canvas_page:url]","description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title]
+  - value: '{"description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title]
       | [site:name]"}'

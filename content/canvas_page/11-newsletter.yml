@@ -16,6 +16,10 @@ default:
   - target_id: 1
   title:
   - value: Newsletter
+  description:
+  - value: Sign up for field updates, impact reports and events of Horizon Aid. No spam, and you can unsubscribe any time.
+  image:
+  - entity: 67a76fae-bc22-4aa1-a144-4f39e44428ce
   components:
   - uuid: 7f1c2a80-5d31-4e07-9a11-f00000000201
     component_id: block.system_breadcrumb_block
@@ -264,4 +268,4 @@ default:
   revision_translation_affected:
   - value: true
   metatags:
-  - value: '{"canonical_url":"[canvas_page:url]","description":"[canvas_page:description]","title":"[canvas_page:title] | [site:name]"}'
+  - value: '{"description":"[canvas_page:description]","title":"[canvas_page:title] | [site:name]"}'

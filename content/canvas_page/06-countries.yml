@@ -41,6 +41,10 @@ default:
   - target_id: 1
   title:
   - value: Countries
+  description:
+  - value: See the 12 countries where Horizon Aid works, and for each one our role, the work on the ground and the figures behind it.
+  image:
+  - entity: 6ddcae64-1996-41e0-ab82-aa8085228a1f
   components:
   - uuid: 7df0be9d-27f0-4e39-83f9-718d0fc2f044
     component_id: block.system_breadcrumb_block
@@ -250,7 +254,7 @@ default:
     component_id: sdc.vartheme_bs5_horizonaid.text
     inputs:
       text:
-        value: <p>Horizon Aid operates across more than 16 countries, working alongside
+        value: <p>Horizon Aid operates across 12 countries, working alongside
           communities facing the most acute humanitarian crises of our time — conflict,
           displacement, food insecurity, and climate-driven hardship. Our work is
           rooted in the regions where the need is greatest and the presence of international
@@ -292,48 +296,6 @@ default:
       link_url:
         uri: internal:/countries/bangladesh
         options: {}
-      link_text: Learn More
-  - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
-    slot: countries
-    uuid: b722e710-ce02-4cac-83d1-8b1ca65c961c
-    component_id: sdc.vartheme_bs5_horizonaid.map-info-card
-    inputs:
-      country_code: JO
-      heading: Jordan
-      description: Cash support, winter supplies and legal aid for refugee
-        families and the towns that host them.
-      stat_1_value: 41K+
-      stat_1_label: Refugees and hosts reached
-      stat_2_value: 6K+
-      stat_2_label: Legal aid cases supported
-      link_text: Learn More
-  - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
-    slot: countries
-    uuid: 9b5831e9-78a3-491c-9672-08c8d0823889
-    component_id: sdc.vartheme_bs5_horizonaid.map-info-card
-    inputs:
-      country_code: EG
-      heading: Egypt
-      description: School places, health referrals and small grants for
-        displaced families building a new life in the cities.
-      stat_1_value: 23K+
-      stat_1_label: Children enrolled in school
-      stat_2_value: 3K+
-      stat_2_label: Family businesses started
-      link_text: Learn More
-  - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
-    slot: countries
-    uuid: 2fed3a10-b03f-4e6e-8fd3-5507bc9812cb
-    component_id: sdc.vartheme_bs5_horizonaid.map-info-card
-    inputs:
-      country_code: IN
-      heading: India
-      description: Flood preparedness, safe water and seed support for farming
-        villages along the great river plains.
-      stat_1_value: 36K+
-      stat_1_label: People with safe water
-      stat_2_value: '210'
-      stat_2_label: Villages with a flood plan
       link_text: Learn More
   - parent_uuid: c8982c14-e5ae-42f7-a109-85ef9abdf05d
     slot: countries
@@ -593,5 +555,5 @@ default:
   revision_translation_affected:
   - value: true
   metatags:
-  - value: '{"canonical_url":"[canvas_page:url]","description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title]
+  - value: '{"description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title]
       | [site:name]"}'

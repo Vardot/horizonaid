@@ -25,7 +25,10 @@ default:
   link:
     -
       title: ''
-      options: {  }
+      options:
+        attributes:
+          class:
+            - btn
       target_uuid: b2cfbb92-062f-42c2-9d7f-90ebd6de4829
   external:
     -

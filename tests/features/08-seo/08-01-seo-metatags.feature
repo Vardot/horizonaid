@@ -10,27 +10,13 @@ Feature: SEO - Metatags - Canonical URLs, titles and sharing previews
   # canonical pointing at the front page or a noindex left on after a launch
   # rehearsal costs traffic for weeks before anyone notices.
   #
-  # Two things to know about the assertions here.
-  #
-  # First, the core metatag data-table step matches every attribute exactly, so
+  # The core metatag data-table step matches every attribute exactly, so
   # it is used only for the fixed template values (viewport, robots, og:type).
   # Values that legitimately vary - og:url carries the real host, og:site_name
   # carries whatever the installer typed as the site name, the Twitter card type
-  # differs between the home page and the inner pages by configuration -
-  # are asserted with the element-attribute step on a fragment that survives a
+  # is a setting - are asserted with the element-attribute step on a fragment that survives a
   # rename, so this feature passes on a DDEV box, a staging host and production
   # without edits.
-  #
-  # Second, an open finding, not asserted: the Canvas pages (/, /about,
-  # /countries, /programs, /resources, /events, /impact, /donate) emit
-  # og:site_name and og:url but NO meta description, og:title, og:description or
-  # og:image, and their canonical is emitted as a root-relative path while node
-  # pages emit an absolute URL. A Donate link shared on WhatsApp or LinkedIn
-  # therefore previews with no headline text and no image - a real cost on the
-  # page that carries donations. That is a recipe-level metatag mapping to add
-  # for the Canvas page type, not a test to write around, so it is reported
-  # rather than gated. The node scenario below shows what the same tags look
-  # like when the mapping IS in place.
   #
   # Every scenario here is tagged @no-javascript: each one reads markup Metatag
   # writes server-side into <head>, or a static file, so none of it depends on
@@ -64,15 +50,16 @@ Feature: SEO - Metatags - Canonical URLs, titles and sharing previews
       | Countries | /countries | /countries |
       | Impact    | /impact    | /impact    |
 
-  # The front page is the one canonical worth its own scenario: "/" must not
-  # canonicalise to itself, it must point at the real home page alias, or the
-  # front page and /home compete for the same content in the index.
+  # "/home" redirects to "/", so the front page must name "/" and never "/home".
   @check @seo @smoke @fast @no-javascript @local @development @staging @production
-  Scenario: Verify the front page canonicalises to the Horizon Aid home page
+  Scenario: Verify the front page names its own address, not "/home"
     Given I am an anonymous user
      When I go to "/"
       And I wait until the page is loaded
-     Then the element "link[rel='canonical']" with the attribute "href" and the value containing "/home" should exist
+     Then the element "link[rel='canonical']" with the attribute "href" and the value containing "://" should exist
+      And the element "link[rel='canonical']" with the attribute "href" and the value containing "/home" should not exist
+      And the element "meta[property='og:url']" with the attribute "content" and the value containing "://" should exist
+      And the element "meta[property='og:url']" with the attribute "content" and the value containing "/home" should not exist
 
   # Each page has to put its own name in the browser tab and the search result,
   # not just the site name. The title step polls, so a title written by the
@@ -104,11 +91,8 @@ Feature: SEO - Metatags - Canonical URLs, titles and sharing previews
   # gating: og:url pointing at the wrong page sends every share to the wrong
   # place, and a missing og:site_name drops the organisation's name off the card.
   #
-  # The Twitter card type is asserted on a fragment rather than an exact value on
-  # purpose: the home page is configured as summary_large_image and the inner
-  # pages as summary, which is deliberate metatag configuration, so gating an
-  # exact string per page would break the first time a communications lead
-  # retunes one page.
+  # The Twitter card type is asserted on a fragment on purpose: an exact string
+  # would break the first time a communications lead retunes one page.
   @check @seo @acceptance @no-javascript @local @development @staging @production
   Scenario Outline: Check the <name> page identifies itself for social sharing
     Given I am an anonymous user
@@ -121,7 +105,6 @@ Feature: SEO - Metatags - Canonical URLs, titles and sharing previews
     @fast
     Examples:
       | name      | path       | og_url     |
-      | Home      | /          | /home      |
       | About     | /about     | /about     |
       | Programs  | /programs  | /programs  |
       | Resources | /resources | /resources |
@@ -132,6 +115,23 @@ Feature: SEO - Metatags - Canonical URLs, titles and sharing previews
       | name      | path       | og_url     |
       | Countries | /countries | /countries |
       | Impact    | /impact    | /impact    |
+
+  # A shared main page needs a title, a text and the full address.
+  @check @seo @acceptance @fast @no-javascript @local @development @staging @production
+  Scenario Outline: Check the <name> page carries a complete share preview
+    Given I am an anonymous user
+     When I go to "<path>"
+      And I wait until the page is loaded
+     Then the element "link[rel='canonical']" with the attribute "href" and the value containing "://" should exist
+      And the element "meta[property='og:title']" with the attribute "content" and the value containing "<title>" should exist
+      And "head meta[name='description']" should have a count of 1
+      And "head meta[property='og:description']" should have a count of 1
+
+    Examples:
+      | name   | path    | title       |
+      | Home   | /       | Horizon Aid |
+      | About  | /about  | About       |
+      | Donate | /donate | Donate      |
 
   # A node page shows the metatag mapping working end to end: the description
   # and the Open Graph title and description are built from the node's own

@@ -55,6 +55,10 @@ default:
   - target_id: 1
   title:
   - value: Home
+  description:
+  - value: Horizon Aid brings life-saving aid and sustainable development to communities in crisis. See our programs, latest updates and events.
+  image:
+  - entity: 64ab80e9-f14e-49bf-a7f0-24dff8b72f24
   components:
   - uuid: 1e99244e-f6af-4cfb-819d-1ffebaf752df
     component_id: sdc.vartheme_bs5_horizonaid.hero-banner
@@ -739,5 +743,5 @@ default:
   revision_translation_affected:
   - value: true
   metatags:
-  - value: '{"canonical_url":"[canvas_page:url]","description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title]
+  - value: '{"description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title]
       | [site:name]"}'

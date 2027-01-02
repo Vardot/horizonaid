@@ -36,6 +36,15 @@ Feature: Website Base Requirements - Main navigation and footer
       And the link "Events" with the href "/events" within the element "header[role='banner']" should exist
       And the link "Donate" with the href "/donate" within the element "header[role='banner']" should exist
 
+  # The button belongs to the link itself, so a link added later does not become it.
+  @check @regression @fast @local @development @staging @production @navigation
+  Scenario: Donate is the only button of the main navigation
+    Given I am an anonymous user
+     When I go to "/"
+      And I wait until the page is loaded
+     Then "header[role='banner'] .nav-item--cta" should have a count of 1
+      And "header[role='banner'] .nav-item--cta a[href='/donate']" should have a count of 1
+
   # The social profiles are icon links, so their accessible names are the only
   # thing a screen reader can identify them by. The theme adds "(opens in a new
   # tab)" to the name of a link that opens in one.
@@ -59,6 +68,14 @@ Feature: Website Base Requirements - Main navigation and footer
      Then the link "Terms and Conditions" with the href "/terms-and-conditions" within the element "footer[role='contentinfo']" should exist
       And the link "Privacy Policy" with the href "/privacy-policy" within the element "footer[role='contentinfo']" should exist
       And "footer[role='contentinfo'] a[href$='/privacy-policy']" should have a count of 1
+
+  # The year of the copyright line comes from the theme, not from the text.
+  @check @regression @fast @local @development @staging @production @navigation
+  Scenario: The footer names the year of the copyright
+    Given I am an anonymous user
+     When I go to "/"
+      And I wait until the page is loaded
+     Then I should see text matching "Copyright © 20\d\d"
 
   # Business Contact is the template's contact form, so a visitor must be able to
   # find it without typing its URL.

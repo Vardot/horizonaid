@@ -17,6 +17,10 @@ default:
   - target_id: 1
   title:
   - value: Events
+  description:
+  - value: Webinars, briefings, summits and in-person events of Horizon Aid. See what comes next, when and where.
+  image:
+  - entity: b37f3dfb-a751-45a9-b078-157b158f6d2f
   components:
   - uuid: 06d7c9b0-dc37-41a5-a9ad-940a521ced4f
     component_id: block.system_breadcrumb_block
@@ -134,5 +138,5 @@ default:
   revision_translation_affected:
   - value: true
   metatags:
-  - value: '{"canonical_url":"[canvas_page:url]","description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title]
+  - value: '{"description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title]
       | [site:name]"}'

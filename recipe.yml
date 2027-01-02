@@ -564,11 +564,11 @@ config:
               background_color: bg-dark
               bg_edge2edge: true
               link_1_label: Healthcare & Medicine
-              link_1_url: /resources
+              link_1_url: /programs/health
               link_2_label: Sustenance & Growth
-              link_2_url: /resources
+              link_2_url: /programs/agriculture
               link_3_label: Universal Education
-              link_3_url: /resources
+              link_3_url: /programs/education
               cta_label: Explore More
               cta_url: /resources
         display.latest_light:
@@ -687,11 +687,11 @@ config:
                   background_color: bg-secondary-subtle
                   bg_edge2edge: 1
                   link_1_label: Healthcare & Medicine
-                  link_1_url: /resources
+                  link_1_url: /programs/health
                   link_2_label: Sustenance & Growth
-                  link_2_url: /resources
+                  link_2_url: /programs/agriculture
                   link_3_label: Universal Education
-                  link_3_url: /resources
+                  link_3_url: /programs/education
                   cta_label: Explore More
                   cta_url: /resources
             row:

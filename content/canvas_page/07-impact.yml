@@ -3,6 +3,8 @@ _meta:
   entity_type: canvas_page
   uuid: 1ebcac10-de6d-466f-aa03-b499f85609e3
   default_langcode: en
+  depends:
+    64ab80e9-f14e-49bf-a7f0-24dff8b72f24: media
 default:
   revision_user:
     -
@@ -19,6 +21,12 @@ default:
   title:
     -
       value: 'Our Impact'
+  description:
+    -
+      value: 'What your support achieves: lives protected, hours of legal aid, and the results of each of our programs.'
+  image:
+    -
+      entity: 64ab80e9-f14e-49bf-a7f0-24dff8b72f24
   components:
     -
       uuid: a7c7bc4c-bc66-47de-8f59-0f79ebd4c72f
@@ -251,4 +259,4 @@ default:
       value: true
   metatags:
     -
-      value: '{"canonical_url":"[canvas_page:url]","description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title] | [site:name]"}'
+      value: '{"description":"[canvas_page:description]","image_src":"[canvas_page:image:entity:field_media_image:entity:url]","title":"[canvas_page:title] | [site:name]"}'
