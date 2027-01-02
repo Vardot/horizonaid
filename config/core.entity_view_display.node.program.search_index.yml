@@ -4,7 +4,26 @@ dependencies:
   config:
     - core.entity_view_mode.node.search_index
     - field.field.node.program.field_content
+    - field.field.node.program.field_countries
+    - field.field.node.program.field_cta_heading
+    - field.field.node.program.field_cta_text
+    - field.field.node.program.field_delivery_heading
+    - field.field.node.program.field_delivery_text
+    - field.field.node.program.field_delivery_title
     - field.field.node.program.field_description
+    - field.field.node.program.field_featured_image
+    - field.field.node.program.field_figure_description
+    - field.field.node.program.field_figure_number
+    - field.field.node.program.field_figures_description
+    - field.field.node.program.field_figures_heading
+    - field.field.node.program.field_headline
+    - field.field.node.program.field_map_heading
+    - field.field.node.program.field_map_text
+    - field.field.node.program.field_on_the_ground
+    - field.field.node.program.field_on_the_ground_image
+    - field.field.node.program.field_our_role
+    - field.field.node.program.field_program_type
+    - node.type.program
   module:
     - text
 id: node.program.search_index
@@ -17,13 +36,126 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 0
+    weight: 2
+    region: content
+  field_cta_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_cta_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 14
+    region: content
+  field_delivery_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_delivery_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_delivery_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 9
     region: content
   field_description:
-    type: text_default
+    type: basic_string
     label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 1
     region: content
-hidden: {  }
+  field_figure_description:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_figures_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_figures_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_headline:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_map_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_map_text:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_on_the_ground:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_our_role:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  content_moderation_control: true
+  field_countries: true
+  field_featured_image: true
+  field_figure_number: true
+  field_on_the_ground_image: true
+  field_program_type: true
+  links: true
+  search_api_excerpt: true

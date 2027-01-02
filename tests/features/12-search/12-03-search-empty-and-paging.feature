@@ -60,6 +60,8 @@ Feature: Search - Empty results and paging - What the results page does at its t
       And "#views-exposed-form-search-results-block input[name='keywords']" should be visible
       And "#views-exposed-form-search-results-block input[name='keywords']" should have value ""
       And I should see "Enter a keyword to search Horizon Aid."
+      And "main h2:visible:text-is('Category')" should have a count of 0
+      And "main h2:visible:text-is('Content Type')" should have a count of 0
       And ".view-display-id-results_block .card-impressed" should have a count of 0
 
   # The pager is the view's own, so what is asserted is that it appears when the

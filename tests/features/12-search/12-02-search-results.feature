@@ -51,6 +51,22 @@ Feature: Search - The results page - A heading, a keyword bar, a filter rail and
      Then I should see text matching "Showing 1-\d+ of \d+"
       And the element ".view-display-id-results_block .view-content" should appear after the element ".view-display-id-results_block .view-header"
 
+  # The main pages are Canvas pages, listed with the same card.
+  @check @regression @local @development @staging @production @search
+  Scenario: Check the search finds a main page of the site
+    Given I am an anonymous user
+     When I go to "/search?keywords=contact"
+      And I wait until the page is loaded
+     Then ".view-display-id-results_block .card-impressed a.stretched-link[href='/contact-us']" should have a count of 1
+
+  # "insulation" stands in the text of this resource, not in its title.
+  @check @regression @local @development @staging @production @search
+  Scenario: Check the search finds a word from the text of a resource
+    Given I am an anonymous user
+     When I go to "/search?keywords=insulation"
+      And I wait until the page is loaded
+     Then ".view-display-id-results_block a.stretched-link[href='/resources/winterisation-reaches-frontline-households']" should have a count of 1
+
   # Many results share one relevance. Without a second order they would move
   # between the pages: some shown twice, others never.
   @check @regression @local @development @search

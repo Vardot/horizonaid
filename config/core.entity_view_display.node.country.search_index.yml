@@ -3,7 +3,17 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.search_index
+    - field.field.node.country.field_country_code
     - field.field.node.country.field_description
+    - field.field.node.country.field_featured_image
+    - field.field.node.country.field_figure_description
+    - field.field.node.country.field_figure_number
+    - field.field.node.country.field_figures_description
+    - field.field.node.country.field_on_the_ground
+    - field.field.node.country.field_on_the_ground_image
+    - field.field.node.country.field_our_role
+    - field.field.node.country.field_partners
+    - node.type.country
   module:
     - text
 id: node.country.search_index
@@ -12,10 +22,48 @@ bundle: country
 mode: search_index
 content:
   field_description:
-    type: text_default
+    type: basic_string
     label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 0
     region: content
-hidden: {  }
+  field_figure_description:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_figures_description:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_on_the_ground:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_our_role:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  content_moderation_control: true
+  field_country_code: true
+  field_featured_image: true
+  field_figure_number: true
+  field_on_the_ground_image: true
+  field_partners: true
+  links: true
+  search_api_excerpt: true

@@ -38,7 +38,7 @@ Feature: Search - Content types and combined filters - Every indexed type render
   @check @acceptance @local @development @staging @production @search
   Scenario: Check two Content Type boxes together list both types on one page
     Given I am an anonymous user
-     When I go to "/search?keywords=the&f[0]=content_type:blog&f[1]=content_type:country"
+     When I go to "/search?keywords=water&f[0]=content_type:blog&f[1]=content_type:country"
       And I wait until the page is loaded
      Then ".view-display-id-results_block .badge:text-is('Blog post')" should be visible
       And ".view-display-id-results_block .badge:text-is('Country')" should be visible

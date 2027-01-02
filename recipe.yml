@@ -275,8 +275,8 @@ config:
           type: components_views_style
           options:
             uses_fields: false
-            component_id: 'vartheme_bs5_horizonaid:grid'
-            rows_slot: items
+            component_id: 'vartheme_bs5_horizonaid:views-view-grid'
+            rows_slot: rows
             prop_mappings:
               attributes: ''
               col_xs: col-12
@@ -286,11 +286,9 @@ config:
               col_xxl: col-xxl-6
               grid_utility_classes: g-4
               column_utility_classes: ''
-        'display.results_block.display_options.row.options.view_modes.entity:node.blog': search_result
-        'display.results_block.display_options.row.options.view_modes.entity:node.country': search_result
-        'display.results_block.display_options.row.options.view_modes.entity:node.event': search_result
-        'display.results_block.display_options.row.options.view_modes.entity:node.page': search_result
-        'display.results_block.display_options.row.options.view_modes.entity:node.program': search_result
+        # The Canvas pages of the site are found too.
+        'display.default.display_options.filters.search_api_datasource.value.entity:canvas_page': 'entity:canvas_page'
+        'display.results_block.display_options.row.type': fields
         # Each form shows its own field and carries the other's as hidden.
         'display.results_block.display_options.defaults.exposed_form': false
         'display.results_block.display_options.exposed_form':
@@ -447,6 +445,10 @@ config:
         'display.date_block.display_options.exposed_form.options.bef.filter.created.advanced.hide_label': true
         'display.date_block.display_options.exposed_form.options.bef.filter.created.advanced.rewrite.filter_rewrite_values': '- Any -|Any time'
         'display.date_block.display_options.exposed_form.options.bef.filter.created.advanced.rewrite.filter_rewrite_values_key': false
+    # The search index takes the texts of a blog post, not its author and date.
+    node.type.blog:
+      setProperties:
+        display_submitted: false
     search_api.index.content:
       setProperties:
         field_settings.category_name:
@@ -3720,11 +3722,15 @@ config:
             slot: content
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a24
             component_id: sdc.vartheme_bs5_horizonaid.date
-            component_version: 99438525b1dfa367
+            component_version: 3436af2a54d46620
             inputs:
               timestamp:
                 sourceType: entity-field
                 expression: ℹ︎␜entity:node:event␝field_when␞0␟value
+              timestamp_end:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:event␝field_when␞0␟end_value
+              show_time: true
               format: j F Y
               icon: calendar4-week
               display: inline
@@ -3883,6 +3889,9 @@ config:
               mobile_visibility: all
               native_share: false
               placement: rail-end
+              share_title:
+                sourceType: entity-field
+                expression: ℹ︎␜entity:node:event␝title␞␟value
           7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0d:
             uuid: 7f1c2a80-5d31-4e07-9a11-c0b3e5f10a0d
             component_id: sdc.vartheme_bs5_horizonaid.section

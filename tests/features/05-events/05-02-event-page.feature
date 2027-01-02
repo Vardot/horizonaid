@@ -25,6 +25,14 @@ Feature: Events - Event page - Date, programme and registration
       And I should see "What You'll Learn"
       And I should see "Speakers"
 
+  # An event of several days names its last day too, and the time.
+  @check @acceptance @fast @local @development @events
+  Scenario: Check an event page shows the last day and the time of a longer event
+    Given I am an anonymous user
+     When I go to "/events/digital-security-advocacy-groups"
+      And I wait until the page is loaded
+     Then I should see text matching "12 June – 30 July 2027, \d\d:\d\d - \d\d:\d\d"
+
   # The Webshare block is recipe configuration: each network is its own link with
   # its own accessible name, which is what an assistive-technology user hears. A
   # platform dropped from the recipe's social-platform settings fails on the
